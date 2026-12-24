@@ -1,0 +1,20 @@
+# The run behind the animation at the top of the chapter.
+[run]
+seed = 0
+max_hours = 0.5            # stop cleanly after 30 minutes, whatever happens
+
+[model]
+width = 256                # numbers per layer
+depth = 4                  # layers
+
+[flow]
+time_sampling = "uniform"  # which flow times to practice: uniform | logit-normal
+steps = 20                 # Euler steps when we make new dots
+
+[train]
+steps = 20000              # training steps
+batch = 1024               # dots per training step
+lr = 2e-3                  # learning rate: how far each step changes the model
+
+[log]
+sample_every_minutes = 0.25

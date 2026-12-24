@@ -116,9 +116,9 @@ Trial code stays in `trials/` and never moves into chapters unchanged. Run these
 
 ### Chapter 02, the pilot
 
-- [ ] T036 [P] [US1] Write failing tests in `chapters/ch02_flow_points/tests/`: the hand-worked step matches exactly, the target equals `data - noise`, one small batch can be memorized, and the smoke run ends within 10 minutes on a CPU (FR-027)
-- [ ] T037 [US1] Build `chapters/ch02_flow_points/main.py` and `configs/`: noise-to-data paths, velocity prediction, training times, Euler steps, and the link to diffusion. Export `flowworld/flow/paths.py`, `flowworld/models/point_mlp.py`, and `flowworld/train/loop.py` (FR-009, FR-035)
-- [ ] T038 [US1] Write the remaining parts of `chapters/ch02_flow_points/`: animations of moving points, formulas in words, numbers, and code (FR-017, FR-020), quiz, exercises, and links. Planned bug: flip the sign of the velocity
+- [X] T036 [P] [US1] Write failing tests in `chapters/ch02_flow_points/tests/`: the hand-worked step matches exactly, the target equals `data - noise`, one small batch can be memorized, and the smoke run ends within 10 minutes on a CPU (FR-027)
+- [X] T037 [US1] Build `chapters/ch02_flow_points/main.py` and `configs/`: noise-to-data paths, velocity prediction, training times, Euler steps, and the link to diffusion. Export `flowworld/flow/paths.py`, `flowworld/models/point_mlp.py`, and `flowworld/train/loop.py` (FR-009, FR-035)
+- [X] T038 [US1] Write the remaining parts of `chapters/ch02_flow_points/`: animations of moving points, formulas in words, numbers, and code (FR-017, FR-020), quiz, exercises, and links. Planned bug: flip the sign of the velocity
 - [ ] T039 [US1] Run `chapters/ch02_flow_points/configs/laptop.toml` with 3 seeds, save `results/ch02-laptop.json`, and set the chapter to `ready`
 - [ ] T040 [US1] OWNER: review and approve the pilot in `chapters/ch02_flow_points/README.md`. No other chapter starts before this (FR-057). Suggested: ask one beginner to read it first
 - [ ] T041 [US1] Make `templates/chapter/` from the approved pilot, and confirm that a filled copy passes `tools/check_chapters.py` (FR-056)
@@ -415,7 +415,7 @@ Phase 1 ─▶ Phase 2 (trials) ─▶ US1 ─▶ US2 ─┬─▶ US3 ─▶ US
 - **US5** needs only US1 and US2 for learners. To release slices in order, build it after US4.
 - **US6** needs US4 and US5. It does not need US7.
 - **Every slice after the first** starts with a feedback review, then any trials it needs. Every slice ends with an owner release.
-- **Hard stops**: T025 (trial review) blocks every chapter. T040 (pilot approval) blocks every chapter except 02. Later slices have the same kind of stop before their chapters: T085, T120, T152, and T181.
+- **Hard stops**: T025 (trial review) blocks every chapter except 02, which has a recorded exception in plan.md. T040 (pilot approval) blocks every chapter except 02. Later slices have the same kind of stop before their chapters: T085, T120, T152, and T181.
 - **Chapters 00 and 06** wait for the published chapter 05 model (T058).
 - **Chapter 21** starts with the combined model (T166), because the capstone stages use it.
 - **Inside a chapter**: tests → build → remaining parts → measure.

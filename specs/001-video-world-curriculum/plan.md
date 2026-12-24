@@ -52,9 +52,9 @@ There are no unresolved `NEEDS CLARIFICATION` items. Open performance questions 
 | VII. No Unmeasured Numbers | Pass | Chapters can show a course number only through a result file. Trial numbers stay in research.md |
 | VIII. Reproducible by Default | Pass | Lockfile, recorded seeds, unknown settings are errors, runs resume |
 | IX. Simple, Single-Source | Pass, with additions justified in [Complexity Tracking](#complexity-tracking) | Each library file has one owner. Later chapters add files and never edit earlier ones |
-| X. Ship Finished Slices | Pass | Slice order below. Every slice has trials before its chapters. The owner checks each slice against the constitution before release, approves the pilot, and public feedback is reviewed between slices. Tools are scheduled with the slice that first needs them |
+| X. Ship Finished Slices | Pass, with one exception in [Complexity Tracking](#complexity-tracking) | Slice order below. Every slice has trials before its chapters. The owner checks each slice against the constitution before release, approves the pilot, and public feedback is reviewed between slices. Tools are scheduled with the slice that first needs them |
 
-**Result**: no violations. Principles V and VII have no exceptions.
+**Result**: one recorded exception to Principle X, for chapter 02 only (see [Complexity Tracking](#complexity-tracking)). Principles V and VII have no exceptions.
 
 One item needs the owner before other chapters are written: approve the pilot, chapter 02.
 
@@ -198,7 +198,13 @@ tests/                       # library, world, tools, and contract tests
 
 ## Complexity Tracking
 
-There are no violations. Principle IX asks for new dependencies and tools to be justified here.
+One exception to Principle X (FR-060), for chapter 02 only:
+
+| Exception | Why needed | Simpler option rejected because |
+|---|---|---|
+| Chapter 02 is written before the trials T1 and T4–T6 are finished and reviewed (T025) | The project owner asked for the pilot on 2026-12-25. It uses 2D points only, so no trial can change its content: the trials are about video, actions, few steps, and sound. T025 still blocks every other chapter, and so does the approval of the pilot (T040) | Waiting for the trials delays the review of tone and depth, which every later chapter depends on |
+
+There are no other violations. Principle IX asks for new dependencies and tools to be justified here.
 
 | Addition | Why needed | Simpler option rejected because |
 |---|---|---|

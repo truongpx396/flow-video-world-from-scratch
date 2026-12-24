@@ -1,0 +1,20 @@
+# A very short run that only shows that everything works.
+[run]
+seed = 0
+max_hours = 0.15           # stop cleanly after 9 minutes, whatever happens
+
+[model]
+width = 128                # numbers per layer
+depth = 3                  # layers
+
+[flow]
+time_sampling = "uniform"  # which flow times to practice: uniform | logit-normal
+steps = 20                 # Euler steps when we make new dots
+
+[train]
+steps = 1000               # training steps
+batch = 512                # dots per training step
+lr = 4e-3                  # learning rate: how far each step changes the model
+
+[log]
+sample_every_minutes = 1

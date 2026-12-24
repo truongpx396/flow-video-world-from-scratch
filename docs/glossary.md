@@ -18,6 +18,7 @@ Short explanations of the words in this course. Each chapter also explains a wor
 - **optimizer**: the rule that uses the gradients to change the model.
 - **parameter**: one adjustable number inside a model. Also called a weight.
 - **seed**: a starting number for random results. The same seed gives the same "random" numbers again.
+- **sine and cosine waves**: extra inputs that help a small model to see small differences.
 - **tensor**: a grid of numbers with any number of dimensions.
 - **training step**: look at a batch, measure the loss, and change the model a little.
 
@@ -29,9 +30,11 @@ Short explanations of the words in this course. Each chapter also explains a wor
 - **Euler step**: the simplest way to follow the arrows: move a little in the current direction, then look again.
 - **flow matching**: a way to train a model that turns noise into data. The model learns the direction to move from every point.
 - **flow time**: a number from 0 (noise) to 1 (data). It is not the time in a video.
+- **logit-normal**: a way to pick random flow times. Times near the middle come more often.
 - **noise**: random numbers without any pattern.
 - **path**: the way from one noise point to one data point. In this course it is a straight line.
 - **sampling**: making something new: start from noise and follow the model's directions.
+- **uniform**: a way to pick random numbers. All values are equally likely.
 - **velocity**: the direction and speed of a moving point. The model predicts it.
 - **velocity field**: an arrow at every place, for every flow time.
 
