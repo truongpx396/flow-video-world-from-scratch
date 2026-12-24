@@ -59,8 +59,11 @@ def machine_memory_gb() -> tuple[float, float]:
         text = subprocess.check_output(["/usr/bin/vm_stat"], text=True)
         page = int(re.search(r"page size of (\d+)", text)[1])
         pages = {k: int(v) for k, v in re.findall(r"^(.+?):\s+(\d+)\.", text, re.M)}
-        kinds = ("Pages active", "Pages wired down", "Pages occupied by compressor")
-        return sum(pages[kind] for kind in kinds) * page / GB, total / GB
+        # The sum that Activity Monitor calls "Memory Used". "Pages active" would be wrong: it
+        # leaves out program memory that was not touched lately, and counts cached files.
+        programs = pages["Anonymous pages"] - pages["Pages purgeable"]
+        used = programs + pages["Pages wired down"] + pages["Pages occupied by compressor"]
+        return used * page / GB, total / GB
     if sys.platform == "win32":
         status = MemoryStatus(length=ctypes.sizeof(MemoryStatus))
         ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status))
