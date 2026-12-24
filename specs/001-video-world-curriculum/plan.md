@@ -12,14 +12,14 @@ The technical approach, with evidence in [research.md](./research.md):
 
 - **One source per chapter.** `main.py` generates the notebook, page, script, and library code.
 - **One Practice World** with known answers, so every model is scored, not judged by eye.
-- **One model that grows**: a video transformer with split attention, then made causal, steerable, fast, and joined with sound.
+- **One model that grows**: a video transformer with split attention, then made causal, steerable, fast, and joined with sound. Chapter 21 combines all four.
 - **Trials before chapters.** Small experiments test the risky parts before anything is written about them.
 
 ## Technical Context
 
 **Language/Version**: Python 3.12
 
-**Primary Dependencies**: PyTorch 2.16, NumPy, Pillow, safetensors, matplotlib. Added only when a slice needs them: aiohttp (slice 3), PyAV (slice 2, for real video files). Contributor tools: Jupytext, pytest, Ruff, jsonschema, Zensical.
+**Primary Dependencies**: PyTorch 2.16, NumPy, Pillow, safetensors, matplotlib. Added only when a slice needs them: aiohttp (slice 3), PyAV (slice 2, for real video files). An optional `compare` group (slice 2) holds transformers and diffusers, only to load pretrained parts for comparison sections and appendix G. Contributor tools: Jupytext, pytest, Ruff, jsonschema, Zensical.
 
 **Storage**: plain files (TOML, JSON, Markdown, safetensors). No database.
 
@@ -39,20 +39,20 @@ There are no unresolved `NEEDS CLARIFICATION` items. Open performance questions 
 
 ## Constitution Check
 
-*GATE: checked before Phase 0 and again after Phase 1. Updated after the clarifications of the same day. Constitution v2.0.0.*
+*GATE: checked before Phase 0 and again after Phase 1. Updated after the clarifications of the same day, and after the consistency check of 2026-12-25. Constitution v2.0.0.*
 
 | Principle | Before design | After design: how it is met |
 |---|---|---|
 | I. Learner-First Clarity | Pass | Section order and limits are fixed in [chapter-anatomy.md](./contracts/chapter-anatomy.md) and checked by a tool, together with the accessibility rules (FR-065). Flow time is fixed in [config.md](./contracts/config.md) |
 | II. See It Early | Pass | The first clip works offline from a bundled model. Samples are saved during every run. Every chapter has a "Break it on purpose" bug |
-| III. Honest From-Scratch | Pass | Core packages contain no training framework. Reused parts are listed with a license and a self-built option |
+| III. Honest From-Scratch | Pass | Core packages contain no training framework. Comparison packages are optional, and every chapter runs without them. Reused parts are listed with a license and a self-built option |
 | IV. Runs Small, Scales Clearly | Pass | Each chapter has a smoke run, training chapters 02–16 also have a laptop run, and capstone tiers differ only in settings |
-| V. Prove It Correct | Pass | Required test files per chapter. Scorers are tested on real clips and on broken clips |
+| V. Prove It Correct | Pass | Required test files per chapter. Scorers are tested on real clips and on broken clips. Chapters 11 to 14, 17, and 21 test that causal models never see the future |
 | VI. Measure, Then Optimize | Pass | Ledger entries are result files, per device, and include techniques that did not help |
 | VII. No Unmeasured Numbers | Pass | Chapters can show a course number only through a result file. Trial numbers stay in research.md |
 | VIII. Reproducible by Default | Pass | Lockfile, recorded seeds, unknown settings are errors, runs resume |
 | IX. Simple, Single-Source | Pass, with additions justified in [Complexity Tracking](#complexity-tracking) | Each library file has one owner. Later chapters add files and never edit earlier ones |
-| X. Ship Finished Slices | Pass | Slice order below. The owner approves the pilot, and public feedback is reviewed between slices. Tools are scheduled with the slice that first needs them |
+| X. Ship Finished Slices | Pass | Slice order below. Every slice has trials before its chapters. The owner checks each slice against the constitution before release, approves the pilot, and public feedback is reviewed between slices. Tools are scheduled with the slice that first needs them |
 
 **Result**: no violations. Principles V and VII have no exceptions.
 
@@ -60,27 +60,36 @@ One item needs the owner before other chapters are written: approve the pilot, c
 
 ## Trials
 
-FR-060 requires evidence before chapters are written. Trials are throwaway code in `trials/`. The bars below are set before the runs. T1, and small early versions of T4 to T6, come first because they could change the shared model.
+FR-060 requires evidence before chapters are written. Trials are throwaway code in `trials/`. The bars below are set before the runs. T1, and small early versions of T4 to T6, come first because they could change the shared model. Trial numbers are labels, not an order.
 
 | # | Question | Pass bar | If it fails | Blocks |
 |---|---|---|---|---|
 | T1 | Can the laptop train the base video model? Split or full attention? | Within 10 hours: `shape`, `steady`, and `motion` at least 0.9, `speed_ratio` 0.8 to 1.2 | Fewer frames or a larger patch, then correct the spec | Slice 1 |
-| T2 | Is the self-built 64×64 autoencoder good enough? | `shape` and `motion` on rebuilt clips at least 0.95, at least 4 times fewer tokens | Less compression | Slice 2 |
+| T2 | Is the self-built 64×64 autoencoder good enough, and can Part II make training 3 times faster? | `shape` and `motion` on rebuilt clips at least 0.95, at least 4 times fewer tokens. Time to reach the same scores on 64×64 clips at least 3 times shorter than on pixels without speed-ups | Less compression, or report the true speed-up and correct SC-008 | Slice 2 |
 | T3 | Do short prompts work? | `prompt` at least 0.9 within 3 hours | Smaller word list | Slice 2 |
-| T4 | Does the causal model follow actions and stay stable? | `action` at least 0.9, and `shape` at least 0.8 after 10 seconds | Shorter worlds, more self-rollout training | Slice 3 |
+| T4 | Does the causal model follow actions, stay stable, and remember hidden objects? | `action` at least 0.9, `shape` at least 0.8 after 10 seconds, and `memory` at least 0.8 | Shorter worlds, more self-rollout training, or a longer memory window | Slice 3 |
 | T5 | Which few-step method works at this size? | 4 steps or fewer, at least 5 times faster, at most a 10% drop | Use the most stable method as the default and report the others | Slice 3 |
-| T6 | Can joint sound stay in time? | `sync_ms` under 100 | More sound tokens, or a higher frame rate for sound chapters | Slice 4 |
-| T7 | Does the whole laptop capstone fit? | 12 hours, 10 frames per second, on the reference laptop with total memory use under 16 GB | Smaller world, then correct the spec | Slice 4 |
+| T6 | Can sound joined to whole clips stay in time? | `sync_ms` under 100 | More sound tokens, or a higher frame rate for sound chapters | Slice 4 |
+| T7 | Can one model be steerable, fast, and have sound, and does the whole laptop capstone fit? | 12 hours, 10 frames per second, total memory use under 16 GB, `action` at least 0.9, `sync_ms` under 100, all in one model on the reference laptop | Smaller world, or add sound with a separate small model that reads the finished frames, then correct the spec | Slice 4 |
 | T8 | Does the CoinRun world fit the pro budget? | 50 hours or US$300, and playable | Use less data or a smaller model | Pro tier only, not a slice |
 | T9 | Does the baseline tier fit one 24 GB GPU? | Three runs, each within 24 hours or US$50, 20 frames per second | Reduce size or clip length | Slice 4 |
+| T10 | Do the pro techniques show a clear effect at laptop size? | Each check within 3 hours. No expert gets more than twice its fair share of work. A new object is learned from 200 clips or fewer with `shape` at least 0.8. Preference tuning raises `motion` while `speed_ratio` stays at least 0.8. Smaller number formats halve model memory with at most a 5% score drop | Teach the technique with its true result, including "did not help here" | Slice 5 |
 
 **State today**: T1 was started on a busy computer and stopped early, so it has no answer yet. Speed measurements favor split attention.
 
-T4 to T6 have two passes. The early pass is small and only asks whether the idea works at all. The full pass uses the bar above.
+**Two passes.** The early pass comes before any chapter that depends on it. The full pass uses the bar above.
 
-**Rented hardware.** The capstone testing budget is about US$150 in total, and it covers only the baseline tier (T9). That is three runs at the US$50 limit, with nothing left for a failed one. T9 therefore starts with a short, cheap run that predicts the full time and cost, and the full runs must come in a little under US$50 each to pay for it. **The owner approves the cost before each rental.**
+| Trials | Early pass | Full pass |
+|---|---|---|
+| T4, T5, T6 | In slice 1. Small, and only asks whether the idea works at all. T6 also tries sound on a tiny causal model | Before the chapters of their own slice |
+| T7 | Before chapter 15. A tiny version of every stage, including the combined model. It predicts time, memory, and frame rate | After the capstone code exists |
+| T9 | Before chapter 15. A short rented run that predicts time and cost | After T7's full pass |
 
-T8 has no budget. The pro tier stays "coming" until someone provides a complete measured run (FR-051).
+**Rented hardware.** The capstone testing budget is about US$150 in total, and it covers only the baseline tier (T9). That is three runs at the US$50 limit, with nothing left for a failed one. T9 therefore starts with a short, cheap run that predicts the full time and cost, and the full runs must come in a little under US$50 each to pay for it. The first full run stops early if the final code turns out slower than predicted. **The owner approves the cost before each rental.**
+
+T8 has no budget. The pro tier stays "coming" until someone provides a complete measured run (FR-051). Two-GPU scaling in chapter 18 and the recipe in appendix G also have no budget. Neither blocks slice 5 (see the spec's Release slices).
+
+**NVIDIA checks without a budget.** The main machine is an Apple laptop. Before slices 1, 2, 3, and 5 are released, the owner runs `notebooks/cloud_start.ipynb` on a free cloud NVIDIA GPU. It runs the slice's tests and smoke runs. In slice 4, the T9 machine does this. If no free GPU is available, the release notes say so.
 
 ## How one model grows
 
@@ -95,17 +104,18 @@ Each row adds a module. Earlier modules are not edited.
 | 11 | Time layers see only the past, with a cache | No future leak. Cached and uncached outputs agree |
 | 12–13 | Actions, separate noise per frame, training on own outputs | `action`, `memory`, `drift` |
 | 14 | Four steps or fewer | Speed and quality against the slow teacher |
-| 15–16 | Sound autoencoder, then a linked sound stream | `sync_ms` |
+| 15–16 | Sound autoencoder, then a sound stream linked to the whole-clip model of chapter 10 | `sync_ms` |
+| 21 | The sound stream joined to the causal, steerable model, then four steps or fewer | No future leak in picture or sound. `action` and `sync_ms` together |
 
 ## Order of work
 
 | Slice | Build first | Then write |
 |---|---|---|
 | 1 | T1 and the early T4–T6. Minimal tools, Practice World level 1, tested scorers | **Chapter 02 (pilot) → owner's approval** → 01, 03–06, then finish 00 with the chapter 05 model. Appendices A, B, D, F |
-| 2 | T2, T3. Level 2, checkpoint download, ledger command | Chapters 07–10, appendices E, H |
+| 2 | T2, T3. Level 2, checkpoint download, ledger command, real video files, comparison packages | Chapters 07–10, appendices E, H |
 | 3 | T4, T5. Levels 3 and 4, live demo | Chapters 11–14 |
-| 4 | T6, T7, T9. Level 5, capstone runner, report cards | Chapters 15–16, capstone chapter 21 (laptop and baseline) |
-| 5 | Budget planner | Chapters 17–20, appendices C, G |
+| 4 | Level 5. T6, then the early T7 and T9 | Chapters 15–16, capstone chapter 21 with its runner and report cards, then the full T7 and T9 (laptop and baseline) |
+| 5 | T10. Budget planner | Chapters 17–20, appendices C, G |
 
 Chapter 00 is written early but released with chapter 05, because it needs that chapter's trained model.
 
@@ -121,6 +131,7 @@ The project owner reviews and approves the pilot before any other chapter is wri
 | The 3 times speed-up is not reached | Ledger in slice 2 | Report the true figure and correct SC-008 |
 | The pilot confuses beginners, and nobody notices before release | Low "clear" ratings after release | Fix the pilot and the template before slice 2 starts |
 | A baseline run fails after the budget is spent | T9's short first run predicts more than US$50 | Make the tier smaller before any full run |
+| The combined model fails, although each part works alone | Early T6 and early T7 | Add sound with a separate small model that reads the finished frames |
 | CoinRun recordings disappear | Failed download check | Use the listed alternative |
 
 ## Project Structure
@@ -152,7 +163,9 @@ Folders appear when a slice first needs them.
 
 ```text
 README.md                    # roadmap and start page
-pyproject.toml  uv.lock
+CONTRIBUTING.md  CHANGELOG.md
+LICENSE  LICENSE-text  NOTICE   # code, text and images, credits
+pyproject.toml  uv.lock  zensical.toml
 chapters/chNN_slug/          # one folder per chapter (contracts/chapter-anatomy.md)
 appendices/
 flowworld/                   # the shared library
@@ -167,14 +180,16 @@ flowworld/                   # the shared library
 ├── capstone/                # stage runner and tier settings (slice 4)
 ├── assets/                  # the bundled chapter 00 model
 └── components.toml          # reused pretrained parts and licenses
-tools/                       # build_chapters, check_chapters, build_reference
+notebooks/cloud_start.ipynb  # run the course on a free cloud GPU
+tools/                       # build_chapters, check_chapters, build_reference, record checks, new_chapter
 templates/chapter/           # taken from the finished pilot
 trials/tNN_name/             # throwaway experiments
 results/                     # one JSON file per measured result
 artifacts/manifest.toml      # downloadable checkpoints
 data/cards/                  # one card per outside dataset
 leaderboard/<tier>/          # shared report cards (slice 4)
-docs/                        # resources, conventions, glossary, patterns, generated tables
+docs/                        # resources, conventions, glossary, patterns, decisions, responsible use,
+                             # hardware notes, feedback form and log, generated tables
 tests/                       # library, world, tools, and contract tests
 .github/workflows/
 ```
@@ -192,6 +207,7 @@ There are no violations. Principle IX asks for new dependencies and tools to be 
 | Zensical | The course needs a website view (FR-010) | GitHub pages alone cannot play sound or search well |
 | aiohttp | Keyboard, pictures, and sound must flow both ways live (FR-046) | Python's built-in server has no WebSocket |
 | PyAV | Read real video files and save clips with sound | Calling `ffmpeg` needs a separate install on three systems |
+| transformers and diffusers, in an optional `compare` group | Load T5-small, DINOv2, Descript Audio Codec, and the Wan2.2 autoencoder for comparisons (FR-037, FR-043), and the open model in appendix G | Hand-written loaders for four outside models would be long code that teaches nothing here. One package each would mean four additions |
 | jsonschema | Shared report cards must be valid (FR-054) | Hand-written checks would duplicate the schema |
 | matplotlib | Charts and 2D point plots in most chapters | Drawing charts by hand adds code that teaches nothing here |
 | Hand-written `core/`, `world/`, `cli/`, `play/`, `capstone/` | Needed by chapters but outside their subject | Teaching them would break the 60-minute and 5-idea limits |

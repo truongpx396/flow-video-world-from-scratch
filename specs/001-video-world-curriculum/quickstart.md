@@ -45,9 +45,9 @@ uv sync
 
 | # | Do this | Expect | Covers |
 |---|---|---|---|
-| 13 | Run chapter 16 | Clips with sound, and `sync_ms` below 100 | US5, SC-007 |
+| 13 | Run chapter 16 | Whole clips with sound, and `sync_ms` below 100 | US5, SC-007 |
 | 14 | `uv run flowworld capstone --tier smoke` | Every stage runs, in under 30 minutes | SC-005 |
-| 15 | `uv run flowworld capstone --tier laptop` | Finishes within 12 hours, under 16 GB of total memory use, with a demo and a valid report card | US6 |
+| 15 | `uv run flowworld capstone --tier laptop` | Finishes within 12 hours, under 16 GB of total memory use, with a demo and a valid report card. The same model follows actions and makes sound | US6, SC-007 |
 | 16 | The same with `--tier baseline` on a 24 GB GPU | Within 24 hours or US$50 | SC-005 |
 
 ## Slice 5: pro
@@ -56,7 +56,7 @@ uv sync
 |---|---|---|---|
 | 17 | `uv run flowworld plan --hours 24 --gpu rtx4090` | Model size, data size, time, and cost, with assumptions shown | US7 |
 | 18 | `uv run flowworld capstone --tier pro` on one data-center GPU | Before the tier is released: a clear "coming" message. After: within 50 hours or US$300, with a playable recorded-game world | FR-051, SC-005 |
-| 19 | Follow appendix G on a 24 GB GPU | A fine-tuned open video model within the measured time | US8 |
+| 19 | Follow appendix G on a 24 GB GPU | Before appendix G is released: a clear "coming" note. After: a fine-tuned open video model within the measured time | US8 |
 
 ## Every change
 
@@ -68,4 +68,4 @@ uv run python tools/check_chapters.py             # parts, readability, links, l
 uv run pytest -m "not gpu and not network"
 ```
 
-All must pass on Linux, macOS, and Windows. To test the checker itself, remove a chapter's quiz, then a picture's text description: each time the check must fail and name the missing part (US9, FR-065).
+All must pass on Linux, macOS, and Windows. Before each release, the same tests and the smoke runs also run on one NVIDIA GPU through `notebooks/cloud_start.ipynb`. To test the checker itself, remove a chapter's quiz, then a picture's text description: each time the check must fail and name the missing part (US9, FR-065).

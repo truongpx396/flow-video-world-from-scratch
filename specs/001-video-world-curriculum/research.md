@@ -72,7 +72,7 @@ Three lessons came out of it:
 - **Decision**: a DiT with adaLN-Zero, three-axis rotary positions, and **split** attention (space, then time). Full attention is built first in chapter 05 as the simple version, then compared.
 - **Rationale**: *measured* 2.18 times faster per training step. It also makes causality easy to teach, because only the time layers need a mask, and only they need a cache.
 - **Limits**: speed was measured, quality was not. T1 compares both.
-- **Risk for SC-008**: this gain already arrives in chapter 05. Trials T1 and T2 must show what chapters 07 and 08 add beyond it toward the 3 times target.
+- **Risk for SC-008**: this gain already arrives in chapter 05. Trial T2 must show what chapters 07 and 08 add beyond it toward the 3 times target. Its baseline is the split-attention model on 64×64 pixels without speed-ups.
 - **Alternatives**: full attention everywhere (slower here; it is what Wan uses, so it goes in the "In real models" box); window or linear attention (chapter 17).
 
 ### D4. Pixels or compressed video
@@ -104,7 +104,7 @@ Three lessons came out of it:
 ### D8. Sound
 
 - **Decision**: 16 kHz mono with a small self-built autoencoder that gives about 4 sound tokens per video frame. The Descript Audio Codec (MIT code and weights) is the comparison. The default joint model has two linked streams, one for each kind of data. A single shared stream is the comparison.
-- **Rationale**: sound and video need different widths, and the video half can start from the world model already trained. The token count is a starting guess for T6.
+- **Rationale**: sound and video need different widths, and the video half can start from the whole-clip model of chapter 10. Part IV therefore does not need Part III. The token count is a starting guess for T6. D19 covers sound in the playable world.
 - **Alternatives**: EnCodec (its weights carry no license tag on Hugging Face); Mimi (CC BY 4.0, usable, but designed for speech).
 
 ### D9. Timing sound against picture
@@ -125,7 +125,7 @@ Three lessons came out of it:
 - **Decision**: [`p-doom/coinrun-dataset`](https://huggingface.co/datasets/p-doom/coinrun-dataset). *Cited*: CC0, 50 million 64×64 frames with actions, 63.6 GB. Learners download only a part of it.
 - **Rationale**: it has actions, a clear license, and small frames that suit the budget.
 - **Limits**: the recordings come from random play, so skilled behavior is missing. The dataset page mentions no sound, which FR-052 allows. The game's art has its own terms (CC0 and CC BY in the part we read), so the dataset card must give credit.
-- **Scoring**: this world has no known answers. A small network trained on real clips guesses the action between two frames. Its accuracy on real clips is shown beside the `action` score. Picture quality uses `fvd`, a standard video score.
+- **Scoring**: this world has no known answers. A small network trained on real clips guesses the action between two frames. Its accuracy on real clips is shown beside the `action` score. Picture quality uses `fvd`, a standard video score. Its pretrained scoring network is not chosen yet. The choice needs a clear license, and belongs to the pro tier only.
 - **Alternatives**:
   - [OpenAI VPT](https://github.com/openai/Video-Pre-Training) Minecraft recordings: the code is MIT, but we found no stated license for the recordings. **Not used.**
   - [`p-doom/doom-dataset`](https://huggingface.co/datasets/p-doom/doom-dataset): CC0, but which game assets were used is unconfirmed. Possible second world.
@@ -163,6 +163,34 @@ Three lessons came out of it:
 - **Rationale**: the course relies on color, motion, and sound. Adding the rules later would mean redoing finished chapters.
 - **Alternatives**: no rules (shuts some learners out); the full WCAG 2.2 AA standard (needs an audit, and the owner did not ask for it).
 
+### D17. Packages for loading comparison models
+
+- **Decision**: one optional dependency group, `compare`, with `transformers` and `diffusers` (both Apache-2.0). It loads T5-small, DINOv2, Descript Audio Codec, and the Wan2.2 autoencoder. No core module imports it. Without it, a comparison section shows its saved result and says how to install the group.
+- **Rationale**: *checked on 2026-12-25*: `transformers` has the first three, and the `AutoencoderKLWan` class in `diffusers` supports the Wan2.2 version. Principle IX asks for few, justified packages.
+- **Alternatives**: each project's own package (four packages instead of two); hand-written loaders (long code that teaches nothing here).
+- **Note**: the `descript/dac_16khz` weights page shows no license tag. The main Descript project states MIT for code and weights. Record both links in `components.toml`.
+
+### D18. The standard video score in chapter 06
+
+- **Decision**: teach the formula behind FVD with a **small feature network trained in the chapter** on Practice World clips. No pretrained network is needed.
+- **Rationale**: it works offline, needs no license check, and shows the same strengths and weaknesses. Chapter 08 can reuse this network for its smoke run.
+- **Limits**: these scores cannot be compared with FVD in papers, which uses a different network. The chapter must say so, and must not call its score `fvd`.
+- **Alternatives**: the usual pretrained network (a download and a license question in slice 1).
+
+### D19. One model that is steerable, fast, and has sound
+
+- **Decision**: chapter 21 builds it in three steps. Start from the causal world model of chapters 12 and 13. Add the sound stream from chapter 16, with its own mask over time. Then apply the default few-step method to picture and sound together.
+- **Rationale**: the world is trained first because it is the harder part. Speeding up last means that only one model needs the few-step training. This matches the capstone stages: base, world, sound, fast.
+- **State**: **open**. We have found no small public example. The early T6 tries it at tiny size, and the early T7 tries every stage before chapter 15 is written.
+- **If it fails**: a separate small sound model reads the finished frames and adds sound. The spec must then be corrected, because FR-053 asks for joint sound.
+- **Alternatives**: teach it in chapter 16 (Part IV would then need Part III); add sound after the few-step training (the sound part would need its own speed-up).
+
+### D20. Practice World features instead of one level number
+
+- **Decision**: settings list the features that are on, such as `features = ["actions", "sound"]`. Levels 1 to 5 stay as the teaching order.
+- **Rationale**: the capstone needs collisions, hiding, actions, and sound in one world. A single number cannot say that.
+- **Alternatives**: a level 6 with everything on (hides which features matter, and cannot express chapter 16).
+
 ## Reused parts and their licenses
 
 Checked on 2026-12-24 from each project's page. All are optional on the laptop tier.
@@ -174,6 +202,8 @@ Checked on 2026-12-24 from each project's page. All are optional on the laptop t
 | Descript Audio Codec | Compress sound | MIT |
 | T5-small | Read prompts | Apache-2.0 |
 | DINOv2-small | Pretrained features for faster training (chapter 08 only, not in the capstone) | Apache-2.0 |
+| Feature network for `fvd` | Score the pro tier | Not chosen yet |
+| One open video model | Fine-tuning in appendix G only | Not chosen yet. Must be permissive |
 
 ## What is still open
 
@@ -183,4 +213,7 @@ No question blocks the design. These need trials, because only a run can answer 
 2. Does the causal, steerable model stay stable at this size? (T4)
 3. Which few-step method works on a small model? (T5)
 4. Can joint sound reach under 100 ms? (T6)
-5. Do all the stages fit in 12 hours together? (T7)
+5. Can one model be steerable, fast, and have sound, and do all the stages fit in 12 hours together? (T7)
+6. Do Part II's techniques make training 3 times faster? (T2)
+7. Does the baseline tier stay within 24 hours or US$50? (T9)
+8. Do the pro techniques show a clear effect at laptop size? (T10)

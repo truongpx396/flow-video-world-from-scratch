@@ -61,6 +61,8 @@ Every runnable cell is followed by an **Expected output** block.
 | Sounds | each one has a matching visual, such as a waveform with impacts marked |
 | Diagram and chart colors | only from the shared color list in `docs/conventions.md`, which color-blind learners can tell apart |
 
+**Other learner pages.** Appendices, `docs/`, and `README.md` follow the rules for sentence length, terms, links, pictures, sounds, and colors. Tables and lists of links, such as `docs/resources.md`, are checked for links only. An appendix also has a short `chapter.toml` (data-model §1).
+
 Checked by a reviewer: hand-checkable examples, tone, formula explanations (FR-017), honest claims, useful text descriptions, and color never being the only clue (FR-065).
 
 ## Tests

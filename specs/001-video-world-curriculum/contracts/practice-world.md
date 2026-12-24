@@ -4,15 +4,21 @@ A small, deterministic world that produces video with known answers. Code: `flow
 
 ## Levels
 
-| Level | Adds | First used |
-|---|---|---|
-| 1 | One moving object that bounces off walls | ch05 |
-| 2 | Several objects that collide | ch07 |
-| 3 | A wall that hides objects | ch13 |
-| 4 | One object the learner controls: `none, up, down, left, right` | ch12 |
-| 5 | A sound at every impact. Pitch depends on the object, loudness on impact speed | ch15 |
+| Level | Feature name | Adds | First used |
+|---|---|---|---|
+| 1 | (none) | One moving object that bounces off walls | ch05 |
+| 2 | `collisions` | Several objects that collide | ch07 |
+| 3 | `hiding` | A wall that hides objects | ch13 |
+| 4 | `actions` | One extra object the learner controls: `none, up, down, left, right` | ch12 |
+| 5 | `sound` | A sound at every impact. Pitch depends on the object, loudness on impact speed | ch15 |
 
-Levels are independent switches, not a strict ladder. Chapters 02 to 04 use 2D points and single frames.
+**Levels are the teaching order. Settings list features instead**, so any of them can be combined (FR-023):
+
+- `features = []` is level 1.
+- `features = ["actions"]` is one free object and one controlled object.
+- `features = ["collisions", "hiding", "actions", "sound"]` is the capstone world.
+
+An unknown feature name is an error. Without `collisions`, objects pass in front of each other, and `visible` records it. Chapters 02 to 04 use 2D points and single frames.
 
 ## Defaults
 
@@ -25,7 +31,7 @@ Levels are independent switches, not a strict ladder. Chapters 02 to 04 use 2D p
 
 ## Clip record
 
-`make_clip(seed, level, settings) -> Clip`. The same arguments give identical arrays on the same platform, and pixel values within 1/255 across platforms.
+`make_clip(seed, features, settings) -> Clip`. Every field is always present: without `actions`, all actions are `none`, and without `sound`, the audio is silent. The same arguments give identical arrays on the same platform, and pixel values within 1/255 across platforms.
 
 | Field | Shape or type | Meaning |
 |---|---|---|
@@ -61,4 +67,5 @@ Levels are independent switches, not a strict ladder. Chapters 02 to 04 use 2D p
 - **Scorers are tested on real clips first.** On true clips, every 0-to-1 score is at least 0.99 and `sync_ms` is at most 20.
 - **Scorers are tested on broken clips too.** Frozen, melting, wrong-color, teleporting, and late-sound clips must each fail the matching score.
 - **`speed_ratio` is always shown with `motion`**, because a frozen object also moves "in a straight line".
+- **Scores work when features are combined.** `motion` and `speed_ratio` use only the objects the learner does not control. `sync_ms` counts only impacts that can be seen. Tests cover the world with every feature on.
 - **`sync_ms` finds impacts from fitted paths, not from the nearest frame.** One frame lasts 100 ms, which is as large as the whole target, so frame-level timing is too coarse.

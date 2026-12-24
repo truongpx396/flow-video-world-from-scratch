@@ -24,6 +24,8 @@ Everything is stored in plain files (TOML, JSON, Markdown). There is no database
 | `references` | list, at least 3 | existing headings in `docs/resources.md` |
 | `last_checked` | date | at most 6 months old when released (SC-014) |
 
+**Appendices** use the same record in `appendices/appX_slug/chapter.toml`, with only `id`, `slug`, `title`, `part`, `slice`, `status`, `references`, and `last_checked`.
+
 **Status:** `planned → draft → ready → released`. A released chapter becomes `stale` after 6 months or when a check fails, and returns to `released` once fixed.
 
 - `draft`: may be merged if its tests pass. Never linked from learner pages.
@@ -93,7 +95,7 @@ Fixed fields: problem, pattern, where it is used, measured benefit (a result id 
 | Field | Rules |
 |---|---|
 | `id`, `source`, `revision` | exact version |
-| `purpose` | `video_compression`, `sound_compression`, or `text_understanding` (FR-053). `training_features` is allowed in chapter 08 only, never in the capstone |
+| `purpose` | `video_compression`, `sound_compression`, or `text_understanding` (FR-053). `training_features` is allowed in chapter 08 only. `evaluation` may only score results, in the pro tier. `practitioner` is allowed in appendix G only. The default capstone never trains or generates with these last three |
 | `license`, `limits` | regional or commercial limits in plain words |
 | `taught_in` | chapter that explains it |
 | `scratch_option` | the learner-built replacement |

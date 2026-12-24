@@ -4,7 +4,7 @@
   "title": "Capstone Report Card",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "tier", "world", "git_commit", "settings_sha", "seed", "date", "hardware", "hours", "cost_usd", "reused_parts", "scores", "play", "stages"],
+  "required": ["schema_version", "tier", "world", "git_commit", "settings_sha", "seed", "date", "hardware", "hours", "peak_memory_gb", "cost_usd", "reused_parts", "scores", "play", "stages"],
   "properties": {
     "schema_version": { "const": "1.0" },
     "tier": { "enum": ["smoke", "laptop", "baseline", "pro"] },
@@ -24,6 +24,7 @@
       }
     },
     "hours": { "type": "number", "minimum": 0 },
+    "peak_memory_gb": { "type": "number", "exclusiveMinimum": 0, "description": "Laptops: total memory in use, including the system. GPU machines: peak GPU memory" },
     "cost_usd": { "type": "number", "minimum": 0, "description": "0 for a machine you own" },
     "reused_parts": { "type": "array", "items": { "type": "string" }, "description": "Empty means everything was trained from scratch" },
     "scores": {
@@ -74,7 +75,7 @@
       "then": { "properties": { "world": { "const": "recorded_game" }, "scores": { "required": ["action", "fvd"] } } }
     },
     { "if": { "properties": { "tier": { "const": "smoke" } } }, "then": { "properties": { "hours": { "maximum": 0.5 } } } },
-    { "if": { "properties": { "tier": { "const": "laptop" } } }, "then": { "properties": { "hours": { "maximum": 12 } } } },
+    { "if": { "properties": { "tier": { "const": "laptop" } } }, "then": { "properties": { "hours": { "maximum": 12 }, "peak_memory_gb": { "exclusiveMaximum": 16 } } } },
     { "if": { "properties": { "tier": { "const": "baseline" } } }, "then": { "anyOf": [ { "properties": { "hours": { "maximum": 24 } } }, { "properties": { "cost_usd": { "exclusiveMinimum": 0, "maximum": 50 } } } ] } },
     { "if": { "properties": { "tier": { "const": "pro" } } }, "then": { "anyOf": [ { "properties": { "hours": { "maximum": 50 } } }, { "properties": { "cost_usd": { "exclusiveMinimum": 0, "maximum": 300 } } } ] } }
   ],

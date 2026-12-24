@@ -73,7 +73,7 @@ A beginner sets up their computer and, in the first session, generates a short c
 
 1. **Given** a fresh supported laptop, **When** the learner follows the setup page, **Then** they see a generated clip within 30 minutes, without training anything.
 2. **Given** the flow matching chapter, **When** the learner moves points from noise to a target shape, **Then** they can watch each step of the path and match one hand-worked step exactly.
-3. **Given** chapter 05, **When** the learner trains the video model on the reference laptop, **Then** training finishes within the laptop limit and the clips show recognizable moving objects.
+3. **Given** chapter 05, **When** the learner trains the video model on the reference laptop, **Then** training finishes within the laptop limit, and the clips show objects that keep their shape and move, with scores inside the reference range.
 4. **Given** the learner's trained model, **When** they run the evaluation from chapter 06, **Then** they get scores for object shape, motion, and consistency next to the reference range.
 5. **Given** a deliberately broken model in chapter 06, **When** the learner compares its output with the failure gallery, **Then** they can name the likely cause and confirm the fix.
 
@@ -151,7 +151,7 @@ The learner runs one command that repeats the whole path: data, compression, bas
 
 **Why this priority**: it joins every chapter into one reproducible result and proves the learner's skill.
 
-**Independent Test**: on each tier's reference hardware, the capstone finishes within its limit and produces a report card and a working demo.
+**Independent Test**: on the reference hardware of each released tier, the capstone finishes within its limit and produces a report card and a working demo.
 
 **Acceptance Scenarios**:
 
@@ -190,7 +190,7 @@ A practitioner wants to use existing open models. The course shows where each id
 **Acceptance Scenarios**:
 
 1. **Given** a finished core chapter, **When** the learner opens its "In real models" box, **Then** it points to the matching part of at least one open model and explains the differences.
-2. **Given** an open video model with a permissive license, **When** the learner follows the fine-tuning recipe, **Then** they finish within the documented time on one 24 GB GPU.
+2. **Given** an open video model with a permissive license, **When** the learner follows the fine-tuning recipe, **Then** they finish within the documented time on one 24 GB GPU. This applies once appendix G is released.
 3. **Given** a model or dataset the learner wants to use, **When** they check the license guide, **Then** they can tell whether use is allowed in their region and for their purpose.
 
 ---
@@ -282,7 +282,7 @@ A contributor adds or improves a chapter. A template, a finished pilot chapter, 
 **D. Practice World**
 
 - **FR-022**: The course MUST provide a generated Practice World that works offline and gives, for every clip, the true object positions, actions, caption, and sound events.
-- **FR-023**: The Practice World MUST offer increasing difficulty levels: one moving object; several objects with collisions; hidden objects; actions from the learner; and impact sounds. Each chapter MUST use the simplest level that shows its idea.
+- **FR-023**: The Practice World MUST offer increasing difficulty levels: one moving object; several objects with collisions; hidden objects; actions from the learner; and impact sounds. Each chapter MUST use the simplest level that shows its idea. The levels MUST also work together in one world, because the capstone uses all of them at once.
 - **FR-024**: The same seed and settings MUST always produce the same clip.
 - **FR-025**: The course MUST provide automatic scores based on the true answers for: object shape, motion, prompt match, action following, memory of hidden objects, change in quality over time, and sound timing.
 - **FR-026**: Chapters MUST also show at least one step beyond the Practice World with real or recorded-game video, so learners see where the simple world stops being realistic. This MUST happen at least in chapters 09 and 10, and in the capstone's pro tier once that is released.
@@ -333,9 +333,9 @@ A contributor adds or improves a chapter. A template, a finished pilot chapter, 
 **H. Capstone**
 
 - **FR-051**: One command MUST run the complete capstone, with smoke, laptop, baseline, and pro tiers that share the same code and differ only in settings. The pro tier MUST be listed as "coming" until a complete measured run of it exists. That run may be contributed by someone else.
-- **FR-052**: The laptop and baseline tiers MUST produce a Practice World that responds to actions, plays live, and generates matching sound. The pro tier MUST produce an action-controlled world learned from openly released recorded-game video. Sound is optional there.
-- **FR-053**: The default capstone MUST train the video, world, and joint sound parts from scratch. Pretrained parts MAY be used only for video compression, sound compression, and text understanding. Each MUST be clearly labelled, licensed, and explained in a chapter. A version of the laptop tier with no pretrained parts MUST also exist.
-- **FR-054**: The capstone MUST produce a report card with all scores, frame rate, response delay, time, cost, hardware, settings, and seed. A public format MUST allow report cards to be compared within each tier.
+- **FR-052**: The laptop and baseline tiers MUST produce a Practice World that responds to actions, plays live, and generates matching sound. The pro tier MUST produce an action-controlled world learned from openly released recorded-game video. Sound is optional there. Chapter 21 MUST teach how the playable world and the sound model are joined into one fast model.
+- **FR-053**: The default capstone MUST train the video, world, and joint sound parts from scratch. Pretrained parts MAY be used only for video compression, sound compression, and text understanding. Each MUST be clearly labelled, licensed, and explained in a chapter. A pretrained network MAY also be used to score results, but never to train or generate. A version of the laptop tier with no pretrained parts MUST also exist.
+- **FR-054**: The capstone MUST produce a report card with all scores, frame rate, response delay, time, peak memory, cost, hardware, settings, and seed. A public format MUST allow report cards to be compared within each tier.
 
 **I. Quality, licensing, and maintenance**
 
@@ -377,11 +377,11 @@ A contributor adds or improves a chapter. A template, a finished pilot chapter, 
 | | 18 | Many GPUs | Split training and measure how well it scales |
 | | 19 | Fine-tuning and preferences | Adapt a model with little data and improve it with feedback |
 | | 20 | Smaller, faster, shipped | Compress the model and stream a live demo |
-| | 21 | Capstone: build the world in one command | Reproduce the full system and publish a report card |
+| | 21 | Capstone: build the world in one command | Join the playable world with sound, reproduce the full system, and publish a report card |
 
 **Appendices:** A. framework primer · B. math refresher · C. map of open production models · D. troubleshooting and failure gallery · E. hardware and cost · F. glossary · G. practitioner path: fine-tune an open video model and turn it into a world model · H. license guide
 
-**Dependencies between parts:** Parts 0 to II are read in order. Part III and Part IV both need Part II, but not each other. Chapters 17 to 20 need Part III. The capstone (chapter 21) needs Parts III and IV, but not chapters 17 to 20, so its laptop and baseline tiers can be released earlier.
+**Dependencies between parts:** Parts 0 to II are read in order. Part III and Part IV both need Part II, but not each other. Chapter 16 therefore joins sound to whole clips, and chapter 21 joins sound to the playable world. Chapters 17 to 20 need Part III. The capstone (chapter 21) needs Parts III and IV, but not chapters 17 to 20, so its laptop and baseline tiers can be released earlier.
 
 ### Release slices
 
@@ -394,6 +394,8 @@ A contributor adds or improves a chapter. A template, a finished pilot chapter, 
 | 5 | Chapters 17–20, appendices C, G | The skills to scale up and use open models |
 
 The pro capstone tier is not part of a slice. It is released when a complete measured run exists (FR-051).
+
+Two results in slice 5 need rented GPUs that have no budget, so they do not block its release. Chapter 18 is released with a measured two-process run on the reference laptop, and its GPU scaling shows "not yet measured" until someone measures it. Appendix G stays "coming" until a complete measured run of its recipe exists.
 
 The Patterns Handbook, efficiency ledger, and failure gallery grow with every slice.
 
@@ -460,11 +462,11 @@ The Patterns Handbook, efficiency ledger, and failure gallery grow with every sl
 - **Meaning of "from scratch":** learners write and train every core idea at small scale. Large pretrained parts are reused only as FR-053 allows.
 - **Scope of results (confirmed 2026-12-24):** the course trains *narrow* models: small worlds and short prompts. It does not promise a general text-to-video model, because published examples report from about 18,000 to 665,000 GPU hours, or budgets near US$200,000 (see [resources, section 14](../../docs/resources.md#14-what-training-costs)).
 - **Basis for targets:** two outside results suggest the limits are realistic. A small public video transformer reports about 8.5 hours of training on an Apple M4. The WDDQ paper reports a Minecraft world model trained in under 50 hours on one GPU. These are not our own measurements, so FR-060 requires trial runs before each slice.
-- **Largest open risks:** few-step training and joint sound at laptop scale have no small public example that we found. They need the earliest trial runs. The pro tier also depends on the terms of the recorded-game data, which must be confirmed during planning.
+- **Largest open risks:** few-step training and joint sound at laptop scale have no small public example that we found. They need the earliest trial runs. The largest risk is the capstone model, which must be steerable, fast, and have sound at the same time. Planning confirmed that the recorded-game data for the pro tier is CC0. Some of the game's art needs credit.
 - **Closed commercial models:** no architecture report was found for Veo 3.1, Kling 4.0, or Seedance 2.5, and no open weights for Wan 3.0. The course teaches from open models with permissive licenses.
 - **Language and format:** plain English text in a public repository with notebooks and a website. Recorded video lectures and translations are out of scope for the first version.
 - **Licensing of the course:** code under the repository's existing open license. Written text and images use CC BY 4.0 (FR-061).
-- **Testing budget:** the project spends at most about US$150 in total on rented GPUs for testing the capstone. This covers the baseline tier only: three runs at its US$50 limit, with nothing left for failed runs. Trials therefore start small, and results are still shown as a range (FR-031).
+- **Testing budget:** the project spends at most about US$150 in total on rented GPUs for testing the capstone. This covers the baseline tier only: three runs at its US$50 limit, with nothing left for failed runs. Chapter 18 and appendix G have no rental budget (see Release slices). Trials therefore start small, and results are still shown as a range (FR-031).
 - **Learner feedback:** SC-001 to SC-004 are measured after release, from the public feedback form, so they do not block a release. Each one shows "not yet measured" until at least 10 learners, including at least 5 beginners, have answered. People who choose to answer may not represent all learners, and the results say so.
 - **Out of scope:** realistic humans, voice cloning, production-scale training, robotics deployment, and building a language model or text encoder from scratch.
 - **Dependencies:** the curated list in `docs/resources.md`, open pretrained compression and text parts, and openly released recorded-game video.

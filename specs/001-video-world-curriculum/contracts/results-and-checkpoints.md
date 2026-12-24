@@ -22,7 +22,7 @@ One file per reference measurement. It is the only source for numbers shown in c
 - `kind` is `trial` (feasibility), `reference` (what learners compare with), or `ledger` (one efficiency technique).
 - Reference results use at least 3 seeds and show the lowest and highest value.
 - A chapter refers to a number as `{{result:ch05-laptop.motion}}`. The build replaces it with the range and links to the file. A missing result shows "not yet measured", and that blocks release.
-- For laptop runs, `peak_memory_gb` is the total memory in use on the machine, including the system. It must stay under 16.
+- For laptop runs, `peak_memory_gb` is the total memory in use on the machine, including the system. It must stay under 16. For GPU runs, it is the GPU's peak memory.
 - Outside numbers are written in the text with a citation and never go into `results/`.
 
 ## Checkpoints: `artifacts/manifest.toml`

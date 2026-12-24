@@ -12,7 +12,7 @@ python chapters/ch05_video/summary.py --config chapters/ch05_video/configs/lapto
 |---|---|---|
 | `flowworld doctor` | Check the machine, suggest a track, and say plainly what will not run here | 1 |
 | `flowworld clip` | Generate the first clip with the model bundled in the repository. Works offline | 1 |
-| `flowworld world --level N` | Save and describe a Practice World clip | 1 |
+| `flowworld world [--features LIST]` | Save and describe a Practice World clip. Without a list, one bouncing object. New features arrive with later slices | 1 |
 | `flowworld score RUN_OR_CLIP` | Print scores next to the expected range | 1 |
 | `flowworld fetch ID` | Download a checkpoint and verify its checksum | 2 |
 | `flowworld ledger` | Measure each efficiency technique on this machine | 2 |
@@ -34,5 +34,5 @@ python chapters/ch05_video/summary.py --config chapters/ch05_video/configs/lapto
 | Command | Purpose | Slice |
 |---|---|---|
 | `python tools/build_chapters.py [--check]` | Build notebooks, pages, scripts, and library files. `--check` fails on any difference | 1 |
-| `python tools/check_chapters.py` | Check chapter parts, readability, links, and licenses | 1 |
+| `python tools/check_chapters.py` | Check chapter parts, readability, links, and licenses. Also checks the text and links of appendices, `docs/`, and `README.md` | 1 |
 | `python tools/build_reference.py [--check]` | Build the targets page, failure gallery, and ledger from result and failure files | 1 |
