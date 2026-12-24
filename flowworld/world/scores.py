@@ -28,7 +28,8 @@ def score(clip: np.ndarray | Clip, expected: Clip | None = None) -> dict[str, fl
     size = frames.shape[1]
     if expected is None:
         shape = SHAPES[seen["fit"].mean(1).argmax()]
-        color = list(COLORS)[np.bincount(seen["color"], minlength=len(COLORS))[: len(COLORS)].argmax()]
+        votes = np.bincount(seen["color"], minlength=len(COLORS))[: len(COLORS)]
+        color = list(COLORS)[votes.argmax()]
         real_speed = (SLOWEST + FASTEST) / 2 * size / 32
     else:
         shape, color = expected.objects[0]["shape"], expected.objects[0]["color"]

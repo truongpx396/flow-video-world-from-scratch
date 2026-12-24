@@ -1,0 +1,15 @@
+question = "Does the causal model follow actions, stay stable, and remember hidden objects?"
+fallback = "Shorter worlds, more self-rollout training, or a longer memory window"
+blocks = ["slice 3"]
+outcome = "open"
+result = ""
+
+# Early pass: does it follow actions at all? A model that ignores them scores about 0.2,
+# because there are five actions.
+[pass_bar.early]
+action = { min = 0.6 }
+
+[pass_bar.full]
+action = { min = 0.9 }
+shape_after_10s = { min = 0.8 }
+memory = { min = 0.8 }

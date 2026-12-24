@@ -32,6 +32,7 @@ packages = ["flowworld"]
 testpaths = ["tests"]
 # importlib mode lets every chapter use the same test file names.
 addopts = "-ra --import-mode=importlib --strict-markers"
+pythonpath = ["."] # tests also cover tools/
 markers = [
     "gpu: needs an NVIDIA GPU",
     "network: needs internet access",

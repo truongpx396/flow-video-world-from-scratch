@@ -1,0 +1,13 @@
+question = "Can sound joined to whole clips stay in time, and is it also possible when time runs forward only?"
+fallback = "More sound tokens, or a higher frame rate for sound chapters"
+blocks = ["slice 4"]
+outcome = "open"
+result = ""
+
+# Early pass: is the timing better than chance? Sounds placed at random are about 300 ms off.
+[pass_bar.early]
+sync_ms_whole_clip = { max = 150 }
+sync_ms_causal = { max = 200 }
+
+[pass_bar.full]
+sync_ms_whole_clip = { max = 100 }
