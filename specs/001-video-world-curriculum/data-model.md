@@ -30,7 +30,7 @@ Everything is stored in plain files (TOML, JSON, Markdown). There is no database
 - `ready`: every item of the constitution's Definition of Done holds.
 - `released`: the project owner has released its slice.
 
-Study time and reading time are measured by the build tool and pilot feedback, not typed in by hand.
+Study time and reading time are measured by the build tool and the public feedback form, not typed in by hand.
 
 ## 2. Trial: `trials/tNN_name/`
 

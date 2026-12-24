@@ -5,7 +5,7 @@ These checks prove that each release slice works. They follow [contracts/cli.md]
 ## Before you start
 
 - Python 3.12, `uv`, `git`, and about 5 GB of free disk space for slice 1
-- Slices 1 to 4: a recent 16 GB laptop. For training runs, one with graphics acceleration
+- Slices 1 to 4: the reference laptop named in the spec, or a similar one with at least 16 GB. Others may be slower
 - Baseline and pro checks: one 24 GB GPU, or one data-center GPU
 
 ```bash
@@ -47,7 +47,7 @@ uv sync
 |---|---|---|---|
 | 13 | Run chapter 16 | Clips with sound, and `sync_ms` below 100 | US5, SC-007 |
 | 14 | `uv run flowworld capstone --tier smoke` | Every stage runs, in under 30 minutes | SC-005 |
-| 15 | `uv run flowworld capstone --tier laptop` | Finishes within 12 hours with a demo and a valid report card | US6 |
+| 15 | `uv run flowworld capstone --tier laptop` | Finishes within 12 hours, under 16 GB of total memory use, with a demo and a valid report card | US6 |
 | 16 | The same with `--tier baseline` on a 24 GB GPU | Within 24 hours or US$50 | SC-005 |
 
 ## Slice 5: pro
@@ -55,7 +55,7 @@ uv sync
 | # | Do this | Expect | Covers |
 |---|---|---|---|
 | 17 | `uv run flowworld plan --hours 24 --gpu rtx4090` | Model size, data size, time, and cost, with assumptions shown | US7 |
-| 18 | `uv run flowworld capstone --tier pro` on one data-center GPU | Within 50 hours or US$300, with a playable recorded-game world | SC-005 |
+| 18 | `uv run flowworld capstone --tier pro` on one data-center GPU | Before the tier is released: a clear "coming" message. After: within 50 hours or US$300, with a playable recorded-game world | FR-051, SC-005 |
 | 19 | Follow appendix G on a 24 GB GPU | A fine-tuned open video model within the measured time | US8 |
 
 ## Every change
@@ -68,4 +68,4 @@ uv run python tools/check_chapters.py             # parts, readability, links, l
 uv run pytest -m "not gpu and not network"
 ```
 
-All must pass on Linux, macOS, and Windows. To test the checker itself, remove a chapter's quiz: the check must fail and name the missing part (US9).
+All must pass on Linux, macOS, and Windows. To test the checker itself, remove a chapter's quiz, then a picture's text description: each time the check must fail and name the missing part (US9, FR-065).

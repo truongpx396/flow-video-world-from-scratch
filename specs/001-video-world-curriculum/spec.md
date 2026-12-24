@@ -44,6 +44,11 @@
 - Q: What should the final project be? → A: A playable Practice World with sound, plus a world learned from recorded-game video at the pro tier. It is not a general text-to-video model.
 - Q: What time and cost limits should the capstone be designed around? → A: Laptop: 12 hours. Baseline: one 24 GB GPU for 24 hours or US$50. Pro: one data-center GPU for 50 hours or US$300.
 - Q: Which chapter should be the pilot? → A: Chapter 02, flow matching on 2D points.
+- Q: What should happen if 10 test learners, including 5 beginners, cannot be found for the pilot chapter? → A: The project owner reviews the pilot. Public feedback is collected after release.
+- Q: How much can be spent in total on rented GPUs to test the two larger capstone tiers? → A: Up to about US$150. The baseline tier is measured. The pro tier stays "coming" until measured runs exist.
+- Q: Which computer should be the official reference laptop? → A: An Apple M4 Pro with 24 GB, with every laptop run kept under 16 GB of total memory use.
+- Q: Which license should the written text and images use? → A: CC BY 4.0. Code stays under Apache-2.0.
+- Q: How far must the course go to support learners who cannot see colors clearly, cannot hear, or use a screen reader? → A: Basic rules in every chapter (FR-065). No formal standard or audit is required.
 
 ---
 
@@ -151,7 +156,7 @@ The learner runs one command that repeats the whole path: data, compression, bas
 **Acceptance Scenarios**:
 
 1. **Given** any supported laptop, **When** the learner runs the smoke version, **Then** every stage finishes in under 30 minutes in total. Quality is not expected.
-2. **Given** the hardware for a tier, **When** the learner runs that tier, **Then** it finishes within the limit in SC-005 and produces the demo and report card.
+2. **Given** the hardware for a tier, **When** the learner runs that released tier, **Then** it finishes within the limit in SC-005 and produces the demo and report card.
 3. **Given** an interrupted run, **When** the learner starts it again, **Then** it continues from the last saved point without repeating finished stages.
 4. **Given** a finished report card, **When** the learner submits it, **Then** it can be compared by quality, time, cost, and hardware.
 
@@ -207,6 +212,7 @@ A contributor adds or improves a chapter. A template, a finished pilot chapter, 
 
 ### Edge Cases
 
+- **Learner cannot see colors clearly, cannot hear, or uses a screen reader:** the text descriptions, shape labels, and sound visuals in FR-065 carry the same information.
 - **Laptop without graphics acceleration:** the learner completes every quick run, and uses provided checkpoints or a free cloud notebook for training runs. The setup check says this up front.
 - **Different hardware brands:** each chapter lists known differences and a tested alternative where a feature is unavailable.
 - **Out of memory:** every training run states its memory need and gives an ordered list of settings to reduce it.
@@ -267,7 +273,11 @@ A contributor adds or improves a chapter. A template, a finished pilot chapter, 
 - **FR-018**: Every code block MUST follow a plain-language explanation, stay within 40 lines, and use the same names for the same things across the course.
 - **FR-019**: The course MUST use one fixed convention for the direction of time in flow matching (which end is noise and which is data). It MUST include a table that translates it to the conventions used in major papers and codebases.
 - **FR-020**: Moving or audible concepts MUST be shown by animation, video, or sound, not by text alone.
-- **FR-021**: The rules in FR-005, FR-008, FR-015, FR-016, and FR-018 MUST be checked automatically where measurable, and by a reviewer otherwise.
+- **FR-021**: The rules in FR-005, FR-008, FR-015, FR-016, FR-018, and FR-065 MUST be checked automatically where measurable, and by a reviewer otherwise.
+- **FR-065**: Every chapter and the live demo MUST follow these accessibility rules:
+  - every picture and animation has a text description;
+  - colors can be told apart by color-blind learners, and color is never the only clue;
+  - every sound has a matching visual, such as a waveform with its impacts marked.
 
 **D. Practice World**
 
@@ -275,7 +285,7 @@ A contributor adds or improves a chapter. A template, a finished pilot chapter, 
 - **FR-023**: The Practice World MUST offer increasing difficulty levels: one moving object; several objects with collisions; hidden objects; actions from the learner; and impact sounds. Each chapter MUST use the simplest level that shows its idea.
 - **FR-024**: The same seed and settings MUST always produce the same clip.
 - **FR-025**: The course MUST provide automatic scores based on the true answers for: object shape, motion, prompt match, action following, memory of hidden objects, change in quality over time, and sound timing.
-- **FR-026**: Chapters MUST also show at least one step beyond the Practice World with real or recorded-game video, so learners see where the simple world stops being realistic. This MUST happen at least in chapters 09, 10, and the capstone's largest tier.
+- **FR-026**: Chapters MUST also show at least one step beyond the Practice World with real or recorded-game video, so learners see where the simple world stops being realistic. This MUST happen at least in chapters 09 and 10, and in the capstone's pro tier once that is released.
 
 **E. Runs that work and can be repeated**
 
@@ -322,7 +332,7 @@ A contributor adds or improves a chapter. A template, a finished pilot chapter, 
 
 **H. Capstone**
 
-- **FR-051**: One command MUST run the complete capstone, with smoke, laptop, baseline, and pro tiers that share the same code and differ only in settings.
+- **FR-051**: One command MUST run the complete capstone, with smoke, laptop, baseline, and pro tiers that share the same code and differ only in settings. The pro tier MUST be listed as "coming" until a complete measured run of it exists. That run may be contributed by someone else.
 - **FR-052**: The laptop and baseline tiers MUST produce a Practice World that responds to actions, plays live, and generates matching sound. The pro tier MUST produce an action-controlled world learned from openly released recorded-game video. Sound is optional there.
 - **FR-053**: The default capstone MUST train the video, world, and joint sound parts from scratch. Pretrained parts MAY be used only for video compression, sound compression, and text understanding. Each MUST be clearly labelled, licensed, and explained in a chapter. A version of the laptop tier with no pretrained parts MUST also exist.
 - **FR-054**: The capstone MUST produce a report card with all scores, frame rate, response delay, time, cost, hardware, settings, and seed. A public format MUST allow report cards to be compared within each tier.
@@ -331,11 +341,11 @@ A contributor adds or improves a chapter. A template, a finished pilot chapter, 
 
 - **FR-055**: Tests and quick runs for affected chapters MUST run automatically on every change, on the three major desktop systems. The full set MUST run on a regular schedule.
 - **FR-056**: A template and contribution guide MUST exist, and automatic checks MUST list any missing chapter part.
-- **FR-057**: Chapter 02 MUST be finished first as the **pilot chapter** and MUST set the tone, depth, and template for the others. Learner feedback on the pilot MUST be reviewed before other chapters are written.
+- **FR-057**: Chapter 02 MUST be finished first as the **pilot chapter** and MUST set the tone, depth, and template for the others. The project owner MUST review and approve the pilot before other chapters are written. Every released chapter MUST link to a public feedback form, and the owner MUST review the answers before the next release slice starts.
 - **FR-058**: The course MUST be released in finished slices, as listed under Release slices. Learner-facing pages MUST link only to released chapters. Planned chapters MAY be listed as "coming" without a link.
 - **FR-059**: A supporting tool MUST be built only when a chapter in the current release slice needs it.
 - **FR-060**: Before the chapters of a release slice are written, trial runs MUST confirm that its time, memory, and quality targets are realistic. If a target is missed, the spec MUST be updated openly.
-- **FR-061**: Every dataset, checkpoint, and reused part MUST state its license and any regional or commercial limits. Code from sources without a license, or with non-commercial terms, MUST NOT be copied into the course.
+- **FR-061**: The course's own text and images MUST be published under CC BY 4.0, and its code under Apache-2.0. Both MUST be stated in the repository and on the website. Every dataset, checkpoint, and reused part MUST state its license and any regional or commercial limits. Code from sources without a license, or with non-commercial terms, MUST NOT be copied into the course.
 - **FR-062**: Claims about closed commercial models MUST cite a public source or be marked as unknown.
 - **FR-063**: The course MUST provide a glossary, a troubleshooting guide, a hardware and cost guide, a license guide, and a changelog. Each chapter MUST show when it was last checked.
 - **FR-064**: The course MUST include responsible-use guidance on generated video and sound. It MUST NOT include demos that imitate real people.
@@ -381,7 +391,9 @@ A contributor adds or improves a chapter. A template, a finished pilot chapter, 
 | 2 | Chapters 07–10, appendices E, H | An efficient model that follows prompts |
 | 3 | Chapters 11–14 | A world they can play in real time |
 | 4 | Chapters 15–16, and the laptop and baseline capstone tiers | A playable world with sound |
-| 5 | Chapters 17–20, the pro capstone tier, appendices C, G | The skills to scale up and use open models |
+| 5 | Chapters 17–20, appendices C, G | The skills to scale up and use open models |
+
+The pro capstone tier is not part of a slice. It is released when a complete measured run exists (FR-051).
 
 The Patterns Handbook, efficiency ledger, and failure gallery grow with every slice.
 
@@ -408,10 +420,10 @@ The Patterns Handbook, efficiency ledger, and failure gallery grow with every sl
 
 **Learning**
 
-- **SC-001**: At least 90% of pilot learners see a generated clip on their own machine within **30 minutes** of starting setup.
+- **SC-001**: At least 90% of learners who answer the feedback form see a generated clip on their own machine within **30 minutes** of starting setup.
 - **SC-002**: Learners who know only basic Python train and score their own video model within **15 study hours** (chapters 00 to 06, median, excluding unattended training time).
-- **SC-003**: At least 90% of pilot learners rate each chapter "clear" or "very clear", and at least 80% finish the core exercises without opening the solution more than once.
-- **SC-004**: After chapter 16, at least 85% of pilot learners can correctly explain, in their own words, how flow matching works, why step-by-step video drifts, and how sound stays in time with the picture.
+- **SC-003**: At least 90% of learners who answer the feedback form rate each chapter "clear" or "very clear", and at least 80% finish the core exercises without opening the solution more than once.
+- **SC-004**: After chapter 16, at least 85% of learners who answer the feedback form can correctly explain, in their own words, how flow matching works, why step-by-step video drifts, and how sound stays in time with the picture.
 
 **Results**
 
@@ -420,9 +432,9 @@ The Patterns Handbook, efficiency ledger, and failure gallery grow with every sl
   | Tier | Hardware | Limit | Result |
   |---|---|---|---|
   | Smoke | Any supported laptop | Under 30 minutes | Every stage runs |
-  | Laptop | Reference laptop | At most 12 hours | Playable Practice World with sound |
+  | Laptop | Reference laptop, under 16 GB of memory use | At most 12 hours | Playable Practice World with sound |
   | Baseline | One 24 GB GPU | At most 24 hours or US$50 | Larger, richer Practice World with sound |
-  | Pro | One data-center GPU | At most 50 hours or US$300 | Playable recorded-game world |
+  | Pro | One data-center GPU | At most 50 hours or US$300 | Playable recorded-game world. A planning target until the tier is released (FR-051) |
 
 - **SC-006**: The live demo runs at **10 or more frames per second** on the reference laptop and **20 or more** on one 24 GB GPU, for that hardware's own capstone tier.
 - **SC-007**: The final Practice World follows at least **90%** of actions correctly, and the average gap between an impact and its sound is under **100 milliseconds**.
@@ -444,14 +456,15 @@ The Patterns Handbook, efficiency ledger, and failure gallery grow with every sl
 - **Audience:** learners can read and write basic Python. No deep-learning knowledge is assumed.
 - **Relationship to Omni-from-Scratch:** this course stands on its own. It teaches only the attention and training basics that video needs, and points to Omni-from-Scratch for language models, tokenizers, and speech. No code dependency exists between the two projects.
 - **Tools:** Python with plain, readable deep-learning code, as in the reference project. High-level training libraries appear only in comparison and practitioner sections. Final choices belong to the planning phase.
-- **Reference laptop:** a recent laptop with 16 GB of memory and built-in graphics acceleration. Laptops without it use quick runs, provided checkpoints, or a free cloud notebook.
+- **Reference laptop:** an Apple M4 Pro laptop with 24 GB of memory. Every laptop run stays under 16 GB of total memory use, including the system, so it should also fit on a 16 GB laptop. Pages with laptop results name this machine and warn that other laptops may be slower. Laptops without graphics acceleration use quick runs, provided checkpoints, or a free cloud notebook.
 - **Meaning of "from scratch":** learners write and train every core idea at small scale. Large pretrained parts are reused only as FR-053 allows.
 - **Scope of results (confirmed 2026-12-24):** the course trains *narrow* models: small worlds and short prompts. It does not promise a general text-to-video model, because published examples report from about 18,000 to 665,000 GPU hours, or budgets near US$200,000 (see [resources, section 14](../../docs/resources.md#14-what-training-costs)).
 - **Basis for targets:** two outside results suggest the limits are realistic. A small public video transformer reports about 8.5 hours of training on an Apple M4. The WDDQ paper reports a Minecraft world model trained in under 50 hours on one GPU. These are not our own measurements, so FR-060 requires trial runs before each slice.
 - **Largest open risks:** few-step training and joint sound at laptop scale have no small public example that we found. They need the earliest trial runs. The pro tier also depends on the terms of the recorded-game data, which must be confirmed during planning.
 - **Closed commercial models:** no architecture report was found for Veo 3.1, Kling 4.0, or Seedance 2.5, and no open weights for Wan 3.0. The course teaches from open models with permissive licenses.
 - **Language and format:** plain English text in a public repository with notebooks and a website. Recorded video lectures and translations are out of scope for the first version.
-- **Licensing of the course:** code under the repository's existing open license. The license for the written text is confirmed during planning.
-- **Pilot testing:** at least 10 learners per release slice, including at least 5 beginners, answer a short form after each chapter. SC-001 to SC-004 are measured on this group.
+- **Licensing of the course:** code under the repository's existing open license. Written text and images use CC BY 4.0 (FR-061).
+- **Testing budget:** the project spends at most about US$150 in total on rented GPUs for testing the capstone. This covers the baseline tier only: three runs at its US$50 limit, with nothing left for failed runs. Trials therefore start small, and results are still shown as a range (FR-031).
+- **Learner feedback:** SC-001 to SC-004 are measured after release, from the public feedback form, so they do not block a release. Each one shows "not yet measured" until at least 10 learners, including at least 5 beginners, have answered. People who choose to answer may not represent all learners, and the results say so.
 - **Out of scope:** realistic humans, voice cloning, production-scale training, robotics deployment, and building a language model or text encoder from scratch.
 - **Dependencies:** the curated list in `docs/resources.md`, open pretrained compression and text parts, and openly released recorded-game video.

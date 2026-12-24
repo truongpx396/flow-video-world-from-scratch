@@ -39,11 +39,11 @@ There are no unresolved `NEEDS CLARIFICATION` items. Open performance questions 
 
 ## Constitution Check
 
-*GATE: checked before Phase 0 and again after Phase 1. Constitution v1.0.0.*
+*GATE: checked before Phase 0 and again after Phase 1. Updated after the clarifications of the same day. Constitution v2.0.0.*
 
 | Principle | Before design | After design: how it is met |
 |---|---|---|
-| I. Learner-First Clarity | Pass | Section order and limits are fixed in [chapter-anatomy.md](./contracts/chapter-anatomy.md) and checked by a tool. Flow time is fixed in [config.md](./contracts/config.md) |
+| I. Learner-First Clarity | Pass | Section order and limits are fixed in [chapter-anatomy.md](./contracts/chapter-anatomy.md) and checked by a tool, together with the accessibility rules (FR-065). Flow time is fixed in [config.md](./contracts/config.md) |
 | II. See It Early | Pass | The first clip works offline from a bundled model. Samples are saved during every run. Every chapter has a "Break it on purpose" bug |
 | III. Honest From-Scratch | Pass | Core packages contain no training framework. Reused parts are listed with a license and a self-built option |
 | IV. Runs Small, Scales Clearly | Pass | Each chapter has a smoke run, training chapters 02–16 also have a laptop run, and capstone tiers differ only in settings |
@@ -52,11 +52,11 @@ There are no unresolved `NEEDS CLARIFICATION` items. Open performance questions 
 | VII. No Unmeasured Numbers | Pass | Chapters can show a course number only through a result file. Trial numbers stay in research.md |
 | VIII. Reproducible by Default | Pass | Lockfile, recorded seeds, unknown settings are errors, runs resume |
 | IX. Simple, Single-Source | Pass, with additions justified in [Complexity Tracking](#complexity-tracking) | Each library file has one owner. Later chapters add files and never edit earlier ones |
-| X. Ship Finished Slices | Pass | Slice order below. Tools are scheduled with the slice that first needs them |
+| X. Ship Finished Slices | Pass | Slice order below. The owner approves the pilot, and public feedback is reviewed between slices. Tools are scheduled with the slice that first needs them |
 
 **Result**: no violations. Principles V and VII have no exceptions.
 
-Two items need the owner before the first release: approve the text license ([D15](./research.md#d15-license-for-the-written-text)), and review pilot feedback.
+One item needs the owner before other chapters are written: approve the pilot, chapter 02.
 
 ## Trials
 
@@ -70,15 +70,17 @@ FR-060 requires evidence before chapters are written. Trials are throwaway code 
 | T4 | Does the causal model follow actions and stay stable? | `action` at least 0.9, and `shape` at least 0.8 after 10 seconds | Shorter worlds, more self-rollout training | Slice 3 |
 | T5 | Which few-step method works at this size? | 4 steps or fewer, at least 5 times faster, at most a 10% drop | Use the most stable method as the default and report the others | Slice 3 |
 | T6 | Can joint sound stay in time? | `sync_ms` under 100 | More sound tokens, or a higher frame rate for sound chapters | Slice 4 |
-| T7 | Does the whole laptop capstone fit? | 12 hours, 10 frames per second, on a 16 GB laptop | Smaller world, then correct the spec | Slice 4 |
-| T8 | Does the CoinRun world fit the pro budget? | 50 hours or US$300, and playable | Use less data or a smaller model | Slice 5 |
-| T9 | Does the baseline tier fit one 24 GB GPU? | 24 hours or US$50, 20 frames per second | Reduce size or clip length | Slice 4 |
+| T7 | Does the whole laptop capstone fit? | 12 hours, 10 frames per second, on the reference laptop with total memory use under 16 GB | Smaller world, then correct the spec | Slice 4 |
+| T8 | Does the CoinRun world fit the pro budget? | 50 hours or US$300, and playable | Use less data or a smaller model | Pro tier only, not a slice |
+| T9 | Does the baseline tier fit one 24 GB GPU? | Three runs, each within 24 hours or US$50, 20 frames per second | Reduce size or clip length | Slice 4 |
 
 **State today**: T1 was started on a busy computer and stopped early, so it has no answer yet. Speed measurements favor split attention.
 
 T4 to T6 have two passes. The early pass is small and only asks whether the idea works at all. The full pass uses the bar above.
 
-T8 and T9 rent hardware. **The owner approves the cost before each one.**
+**Rented hardware.** The capstone testing budget is about US$150 in total, and it covers only the baseline tier (T9). That is three runs at the US$50 limit, with nothing left for a failed one. T9 therefore starts with a short, cheap run that predicts the full time and cost, and the full runs must come in a little under US$50 each to pay for it. **The owner approves the cost before each rental.**
+
+T8 has no budget. The pro tier stays "coming" until someone provides a complete measured run (FR-051).
 
 ## How one model grows
 
@@ -99,15 +101,15 @@ Each row adds a module. Earlier modules are not edited.
 
 | Slice | Build first | Then write |
 |---|---|---|
-| 1 | T1 and the early T4–T6. Minimal tools, Practice World level 1, tested scorers | **Chapter 02 (pilot) → learner feedback review** → 01, 03–06, then finish 00 with the chapter 05 model. Appendices A, B, D, F |
+| 1 | T1 and the early T4–T6. Minimal tools, Practice World level 1, tested scorers | **Chapter 02 (pilot) → owner's approval** → 01, 03–06, then finish 00 with the chapter 05 model. Appendices A, B, D, F |
 | 2 | T2, T3. Level 2, checkpoint download, ledger command | Chapters 07–10, appendices E, H |
 | 3 | T4, T5. Levels 3 and 4, live demo | Chapters 11–14 |
 | 4 | T6, T7, T9. Level 5, capstone runner, report cards | Chapters 15–16, capstone chapter 21 (laptop and baseline) |
-| 5 | T8. Budget planner | Chapters 17–20, pro capstone, appendices C, G |
+| 5 | Budget planner | Chapters 17–20, appendices C, G |
 
 Chapter 00 is written early but released with chapter 05, because it needs that chapter's trained model.
 
-The pilot goes to at least 10 learners, including at least 5 beginners. If fewer than 90% find it clear, it is rewritten before any other chapter. The chapter template is taken from the finished pilot.
+The project owner reviews and approves the pilot before any other chapter is written. The chapter template is taken from the approved pilot. Every released chapter links to a public feedback form, and the owner reviews the answers before the next slice starts (FR-057).
 
 ## Main risks
 
@@ -117,6 +119,8 @@ The pilot goes to at least 10 learners, including at least 5 beginners. If fewer
 | Few-step training fails at small size | Early T5 | Try all three methods, then a smaller model with more steps |
 | Joint sound fails at small size | Early T6 | Give the model a timing signal, or use the shared-stream design |
 | The 3 times speed-up is not reached | Ledger in slice 2 | Report the true figure and correct SC-008 |
+| The pilot confuses beginners, and nobody notices before release | Low "clear" ratings after release | Fix the pilot and the template before slice 2 starts |
+| A baseline run fails after the budget is spent | T9's short first run predicts more than US$50 | Make the tier smaller before any full run |
 | CoinRun recordings disappear | Failed download check | Use the listed alternative |
 
 ## Project Structure

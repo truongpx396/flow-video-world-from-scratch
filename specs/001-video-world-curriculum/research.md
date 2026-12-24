@@ -10,7 +10,7 @@ Every decision below says what was chosen, why, and what else was considered. Ev
 
 ## Trial measurements
 
-Throwaway code on an Apple M4 Pro with 24 GB, torch 2.16.0, Apple graphics (MPS). These are **feasibility checks, not course results**, and must not be quoted in chapters. The reference laptop has 16 GB, so it may be slower or run out of memory sooner.
+Throwaway code on an Apple M4 Pro with 24 GB, torch 2.16.0, Apple graphics (MPS). These are **feasibility checks, not course results**, and must not be quoted in chapters. This is also the course's reference laptop. Course runs must stay under 16 GB of total memory use, and these tests did not check that.
 
 **Full against split attention.** Steps of the two versions alternated in one 40-second run, so other programs affected both equally. Width 192, 6 layers, 3.0M parameters, 16 frames of 32×32, patch 4 (1,024 tokens), batch 8, 189 pairs.
 
@@ -131,6 +131,8 @@ Three lessons came out of it:
   - [`p-doom/doom-dataset`](https://huggingface.co/datasets/p-doom/doom-dataset): CC0, but which game assets were used is unconfirmed. Possible second world.
   - [`Yunncheng/gamewam-minecraft`](https://huggingface.co/datasets/Yunncheng/gamewam-minecraft): tagged Apache-2.0, with larger frames. The basis for that license was not checked.
 
+- **Status**: there is no budget for this tier's runs, so it stays "coming" until someone provides a complete measured run (FR-051).
+
 ### D12. Live demo
 
 - **Decision**: a local web page with one WebSocket, served by `aiohttp` ([contract](./contracts/live-demo.md)).
@@ -151,9 +153,15 @@ Three lessons came out of it:
 
 ### D15. License for the written text
 
-- **Decision (proposed, needs the owner's approval before the first release)**: CC BY 4.0 for text and images. Code stays under Apache-2.0.
+- **Decision (approved by the owner on 2026-12-24)**: CC BY 4.0 for text and images. Code stays under Apache-2.0.
 - **Rationale**: others may translate and reuse it with credit, which suits a course.
 - **Alternatives**: Apache-2.0 for everything (simplest, but written for code); CC BY-NC (blocks use in paid classes).
+
+### D16. Accessibility
+
+- **Decision**: four basic rules in every chapter and the demo (FR-065). The chapter checker finds missing text descriptions and sounds with no visual. A reviewer judges their quality.
+- **Rationale**: the course relies on color, motion, and sound. Adding the rules later would mean redoing finished chapters.
+- **Alternatives**: no rules (shuts some learners out); the full WCAG 2.2 AA standard (needs an audit, and the owner did not ask for it).
 
 ## Reused parts and their licenses
 

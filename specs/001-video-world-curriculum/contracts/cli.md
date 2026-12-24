@@ -17,7 +17,7 @@ python chapters/ch05_video/summary.py --config chapters/ch05_video/configs/lapto
 | `flowworld fetch ID` | Download a checkpoint and verify its checksum | 2 |
 | `flowworld ledger` | Measure each efficiency technique on this machine | 2 |
 | `flowworld play [CHECKPOINT]` | Open the live world in a browser ([live-demo.md](./live-demo.md)) | 3 |
-| `flowworld capstone --tier {smoke,laptop,baseline,pro}` | Run or resume the full path | 4 (pro: 5) |
+| `flowworld capstone --tier {smoke,laptop,baseline,pro}` | Run or resume the full path. `pro` prints "coming" and stops until that tier is released (FR-051) | 4 |
 | `flowworld plan --hours H --gpu NAME` | Turn a budget into a model size, data size, time, and cost | 5 |
 
 ## Behavior shared by every run

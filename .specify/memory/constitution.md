@@ -1,24 +1,16 @@
 <!--
-Sync Impact Report (template → 1.0.0, 2026-12-24)
-Temporary review notes. Remove this comment before committing.
+Sync Impact Report (1.0.0 → 2.0.0, 2026-12-24)
 
-- Version change: (unversioned template) → 1.0.0 (first adoption)
-- Principles defined (all new; adapted from Omni-from-Scratch 1.1.0 unless marked NEW):
-  - [PRINCIPLE_1_NAME] → I. Learner-First Clarity
-  - [PRINCIPLE_2_NAME] → II. See It Early (NEW)
-  - [PRINCIPLE_3_NAME] → III. Honest From-Scratch
-  - [PRINCIPLE_4_NAME] → IV. Runs Small, Scales Clearly
-  - [PRINCIPLE_5_NAME] → V. Prove It Correct (NON-NEGOTIABLE)
-  - Added → VI. Measure, Then Optimize
-  - Added → VII. No Unmeasured Numbers (NEW, NON-NEGOTIABLE)
-  - Added → VIII. Reproducible by Default
-  - Added → IX. Simple, Hackable, Single-Source
-  - Added → X. Ship Finished Slices (NEW)
-- Added sections: Technical and Content Constraints; Development Workflow and Quality Gates
-- Removed sections: none
-- Templates: none modified (they read this file at runtime)
-- Deferred placeholders: none
-- Open decision recorded as a rule: the license for course text must be chosen before release 1
+- Why MAJOR: Principle X no longer requires learner feedback before other chapters are written.
+- Changed principle: X. Ship Finished Slices. The project owner approves the pilot. Public learner
+  feedback is reviewed before the next release slice starts.
+- Changed constraints: Hardware (the spec names the reference laptop). Course license (CC BY 4.0 for
+  text and images, Apache-2.0 for code).
+- Changed gate: Definition of Done, item 1, now includes the accessibility checks.
+- Added or removed sections: none.
+- Effect on existing chapters: none, because no chapter exists yet.
+- Updated to match: spec.md, plan.md, research.md, data-model.md, quickstart.md, contracts/.
+- Templates: no change needed.
 -->
 
 # Flow-Video-World-from-Scratch Constitution
@@ -167,8 +159,9 @@ Learners benefit from finished chapters, not from plans or tools.
 - Before a slice's chapters are written, trial runs MUST show that its time, memory, and quality
   targets are realistic.
 - A supporting tool MUST be built only when a chapter in the current slice needs it.
-- The pilot chapter MUST be finished, and learner feedback reviewed, before other chapters are
+- The pilot chapter MUST be finished, and approved by the project owner, before other chapters are
   written.
+- Public learner feedback MUST be reviewed before the next release slice starts.
 - Learner-facing pages MUST NOT link to chapters that are not released.
 
 Rationale: early feedback is cheap. Rewriting twenty chapters is not.
@@ -177,13 +170,13 @@ Rationale: early feedback is cheap. Rewriting twenty chapters is not.
 
 - **Stack:** Python with plain PyTorch for the core path. Any other framework or major tool MUST be
   justified in the plan's Constitution Check.
-- **Hardware:** a recent 16 GB laptop, one 24 GB GPU, and one data-center GPU are the reference
-  machines. The spec defines what runs on each.
+- **Hardware:** the reference laptop named in the spec, one 24 GB GPU, and one data-center GPU are
+  the reference machines. The spec defines what runs on each, and its memory limit.
 - **Licenses:** every dataset, checkpoint, and reused part MUST state its license and any regional
   or commercial limits. Code with no license, or with non-commercial terms, MUST NOT be copied into
   the course. It MAY be linked and explained.
-- **Course license:** code uses the repository's license. A license for the course text MUST be
-  chosen before the first release.
+- **Course license:** code uses Apache-2.0. The course's own text and images use CC BY 4.0. Both
+  MUST be stated in the repository and on the website.
 - **Responsible use:** the course MUST include guidance on generated video and sound. It MUST NOT
   include demos that imitate real people.
 - **Language:** plain English that translates well.
@@ -195,7 +188,7 @@ Rationale: early feedback is cheap. Rewriting twenty chapters is not.
 - **Spec-driven flow:** changes of chapter size or larger MUST follow specify → clarify → plan →
   tasks → implement. Every plan MUST include a Constitution Check against Principles I to X.
 - **Definition of Done for a chapter.** All of these MUST hold before release:
-  1. Every required chapter part is present, and the readability checks pass.
+  1. Every required chapter part is present, and the readability and accessibility checks pass.
   2. Correctness tests, the tiny-batch test where training is involved, and the quick run pass on
      Linux, macOS, and Windows.
   3. The generated notebook, web page, and script match the chapter source.
@@ -221,4 +214,4 @@ Rationale: early feedback is cheap. Rewriting twenty chapters is not.
 - **Compliance:** the plan's Constitution Check, code review, and automated chapter checks enforce
   these rules. The project owner MUST review compliance before each release slice.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-24 | **Last Amended**: 2026-12-24
+**Version**: 2.0.0 | **Ratified**: 2026-12-24 | **Last Amended**: 2026-12-24

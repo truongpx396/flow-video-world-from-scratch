@@ -57,6 +57,7 @@ Levels are independent switches, not a strict ladder. Chapters 02 to 04 use 2D p
 
 ## Rules
 
+- **Color is never the only clue (FR-065).** Object colors come from a small fixed set. A test simulates common kinds of color blindness and checks that every pair still looks different. Objects in the same clip also differ in shape.
 - **Scorers are tested on real clips first.** On true clips, every 0-to-1 score is at least 0.99 and `sync_ms` is at most 20.
 - **Scorers are tested on broken clips too.** Frozen, melting, wrong-color, teleporting, and late-sound clips must each fail the matching score.
 - **`speed_ratio` is always shown with `motion`**, because a frozen object also moves "in a straight line".

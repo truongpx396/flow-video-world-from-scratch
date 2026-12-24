@@ -57,8 +57,11 @@ Every runnable cell is followed by an **Expected output** block.
 | Terms and abbreviations | explained on first use and present in `docs/glossary.md` |
 | Generated files | identical to what `main.py` produces |
 | Links | none to a chapter whose status is not `released` |
+| Pictures and animations | each one has a text description (FR-065) |
+| Sounds | each one has a matching visual, such as a waveform with impacts marked |
+| Diagram and chart colors | only from the shared color list in `docs/conventions.md`, which color-blind learners can tell apart |
 
-Checked by a reviewer: hand-checkable examples, tone, formula explanations (FR-017), honest claims.
+Checked by a reviewer: hand-checkable examples, tone, formula explanations (FR-017), honest claims, useful text descriptions, and color never being the only clue (FR-065).
 
 ## Tests
 
