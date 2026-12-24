@@ -1,0 +1,8 @@
+id = "appB"
+slug = "math_refresher"
+title = "Math refresher"
+part = "appendix"
+slice = 1
+status = "draft"
+references = ["4. Foundations"]
+last_checked = 2026-12-25

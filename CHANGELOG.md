@@ -9,3 +9,9 @@ All notable changes to the course and its library are listed here. The newest ar
 - An installable, empty project: the `flowworld` package and command, with pinned packages.
 - Automatic checks on Linux, macOS, and Windows for every change.
 - Licenses: Apache-2.0 for code, and CC BY 4.0 for text and images.
+- The Practice World, level 1: one moving object with exact answers, and scores that are tested on real and broken clips.
+- Settings, run folders, checkpoints that resume exactly, and checked result files.
+- Tools that build every view of a chapter from one source, and name what is missing.
+- Shared pages: roadmap, conventions, glossary, patterns, responsible use, and feedback questions.
+- Appendix A (framework primer) and appendix B (math refresher), as drafts.
+- Weekly checks of all links and smoke runs.
