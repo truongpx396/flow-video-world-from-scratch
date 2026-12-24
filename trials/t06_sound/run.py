@@ -16,8 +16,11 @@ from shared import RUNS, VideoModel, flow_times, mix, to_frames, to_model, train
 
 from flowworld.core.device import pick_device  # noqa: E402
 from flowworld.world.clip import make_clip  # noqa: E402
+from flowworld.world.scores import score  # noqa: E402
 
 PER_FRAME = 32  # loudness values per frame, 3.1 ms each
+SOFTEST = 0.4  # pixels per frame. A slower touch makes no sound, as it can hardly be seen
+LIMIT = 120  # ms, the early pass bar in trial.toml
 
 
 def loudness(clip):
@@ -25,6 +28,8 @@ def loudness(clip):
     ms = np.arange(16 * PER_FRAME) * 100 / PER_FRAME
     out = np.zeros(len(ms))
     for hit in clip.impacts:
+        if hit["speed"] < SOFTEST:
+            continue
         after = ms - hit["time_s"] * 1000
         out = np.maximum(out, np.where(after >= 0, np.exp(-after / 60), 0))
     return out * 2 - 1
@@ -59,7 +64,7 @@ def seen_impacts(frames):
     found = []
     for places in ((light.sum(1) * grid).sum(1) / total, (light.sum(2) * grid).sum(1) / total):
         steps = np.diff(places)
-        for t in range(1, len(steps) - 2):
+        for t in range(1, len(steps) - 1):
             before, after = steps[t - 1], steps[t + 1]
             if before * after < 0 and min(abs(before), abs(after)) > 0.35:
                 if abs(abs(before) - abs(after)) < 0.4:
@@ -73,13 +78,23 @@ def seen_impacts(frames):
 
 
 def gaps(frames, sounds):
-    """Gap from each visible impact to the nearest sound. No sound at all counts as 500 ms."""
-    out = []
+    """Average gap in ms, measured both ways, and the number of visible impacts.
+
+    From each impact to the nearest sound, and from each sound to the nearest impact. The second
+    way matters: noise has a sound start everywhere, so it is always close to every impact. A
+    missing partner counts as 500 ms. Clips without a clear object do not count as seen. An impact
+    in the first or last 100 ms cannot be seen, so the second way leaves out sounds near the ends.
+    """
+    there, back = [], []
     for clip, sound in zip(frames, sounds, strict=True):
         starts = sound_starts(sound)
-        for impact in seen_impacts(clip):
-            out.append(min([abs(impact - s) for s in starts], default=500.0))
-    return float(np.mean(np.minimum(out, 500))) if out else 500.0, len(out)
+        impacts = seen_impacts(clip) if score(clip)["steady"] >= 0.8 else []
+        there += [min([abs(i - s) for s in starts], default=500.0) for i in impacts]
+        inside = [s for s in starts if 150 < s < 1350]
+        back += [min([abs(i - s) for i in impacts], default=500.0) for s in inside]
+    if not there or not back:
+        return 500.0, len(there)
+    return float((np.minimum(there, 500).mean() + np.minimum(back, 500).mean()) / 2), len(there)
 
 
 @torch.no_grad()
@@ -126,6 +141,8 @@ def main():
     chance, _ = gaps(frames, np.roll(sounds, 1, axis=0))
     print(f"{sum(len(c.impacts) for c in clips)} true impacts, {count} seen")
     print(f"real clips: {real:.0f} ms. With the sound of another clip: {chance:.0f} ms", flush=True)
+    noise = np.random.default_rng(0).normal(size=sounds.shape)
+    print(f"real clips with noise as sound: {gaps(frames, noise)[0]:.0f} ms", flush=True)
     assert real <= 20
 
     model = VideoModel(width=144, depth=4, heads=6, causal=args.causal, sound=8).to(device)
@@ -142,7 +159,6 @@ def main():
         return ((v - target) ** 2).mean() + ((w - target_s) ** 2).mean()
 
     name = "t06-causal" if args.causal else "t06-whole"
-    limit = 200 if args.causal else 150
 
     def evaluate(average):
         make = sample_causal if args.causal else sample
@@ -152,7 +168,7 @@ def main():
         return {"sync_ms": round(sync, 1), "impacts_seen": count}
 
     def passed(s):
-        return s["sync_ms"] <= limit and s["impacts_seen"] >= 15
+        return s["sync_ms"] <= LIMIT and s["impacts_seen"] >= 15
 
     every = min(3, args.minutes)
     _, scores, minutes = train(model, loss, args.minutes, evaluate, every, passed, name=name)

@@ -22,6 +22,7 @@ from shared import RUNS, VideoModel, flow_times, mix, to_frames, to_model, train
 from flowworld.core.device import pick_device  # noqa: E402
 
 STEPS = 4
+TEACHER_BAR = 0.6  # a weaker teacher proves nothing, because "as good as useless" is easy
 
 
 def load_trial(name):
@@ -149,7 +150,8 @@ def whole_clip(args, device):
         kept = min(scores[k] / max(slow[k], 1e-3) for k in ("shape", "steady", "motion"))
         return {**scores, "quality_kept": round(kept, 3)}
 
-    return student, {"dmd": dmd, "shortcut": shortcut}[args.method], evaluate
+    loss = {"dmd": dmd, "shortcut": shortcut}[args.method]
+    return student, loss, evaluate, slow["motion"] >= TEACHER_BAR
 
 
 def self_rollout(args, device):
@@ -197,7 +199,7 @@ def self_rollout(args, device):
         value = score(average, STEPS)
         return {"action": value, "quality_kept": round(value / max(slow, 1e-3), 3)}
 
-    return student, loss, evaluate
+    return student, loss, evaluate, slow >= TEACHER_BAR
 
 
 def main():
@@ -210,18 +212,24 @@ def main():
     device = pick_device()
     torch.manual_seed(args.seed)
     make = self_rollout if args.method == "self-rollout" else whole_clip
-    student, loss, evaluate = make(args, device)
+    student, loss, evaluate, teacher_works = make(args, device)
+    if not teacher_works:
+        print(f"The teacher is below {TEACHER_BAR}: this run cannot pass", flush=True)
+
+    def passed(scores):
+        return teacher_works and scores["quality_kept"] >= 0.7
+
     _, scores, minutes = train(
         student,
         loss,
         args.minutes,
         evaluate,
         min(2.5, args.minutes),
-        lambda s: s["quality_kept"] >= 0.7,
+        passed,
         lr=5e-5 if args.method != "shortcut" else 2e-4,
         name=f"t05-{args.method}",
     )
-    print(f"passed={scores['quality_kept'] >= 0.7} minutes={minutes:.1f}")
+    print(f"passed={passed(scores)} minutes={minutes:.1f}")
 
 
 if __name__ == "__main__":

@@ -7,7 +7,8 @@ result = ""
 # Early pass: can any method train at this size without breaking? `quality_kept` is the score of
 # the few-step model divided by the score of its slow teacher. The teacher must work first.
 [pass_bar.early]
-teacher_motion = { min = 0.6 }
+teacher_motion = { min = 0.6 }  # for dmd and shortcut
+teacher_action = { min = 0.6 }  # for self-rollout
 best_quality_kept = { min = 0.7 }
 steps = { max = 4 }
 
