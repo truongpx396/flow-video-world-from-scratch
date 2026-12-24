@@ -4,7 +4,8 @@ blocks = ["slice 4"]
 outcome = "open"
 result = ""
 
-# Early pass: is the timing better than chance? Sounds placed at random are about 300 ms off.
+# Early pass: is the timing clearly better than chance? The run also measures the chance level,
+# by pairing each clip with the sound of another one.
 [pass_bar.early]
 sync_ms_whole_clip = { max = 150 }
 sync_ms_causal = { max = 200 }

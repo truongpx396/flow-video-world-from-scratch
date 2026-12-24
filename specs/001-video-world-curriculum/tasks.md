@@ -80,8 +80,8 @@ Every release task also confirms SC-010 to SC-014: all chapter parts, quick runs
 
 Trial code stays in `trials/` and never moves into chapters unchanged. Run these on a quiet machine. Another program can spoil the timing, as it did in the first attempt.
 
-- [ ] T019 Implement the trial record check in `tools/records.py`, with tests in `tests/tools/test_trial_record.py`: `data-model.md` `Trial.question`, `Trial.pass_bar`, `Trial.fallback`, `Trial.blocks`, `Trial.outcome`, and `Trial.result`
-- [ ] T020 Write `trial.toml` for the four trials **before any run**, using the bars in plan.md: `trials/t01_base_video/`, `trials/t04_actions/`, `trials/t05_few_steps/`, and `trials/t06_sound/`. For the last three, add a smaller bar for the early pass
+- [X] T019 Implement the trial record check in `tools/records.py`, with tests in `tests/tools/test_trial_record.py`: `data-model.md` `Trial.question`, `Trial.pass_bar`, `Trial.fallback`, `Trial.blocks`, `Trial.outcome`, and `Trial.result`
+- [X] T020 Write `trial.toml` for the four trials **before any run**, using the bars in plan.md: `trials/t01_base_video/`, `trials/t04_actions/`, `trials/t05_few_steps/`, and `trials/t06_sound/`. For the last three, add a smaller bar for the early pass
 - [ ] T021 Run trial T1 in `trials/t01_base_video/`: split and full attention with `features = []`, up to 10 hours each. Save scores, sample clips, time, and total memory use in `results/`. Update research.md with the outcome
 - [ ] T022 Run the early pass of trial T4 in `trials/t04_actions/`: a tiny causal model with four arrow actions, using a small throwaway world feature (depends on T021)
 - [ ] T023 Run the early pass of trial T5 in `trials/t05_few_steps/`: one tiny model with each few-step method from research.md D7 (depends on T021)
@@ -90,13 +90,13 @@ Trial code stays in `trials/` and never moves into chapters unchanged. Run these
 
 ### 2D. Smallest chapter tools
 
-- [ ] T026 [P] Write failing tests with one good and several broken sample chapters in `tests/tools/test_build_chapters.py`, `tests/tools/test_check_chapters.py`, and `tests/tools/fixtures/`
-- [ ] T027 Add the chapter record check to `tools/records.py`: `data-model.md` `Chapter.id`, `Chapter.slug`, `Chapter.title`, `Chapter.part`, `Chapter.slice`, `Chapter.status`, `Chapter.goals`, `Chapter.ideas`, `Chapter.needs`, `Chapter.tracks`, `Chapter.milestone`, `Chapter.runs`, `Chapter.exports`, `Chapter.starts_from`, `Chapter.real_model_links`, `Chapter.references`, and `Chapter.last_checked` (FR-001, FR-002). Appendices use the short version of this record
-- [ ] T028 [P] Add the failure record check to `tools/failure_records.py`: `data-model.md` `Failure example.id`, `Failure example.title`, `Failure example.bug`, `Failure example.looks_like`, `Failure example.loss_looks`, `Failure example.caught_by`, and `Failure example.fix`
-- [ ] T029 Adapt Omni's builder into `tools/build_chapters.py`: notebook, page, `summary.py`, and library files, the "What changed" box, result placeholders, and `--check`. Enforce `data-model.md` `Library module.Owner`, `Library module.Order`, and `Library module.Change` (FR-010, FR-011)
-- [ ] T030 [P] Adapt Omni's text rules into `tools/readability.py`: sentence length, reading time, code cell size, and unexplained terms (FR-005, FR-015, FR-016, FR-018)
-- [ ] T031 Adapt Omni's checker into `tools/check_chapters.py`: chapter parts, readability, links, licenses, and accessibility. It must name each missing part. Also check the text and links of `appendices/`, `docs/`, and `README.md`, as chapter-anatomy.md describes (FR-008, FR-015, FR-016, FR-021, FR-065, SC-010). Uses T027, T028, and T030
-- [ ] T032 Implement `tools/build_reference.py`, which makes `docs/targets.md` and `docs/failure_gallery.md` from result and failure files. Test it in `tests/tools/test_build_reference.py`
+- [X] T026 [P] Write failing tests with one good and several broken sample chapters in `tests/tools/test_build_chapters.py`, `tests/tools/test_check_chapters.py`, and `tests/tools/fixtures/`
+- [X] T027 Add the chapter record check to `tools/records.py`: `data-model.md` `Chapter.id`, `Chapter.slug`, `Chapter.title`, `Chapter.part`, `Chapter.slice`, `Chapter.status`, `Chapter.goals`, `Chapter.ideas`, `Chapter.needs`, `Chapter.tracks`, `Chapter.milestone`, `Chapter.runs`, `Chapter.exports`, `Chapter.starts_from`, `Chapter.real_model_links`, `Chapter.references`, and `Chapter.last_checked` (FR-001, FR-002). Appendices use the short version of this record
+- [X] T028 [P] Add the failure record check to `tools/failure_records.py`: `data-model.md` `Failure example.id`, `Failure example.title`, `Failure example.bug`, `Failure example.looks_like`, `Failure example.loss_looks`, `Failure example.caught_by`, and `Failure example.fix`
+- [X] T029 Adapt Omni's builder into `tools/build_chapters.py`: notebook, page, `summary.py`, and library files, the "What changed" box, result placeholders, and `--check`. Enforce `data-model.md` `Library module.Owner`, `Library module.Order`, and `Library module.Change` (FR-010, FR-011)
+- [X] T030 [P] Adapt Omni's text rules into `tools/readability.py`: sentence length, reading time, code cell size, and unexplained terms (FR-005, FR-015, FR-016, FR-018)
+- [X] T031 Adapt Omni's checker into `tools/check_chapters.py`: chapter parts, readability, links, licenses, and accessibility. It must name each missing part. Also check the text and links of `appendices/`, `docs/`, and `README.md`, as chapter-anatomy.md describes (FR-008, FR-015, FR-016, FR-021, FR-065, SC-010). Uses T027, T028, and T030
+- [X] T032 Implement `tools/build_reference.py`, which makes `docs/targets.md` and `docs/failure_gallery.md` from result and failure files. Test it in `tests/tools/test_build_reference.py`
 
 **Checkpoint**: the trials have answers, the scorers are proven, and a sample chapter builds and passes the checks.
 

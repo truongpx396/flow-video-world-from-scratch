@@ -1,0 +1,16 @@
+{
+  "id": "ch02-laptop",
+  "kind": "reference",
+  "owner": "ch02",
+  "command": "python chapters/ch02_sample/summary.py --config chapters/ch02_sample/configs/laptop.toml",
+  "settings_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "git_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "seeds": [0, 1, 2],
+  "hardware": "a made-up machine for tests",
+  "torch": "2.16.0",
+  "date": "2026-12-25",
+  "metrics": {"score": {"low": 0.9, "high": 0.95, "unit": "0-1"}},
+  "minutes": 2,
+  "peak_memory_gb": 8,
+  "cost_usd": 0
+}

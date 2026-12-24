@@ -1,0 +1,17 @@
+[[questions]]
+question = "What is 4 doubled?"
+options = ["6", "8", "16"]
+answer = 2
+explanation = "4 + 4 = 8."
+
+[[questions]]
+question = "What does doubling 0 give?"
+options = ["0", "2"]
+answer = 1
+explanation = "0 + 0 = 0."
+
+[[questions]]
+question = "How do we check an answer?"
+options = ["By hand", "By its look"]
+answer = 1
+explanation = "A wrong answer can look fine."

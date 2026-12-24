@@ -1,0 +1,8 @@
+[[failures]]
+id = "ch02-times-three"
+title = "Three instead of two"
+bug = "return x * 3"
+looks_like = { text = "The answer is too large", preview = "media/preview.png" }
+loss_looks = "normal"
+caught_by = "tests/test_correct.py"
+fix = "Add the number to itself."

@@ -1,0 +1,8 @@
+id = "appA"
+slug = "sample"
+title = "A sample appendix"
+part = "appendix"
+slice = 1
+status = "ready"
+references = []
+last_checked = 2026-12-25

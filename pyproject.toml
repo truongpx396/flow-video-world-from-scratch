@@ -29,7 +29,8 @@ build-backend = "hatchling.build"
 packages = ["flowworld"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "chapters"]
+norecursedirs = ["fixtures", ".venv", "runs"]
 # importlib mode lets every chapter use the same test file names.
 addopts = "-ra --import-mode=importlib --strict-markers"
 pythonpath = ["."] # tests also cover tools/
