@@ -33,6 +33,11 @@ def test_shows_the_full_range_and_the_worst_time_and_memory():
     assert (result["minutes"], result["peak_memory_gb"]) == (1.5, 9.5)
 
 
+def test_a_very_short_run_does_not_take_zero_minutes():
+    runs = [one_run(seed, 0.9, 0.02, 8.0) for seed in range(3)]
+    assert measure.combine(runs, **FACTS)["minutes"] == 0.1
+
+
 def test_laptop_measurement_does_not_start_on_a_full_computer(monkeypatch, capsys):
     monkeypatch.setattr(measure, "git", lambda *_: "")
     monkeypatch.setattr(measure, "memory_in_use_gb", lambda: 20.0)

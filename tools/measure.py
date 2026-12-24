@@ -47,7 +47,7 @@ def combine(runs: list[dict], **facts) -> dict:
         "torch": runs[0]["torch"],
         "date": datetime.date.today().isoformat(),
         "metrics": metrics,
-        "minutes": round(max(run["minutes"] for run in runs), 1),
+        "minutes": max(0.1, round(max(run["minutes"] for run in runs), 1)),
         "peak_memory_gb": round(max(run["peak_memory_gb"] for run in runs), 1),
         "cost_usd": 0,
     }
@@ -73,7 +73,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     script = folders[0].relative_to(ROOT) / "summary.py"
     settings = folders[0].relative_to(ROOT) / "configs" / f"{args.config}.toml"
-    if git("status", "--porcelain"):
+    if git("status", "--porcelain", "--", ".", ":!results"):  # earlier results may wait
         print("Commit your changes first, so that the result can name the code that made it.")
         return 2
     used = memory_in_use_gb()
