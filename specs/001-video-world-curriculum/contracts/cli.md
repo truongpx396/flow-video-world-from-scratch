@@ -1,0 +1,38 @@
+# Contract: Commands
+
+One command, `flowworld`, with few subcommands. Chapters are run directly, so learners always see the code they run:
+
+```bash
+python chapters/ch05_video/summary.py --config chapters/ch05_video/configs/laptop.toml train.steps=500
+```
+
+## Learner commands
+
+| Command | Purpose | Slice |
+|---|---|---|
+| `flowworld doctor` | Check the machine, suggest a track, and say plainly what will not run here | 1 |
+| `flowworld clip` | Generate the first clip with the model bundled in the repository. Works offline | 1 |
+| `flowworld world --level N` | Save and describe a Practice World clip | 1 |
+| `flowworld score RUN_OR_CLIP` | Print scores next to the expected range | 1 |
+| `flowworld fetch ID` | Download a checkpoint and verify its checksum | 2 |
+| `flowworld ledger` | Measure each efficiency technique on this machine | 2 |
+| `flowworld play [CHECKPOINT]` | Open the live world in a browser ([live-demo.md](./live-demo.md)) | 3 |
+| `flowworld capstone --tier {smoke,laptop,baseline,pro}` | Run or resume the full path | 4 (pro: 5) |
+| `flowworld plan --hours H --gpu NAME` | Turn a budget into a model size, data size, time, and cost | 5 |
+
+## Behavior shared by every run
+
+- Prints hardware, settings file, seed, and expected time, memory, download size, and cost **before** starting.
+- Settings can be changed with `section.key=value`. An unknown key stops the run and suggests the closest match.
+- `--device {auto,cpu,cuda,mps}`. `auto` picks CUDA, then Apple graphics, then CPU.
+- Writes to `runs/<name>/`: `settings.json`, `log.jsonl`, `samples/`, `checkpoints/`, `result.json`.
+- Saves samples at regular intervals, and resumes with `--resume`.
+- Exit codes: `0` success, `1` failure, `2` bad settings, `3` a check failed, `4` out of memory (prints what to reduce, in order).
+
+## Contributor commands
+
+| Command | Purpose | Slice |
+|---|---|---|
+| `python tools/build_chapters.py [--check]` | Build notebooks, pages, scripts, and library files. `--check` fails on any difference | 1 |
+| `python tools/check_chapters.py` | Check chapter parts, readability, links, and licenses | 1 |
+| `python tools/build_reference.py [--check]` | Build the targets page, failure gallery, and ledger from result and failure files | 1 |

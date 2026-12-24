@@ -1,0 +1,19 @@
+# Contract: Live Demo
+
+`flowworld play` starts a local server and opens one page. The page shows the world, plays sound, reads the keyboard, and displays frame rate and response delay (FR-046, SC-006). It works the same on a remote GPU through a forwarded port.
+
+- `GET /` returns the page. It is one readable file with no build step.
+- `GET /ws` is a WebSocket. The server listens on `127.0.0.1` unless `--host` is given.
+
+| Direction | Message | Content |
+|---|---|---|
+| Page → server | `{"type":"action","id":17,"action":"left"}` | sent when the pressed key changes |
+| Page → server | `{"type":"reset","seed":3}` | start a new world |
+| Server → page | `{"type":"hello","size":32,"fps_target":10,"actions":[…],"audio_rate":16000}` | first message. `audio_rate` is `null` without sound |
+| Server → page | binary frame | 16-byte header (`frame_index`, `last_action_id`, `image_bytes`, `audio_bytes`, each a little-endian `uint32`), then a PNG image, then 16-bit mono audio |
+| Server → page | `{"type":"stats","fps":14.2,"model_ms":58}` | once per second |
+
+- The model produces one frame at a time and uses the newest action it has.
+- **Response delay** is the time from the key press to the first displayed frame whose `last_action_id` matches. The page measures it, so it includes everything the player feels.
+- **Frame rate** is the average over the last 5 seconds. The report card records the median over 60 seconds.
+- If the model is slower than the target, the demo slows down and says so. It never skips frames silently.

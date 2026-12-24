@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "flow-video-world/report-card.schema.json",
+  "title": "Capstone Report Card",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "tier", "world", "git_commit", "settings_sha", "seed", "date", "hardware", "hours", "cost_usd", "reused_parts", "scores", "play", "stages"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "tier": { "enum": ["smoke", "laptop", "baseline", "pro"] },
+    "world": { "enum": ["practice", "recorded_game"] },
+    "git_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "settings_sha": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "seed": { "type": "integer" },
+    "date": { "type": "string", "format": "date" },
+    "hardware": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["device", "count", "memory_gb"],
+      "properties": {
+        "device": { "type": "string" },
+        "count": { "type": "integer", "minimum": 1 },
+        "memory_gb": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "hours": { "type": "number", "minimum": 0 },
+    "cost_usd": { "type": "number", "minimum": 0, "description": "0 for a machine you own" },
+    "reused_parts": { "type": "array", "items": { "type": "string" }, "description": "Empty means everything was trained from scratch" },
+    "scores": {
+      "type": "object",
+      "properties": {
+        "shape": { "$ref": "#/$defs/fraction" },
+        "steady": { "$ref": "#/$defs/fraction" },
+        "motion": { "$ref": "#/$defs/fraction" },
+        "speed_ratio": { "type": "number", "minimum": 0 },
+        "action": { "$ref": "#/$defs/fraction" },
+        "memory": { "$ref": "#/$defs/fraction" },
+        "drift": { "type": "number" },
+        "sync_ms": { "type": "number", "minimum": 0 },
+        "fvd": { "type": "number", "minimum": 0 }
+      }
+    },
+    "play": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fps", "response_ms", "steps"],
+      "properties": {
+        "fps": { "type": "number", "minimum": 0 },
+        "response_ms": { "type": "number", "minimum": 0 },
+        "steps": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "hours"],
+        "properties": {
+          "id": { "enum": ["data", "compress", "base", "world", "sound", "fast", "score"] },
+          "hours": { "type": "number", "minimum": 0 }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "tier": { "enum": ["laptop", "baseline"] } } },
+      "then": { "properties": { "world": { "const": "practice" }, "scores": { "required": ["shape", "steady", "motion", "speed_ratio", "action", "memory", "drift", "sync_ms"] } } }
+    },
+    {
+      "if": { "properties": { "tier": { "const": "pro" } } },
+      "then": { "properties": { "world": { "const": "recorded_game" }, "scores": { "required": ["action", "fvd"] } } }
+    },
+    { "if": { "properties": { "tier": { "const": "smoke" } } }, "then": { "properties": { "hours": { "maximum": 0.5 } } } },
+    { "if": { "properties": { "tier": { "const": "laptop" } } }, "then": { "properties": { "hours": { "maximum": 12 } } } },
+    { "if": { "properties": { "tier": { "const": "baseline" } } }, "then": { "anyOf": [ { "properties": { "hours": { "maximum": 24 } } }, { "properties": { "cost_usd": { "exclusiveMinimum": 0, "maximum": 50 } } } ] } },
+    { "if": { "properties": { "tier": { "const": "pro" } } }, "then": { "anyOf": [ { "properties": { "hours": { "maximum": 50 } } }, { "properties": { "cost_usd": { "exclusiveMinimum": 0, "maximum": 300 } } } ] } }
+  ],
+  "$defs": { "fraction": { "type": "number", "minimum": 0, "maximum": 1 } }
+}

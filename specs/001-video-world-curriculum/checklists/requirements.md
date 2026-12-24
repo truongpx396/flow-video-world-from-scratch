@@ -39,4 +39,4 @@
   1. The capstone is a playable Practice World with sound, plus a recorded-game world at the pro tier. It is not a general text-to-video model.
   2. Budgets: laptop 12 hours; one 24 GB GPU for 24 hours or US$50; one data-center GPU for 50 hours or US$300.
   3. The pilot chapter is flow matching on 2D points (chapter 02).
-- **Constitution:** `.specify/memory/constitution.md` is still the blank template, so there were no project principles to check against.
+- **Constitution:** version 1.0.0 was ratified on 2026-12-24, after this checklist was first completed. The [plan](../plan.md#constitution-check) checks the design against it.
