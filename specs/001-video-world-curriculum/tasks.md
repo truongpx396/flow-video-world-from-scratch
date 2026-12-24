@@ -59,22 +59,22 @@ Every release task also confirms SC-010 to SC-014: all chapter parts, quick runs
 
 ### 2A. Runs and settings
 
-- [ ] T006 [P] Write failing tests in `tests/core/test_config.py`: unknown key stops with a suggestion, `extends` works one level only, `section.key=value` changes work, `run.seed` is required ([config.md](./contracts/config.md))
-- [ ] T007 Implement settings loading in `flowworld/core/config.py` until T006 passes (FR-033)
-- [ ] T008 [P] Write failing tests in `tests/core/test_run.py`: the run folder has every file listed in [cli.md](./contracts/cli.md), a stopped run resumes with identical results, and exit codes match
-- [ ] T009 [P] Write failing tests in `tests/core/test_device.py`, then implement device choice, fastest-precision lookup, and peak memory measurement in `flowworld/core/device.py`. Laptops count total memory in use, including the system. GPU machines count GPU memory
-- [ ] T010 [P] Write failing tests in `tests/core/test_estimate.py`, then implement the estimate printed before each run (time, memory, download, cost) in `flowworld/core/estimate.py` (FR-030)
-- [ ] T011 [P] Write failing tests in `tests/core/test_checkpoint.py` (saved and loaded weights are identical, settings and data identity are kept), then implement safetensors checkpoints in `flowworld/core/checkpoint.py`
-- [ ] T012 Implement run folders, logs, regular samples, time limit, and `--resume` in `flowworld/core/run.py` until T008 passes (FR-029)
-- [ ] T013 Implement reading, writing, and checking of result files in `flowworld/core/results.py`, with tests in `tests/core/test_results.py`. Reference results need at least 3 seeds ([results-and-checkpoints.md](./contracts/results-and-checkpoints.md), FR-031, FR-032, SC-012)
+- [X] T006 [P] Write failing tests in `tests/core/test_config.py`: unknown key stops with a suggestion, `extends` works one level only, `section.key=value` changes work, `run.seed` is required ([config.md](./contracts/config.md))
+- [X] T007 Implement settings loading in `flowworld/core/config.py` until T006 passes (FR-033)
+- [X] T008 [P] Write failing tests in `tests/core/test_run.py`: the run folder has every file listed in [cli.md](./contracts/cli.md), a stopped run resumes with identical results, and exit codes match
+- [X] T009 [P] Write failing tests in `tests/core/test_device.py`, then implement device choice, fastest-precision lookup, and peak memory measurement in `flowworld/core/device.py`. Laptops count total memory in use, including the system. GPU machines count GPU memory
+- [X] T010 [P] Write failing tests in `tests/core/test_estimate.py`, then implement the estimate printed before each run (time, memory, download, cost) in `flowworld/core/estimate.py` (FR-030)
+- [X] T011 [P] Write failing tests in `tests/core/test_checkpoint.py` (saved and loaded weights are identical, settings and data identity are kept), then implement safetensors checkpoints in `flowworld/core/checkpoint.py`
+- [X] T012 Implement run folders, logs, regular samples, time limit, and `--resume` in `flowworld/core/run.py` until T008 passes (FR-029)
+- [X] T013 Implement reading, writing, and checking of result files in `flowworld/core/results.py`, with tests in `tests/core/test_results.py`. Reference results need at least 3 seeds ([results-and-checkpoints.md](./contracts/results-and-checkpoints.md), FR-031, FR-032, SC-012)
 
 ### 2B. Practice World, level 1
 
-- [ ] T014 [P] Write failing tests in `tests/world/test_basic.py`: an unknown feature name is an error, fields for features that are off have the documented empty values, same seed gives the same clip, true positions match the drawn pixels, wall bounces are exact, and field shapes match [practice-world.md](./contracts/practice-world.md) (FR-022, FR-024)
-- [ ] T015 [P] Choose the object colors in `flowworld/world/colors.py`. Add `tests/world/test_colors.py`, which simulates common kinds of color blindness and checks every pair stays distinct (FR-065)
-- [ ] T016 Implement the clip record and level 1 in `flowworld/world/clip.py` and `flowworld/world/render.py` until T014 passes. Settings take a list of `features`, not a level number, so later features can be combined (FR-023)
-- [ ] T017 Write failing tests in `tests/world/test_scores.py`: real clips score at least 0.99, and each broken clip fails its matching score. Add the broken-clip makers for frozen, melting, wrong-color, and teleporting clips in `flowworld/world/broken.py`
-- [ ] T018 Implement `shape`, `steady`, `motion`, and `speed_ratio` in `flowworld/world/scores.py` until T017 passes (FR-025)
+- [X] T014 [P] Write failing tests in `tests/world/test_basic.py`: an unknown feature name is an error, fields for features that are off have the documented empty values, same seed gives the same clip, true positions match the drawn pixels, wall bounces are exact, and field shapes match [practice-world.md](./contracts/practice-world.md) (FR-022, FR-024)
+- [X] T015 [P] Choose the object colors in `flowworld/world/colors.py`. Add `tests/world/test_colors.py`, which simulates common kinds of color blindness and checks every pair stays distinct (FR-065)
+- [X] T016 Implement the clip record and level 1 in `flowworld/world/clip.py` and `flowworld/world/render.py` until T014 passes. Settings take a list of `features`, not a level number, so later features can be combined (FR-023)
+- [X] T017 Write failing tests in `tests/world/test_scores.py`: real clips score at least 0.99, and each broken clip fails its matching score. Add the broken-clip makers for frozen, melting, wrong-color, and teleporting clips in `flowworld/world/broken.py`
+- [X] T018 Implement `shape`, `steady`, `motion`, and `speed_ratio` in `flowworld/world/scores.py` until T017 passes (FR-025)
 
 ### 2C. Trials that could change the shared model
 
