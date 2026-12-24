@@ -37,6 +37,16 @@
 
 ---
 
+## Clarifications
+
+### Session 2026-12-24
+
+- Q: What should the final project be? → A: A playable Practice World with sound, plus a world learned from recorded-game video at the pro tier. It is not a general text-to-video model.
+- Q: What time and cost limits should the capstone be designed around? → A: Laptop: 12 hours. Baseline: one 24 GB GPU for 24 hours or US$50. Pro: one data-center GPU for 50 hours or US$300.
+- Q: Which chapter should be the pilot? → A: Chapter 02, flow matching on 2D points.
+
+---
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### Primary personas
@@ -436,7 +446,7 @@ The Patterns Handbook, efficiency ledger, and failure gallery grow with every sl
 - **Tools:** Python with plain, readable deep-learning code, as in the reference project. High-level training libraries appear only in comparison and practitioner sections. Final choices belong to the planning phase.
 - **Reference laptop:** a recent laptop with 16 GB of memory and built-in graphics acceleration. Laptops without it use quick runs, provided checkpoints, or a free cloud notebook.
 - **Meaning of "from scratch":** learners write and train every core idea at small scale. Large pretrained parts are reused only as FR-053 allows.
-- **Scope of results:** the course trains *narrow* models: small worlds and short prompts. It does not promise a general text-to-video model, because published examples report from about 18,000 to 665,000 GPU hours, or budgets near US$200,000 (see [resources, section 14](../../docs/resources.md#14-what-training-costs)).
+- **Scope of results (confirmed 2026-12-24):** the course trains *narrow* models: small worlds and short prompts. It does not promise a general text-to-video model, because published examples report from about 18,000 to 665,000 GPU hours, or budgets near US$200,000 (see [resources, section 14](../../docs/resources.md#14-what-training-costs)).
 - **Basis for targets:** two outside results suggest the limits are realistic. A small public video transformer reports about 8.5 hours of training on an Apple M4. The WDDQ paper reports a Minecraft world model trained in under 50 hours on one GPU. These are not our own measurements, so FR-060 requires trial runs before each slice.
 - **Largest open risks:** few-step training and joint sound at laptop scale have no small public example that we found. They need the earliest trial runs. The pro tier also depends on the terms of the recorded-game data, which must be confirmed during planning.
 - **Closed commercial models:** no architecture report was found for Veo 3.1, Kling 4.0, or Seedance 2.5, and no open weights for Wan 3.0. The course teaches from open models with permissive licenses.

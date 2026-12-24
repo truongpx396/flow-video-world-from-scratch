@@ -35,7 +35,7 @@
 - **Non-technical readers:** the subject is technical. The overview, stories, and success criteria use plain language, but some requirements need subject knowledge.
 - **"Documented" values:** acceptance scenarios use this word for ranges that must come from measured runs (FR-031, FR-032, FR-060). The global limits are in the Success Criteria.
 - **Targets are not yet proven:** SC-005 to SC-009 are planning targets. Two published results support the order of magnitude, but no course code has been run. FR-060 requires trial runs before each release slice.
-- **Choices made by default**, worth confirming in `/speckit-clarify`:
+- **Choices confirmed by the project owner on 2026-12-24** (see Clarifications in the spec):
   1. The capstone is a playable Practice World with sound, plus a recorded-game world at the pro tier. It is not a general text-to-video model.
   2. Budgets: laptop 12 hours; one 24 GB GPU for 24 hours or US$50; one data-center GPU for 50 hours or US$300.
   3. The pilot chapter is flow matching on 2D points (chapter 02).
