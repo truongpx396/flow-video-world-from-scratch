@@ -1,6 +1,7 @@
 """Choose a device and a precision, and measure memory use."""
 
 import ctypes
+import platform
 import re
 import subprocess
 import sys
@@ -81,6 +82,15 @@ def memory_in_use_gb() -> float:
 def total_memory_gb() -> float:
     """Memory installed in the machine."""
     return machine_memory_gb()[1]
+
+
+def hardware() -> str:
+    """The processor and the memory size, such as `Apple M4 Pro, 24 GB`."""
+    name = platform.processor() or platform.machine()
+    if sys.platform == "darwin":
+        command = ["/usr/sbin/sysctl", "-n", "machdep.cpu.brand_string"]
+        name = subprocess.check_output(command, text=True).strip()
+    return f"{name}, {total_memory_gb():.0f} GB"
 
 
 class MemoryMeter:

@@ -1,0 +1,33 @@
+# Pretrained parts that chapters may reuse (specs/001-video-world-curriculum/data-model.md, §10).
+# The course builds everything itself. These parts are optional and only for comparison, or for
+# real video. tools/check_chapters.py checks this file.
+
+[[parts]]
+id = "wan22-vae"
+source = "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers"
+revision = "b8fff7315c768468a5333511427288870b2e9635"
+purpose = "video_compression"
+license = "Apache-2.0"
+limits = "The model page asks users to follow the law and not to harm others. We found no regional or commercial limit"
+taught_in = "ch07"
+scratch_option = "flowworld/models/frame_autoencoder.py"
+
+[[parts]]
+id = "t5-small"
+source = "https://huggingface.co/google-t5/t5-small"
+revision = "df1b051c49625cf57a3d0d8d3863ed4d13564fe4"
+purpose = "text_understanding"
+license = "Apache-2.0"
+limits = "We found no regional or commercial limit"
+taught_in = "ch10"
+scratch_option = "flowworld/models/text.py"
+
+[[parts]]
+id = "dinov2-small"
+source = "https://huggingface.co/facebook/dinov2-small"
+revision = "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+purpose = "training_features"
+license = "Apache-2.0"
+limits = "Only for the comparison in chapter 08. The capstone never uses it. We found no regional or commercial limit"
+taught_in = "ch08"
+scratch_option = "flowworld/train/evaluate.py"

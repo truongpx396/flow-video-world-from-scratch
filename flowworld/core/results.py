@@ -25,6 +25,16 @@ FIELDS = {
     "peak_memory_gb": (int, float),
     "cost_usd": (int, float),
 }
+LEDGER_FIELDS = {  # extra fields of `kind = "ledger"` (data-model.md, section 8)
+    "technique": str,
+    "chapter": str,
+    "baseline_id": str,
+    "speed_ratio": (int, float),  # 2 means twice as fast as the baseline
+    "memory_ratio": (int, float),  # 0.5 means half of the memory
+    "quality_change": (int, float),  # added to the main score. 0 means equal
+    "helped": str,
+}
+HELPED = ("yes", "no", "depends")
 PATTERNS = {
     "id": r"[a-z0-9][a-z0-9-]*",
     "kind": r"trial|reference|ledger",
@@ -36,9 +46,10 @@ PATTERNS = {
 
 def check_result(result: dict) -> list[str]:
     """Every problem with one result. An empty list means that it is fine."""
-    problems = [f"missing: {name}" for name in FIELDS if name not in result]
-    problems += [f"unknown: {name}" for name in result if name not in FIELDS]
-    for name, kind in FIELDS.items():
+    fields = FIELDS | (LEDGER_FIELDS if result.get("kind") == "ledger" else {})
+    problems = [f"missing: {name}" for name in fields if name not in result]
+    problems += [f"unknown: {name}" for name in result if name not in fields]
+    for name, kind in fields.items():
         if name in result and not isinstance(result[name], kind):
             problems.append(f"{name} has the wrong type")
     if problems:
@@ -60,6 +71,11 @@ def check_result(result: dict) -> list[str]:
             problems.append(f"metric {name} needs low, high, and unit")
         elif not value["low"] <= value["high"]:
             problems.append(f"metric {name}: low is above high")
+    if result["kind"] == "ledger":
+        if result["helped"] not in HELPED:
+            problems.append(f"helped must be one of {', '.join(HELPED)}")
+        if min(result["speed_ratio"], result["memory_ratio"]) <= 0:
+            problems.append("speed_ratio and memory_ratio must be above 0")
     if result["id"].endswith("laptop") and result["peak_memory_gb"] >= LAPTOP_LIMIT_GB:
         problems.append(f"laptop runs must stay under {LAPTOP_LIMIT_GB} GB of total memory use")
     return problems
@@ -87,6 +103,26 @@ def read_result(result_id: str, folder: str | Path = RESULTS) -> dict | None:
     if problems or result["id"] != result_id:
         raise ValueError(f"{path}: " + "; ".join(problems or ["id does not match the file name"]))
     return result
+
+
+def read_ledger(folder: str | Path = RESULTS) -> dict[str, list[dict]]:
+    """All ledger entries, sorted by device. An entry never leaves its own device.
+
+    The first entry of each device is the baseline that all others were compared with.
+    """
+    entries = {}
+    for path in sorted(Path(folder).glob("ledger-*.json")):
+        entries[path.stem] = read_result(path.stem, folder)
+    devices: dict[str, list[dict]] = {}
+    for name, entry in entries.items():
+        baseline = entries.get(entry["baseline_id"])
+        if baseline is None:
+            raise ValueError(f"{name}: the baseline {entry['baseline_id']} was not measured")
+        if baseline["hardware"] != entry["hardware"]:
+            raise ValueError(f"{name}: its baseline was measured on another device")
+        group = devices.setdefault(entry["hardware"], [])
+        group.insert(0 if entry["baseline_id"] == name else len(group), entry)
+    return devices
 
 
 def quote(name: str, folder: str | Path = RESULTS) -> str:

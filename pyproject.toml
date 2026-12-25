@@ -13,6 +13,7 @@ dependencies = [
     "pillow>=13.0",
     "safetensors>=0.8", # checkpoints that cannot run code when loaded
     "matplotlib>=3.11",
+    "av>=19.1", # reads video files, with FFmpeg inside (chapter 09)
 ]
 
 [project.scripts]
@@ -20,6 +21,8 @@ flowworld = "flowworld.cli.main:main"
 
 [dependency-groups]
 dev = ["pytest>=9.2", "ruff>=0.17", "jupytext>=1.19"]
+# Optional: pretrained parts for comparison (flowworld/core/reused.py). The course works without it.
+compare = ["transformers>=5.27", "diffusers>=0.43"]
 
 [build-system]
 requires = ["hatchling>=1.33"]

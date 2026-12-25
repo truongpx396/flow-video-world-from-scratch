@@ -1,0 +1,14 @@
+# Files that learners can download (contracts/results-and-checkpoints.md).
+# `flowworld fetch ID` downloads one and checks its sha256. The owner adds an entry after
+# publishing a file. Nothing is published yet.
+#
+# [[checkpoint]]
+# id = "ch11/causal"
+# made_by = "ch11"
+# result = "ch11-laptop"
+# license = "Apache-2.0"
+# bytes = 0
+# sha256 = "..."
+# urls = ["https://..."]
+#
+# A `[[data]]` entry has the same fields, but `card` instead of `result`.

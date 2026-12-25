@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from flowworld.core.config import ConfigError, load_config  # noqa: E402
 from flowworld.core.results import read_result  # noqa: E402
 from tools.build_chapters import ROOT, Cell, load_chapters  # noqa: E402
+from tools.component_records import check_components  # noqa: E402
 from tools.failure_records import check_failures  # noqa: E402
 from tools.readability import check_cells, check_text, prose, sentences, words  # noqa: E402
 from tools.records import check_chapter, read_toml  # noqa: E402
@@ -219,7 +220,8 @@ def check_record(record: dict, folder: Path, root: Path, today: datetime.date) -
         if read_result(run["result"], root / "results") is None:
             problems.append(f"runs: {run['result']} is not yet measured")
     manifest = root / "artifacts" / "manifest.toml"
-    known = {c["id"]: c for c in read_toml(manifest)["checkpoint"]} if manifest.exists() else {}
+    published = read_toml(manifest).get("checkpoint", []) if manifest.exists() else []
+    known = {entry["id"]: entry for entry in published}
     wanted = list(record["starts_from"])
     for path in sorted((folder / "configs").glob("*.toml")):
         try:
@@ -328,6 +330,7 @@ def check_course(root: Path, today: datetime.date | None = None) -> list[Problem
             found += check_text(text, glossary)
         add(name, found, status.get(path.parent.name, "ready"))
 
+    add("flowworld/components.toml", check_components(root))
     for name in ("LICENSE", "LICENSE-text", "NOTICE"):
         if (root / "pyproject.toml").exists() and not (root / name).exists():
             add(name, ["missing license file"])

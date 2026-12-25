@@ -28,3 +28,7 @@ Thumbs.db
 *.swp
 .idea/
 .vscode/
+
+# Local data files. Only the cards in data/cards/ are part of the project
+data/*
+!data/cards/
