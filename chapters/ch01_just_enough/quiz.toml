@@ -1,0 +1,27 @@
+[[questions]]
+question = "The weight is 3, x is 2, and the right answer is 4. What is the loss?"
+options = ["2", "4", "10"]
+answer = 2
+explanation = "The guess is 3 × 2 = 6. The mistake is 6 − 4 = 2, and 2 squared is 4."
+
+[[questions]]
+question = "The gradient of a weight is −5. What should you do with this weight?"
+options = ["Make it a little larger", "Make it a little smaller", "Set it to 5"]
+answer = 1
+explanation = "A negative gradient says that a larger weight makes the loss smaller. The rule subtracts the gradient, and minus a negative number is plus."
+
+[[questions]]
+question = "What happens if you remove all bends from a network with 10 layers?"
+options = [
+    "It learns the same things, only slower",
+    "It crashes",
+    "It can do no more than a single layer",
+]
+answer = 3
+explanation = "Multiplying again and again is the same as multiplying once. Only the bends let a network follow a complicated shape."
+
+[[questions]]
+question = "Your loss is 0.4, then 3, then 80, then `nan`. What do you try first?"
+options = ["Train longer", "Divide the learning rate by 10", "Use more layers"]
+answer = 2
+explanation = "The loss grows with every step, so each step jumps too far. Smaller steps are the cure."

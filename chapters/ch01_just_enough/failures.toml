@@ -1,0 +1,8 @@
+[[failures]]
+id = "ch01-learning-rate-too-high"
+title = "The learning rate is far too high"
+bug = "optimizer = torch.optim.AdamW(network.parameters(), lr=1.0)"
+looks_like = { text = "The whole picture has a single flat color instead of a face", preview = "media/too_fast.png" }
+loss_looks = "high"
+caught_by = "the loss jumps or stays high from the first steps, and the test with 8 examples fails"
+fix = "Divide the learning rate by 10 until the loss falls calmly."

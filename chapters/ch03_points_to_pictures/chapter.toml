@@ -1,0 +1,30 @@
+id = "ch03"
+slug = "points_to_pictures"
+title = "From points to pictures"
+part = "I"
+slice = 1
+status = "draft"
+goals = [
+    "Build a small U-Net that predicts the velocity of pictures",
+    "Compare Euler and Heun steps fairly",
+    "Ask for an object with a label and guidance",
+    "Spot guidance that is too strong",
+]
+ideas = ["convolution", "skip connection", "label", "Heun step", "guidance"]
+needs = ["ch02"]
+tracks = { laptop = "required", single_gpu = "required", scale_up = "required", practitioner = "optional" }
+exports = ["flowworld/flow/guidance.py", "flowworld/flow/samplers.py", "flowworld/models/conv_net.py"]
+starts_from = []
+real_model_links = ["https://github.com/Wan-Video/Wan2.2/blob/main/wan/text2video.py"]
+references = ["4. Foundations", "5. Flow matching", "6. Diffusion transformers"]
+last_checked = 2026-12-25
+
+[[runs]]
+config = "smoke.toml"
+hardware = "any laptop"
+result = "ch03-smoke"
+
+[[runs]]
+config = "laptop.toml"
+hardware = "reference laptop"
+result = "ch03-laptop"

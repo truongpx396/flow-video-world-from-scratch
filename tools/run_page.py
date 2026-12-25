@@ -65,4 +65,4 @@ def same_output(printed: str, expected: str, allowed: float = 0.1) -> bool:
     if re.sub(number, "#", printed) != re.sub(number, "#", expected):
         return False
     pairs = zip(re.findall(number, printed), re.findall(number, expected), strict=True)
-    return all(abs(float(a) - float(b)) <= allowed for a, b in pairs)
+    return all(abs(float(a) - float(b)) <= allowed + 1e-9 for a, b in pairs)

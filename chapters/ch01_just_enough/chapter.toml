@@ -1,0 +1,25 @@
+id = "ch01"
+slug = "just_enough"
+title = "Just enough deep learning"
+part = "0"
+slice = 1
+status = "draft"
+goals = [
+    "Read the shape of a tensor",
+    "Calculate a loss and a gradient by hand",
+    "Train a small network with the four steps",
+    "Spot a learning rate that is too high",
+]
+ideas = ["tensor", "loss", "gradient", "training step", "neural network"]
+needs = []
+tracks = { laptop = "required", single_gpu = "required", scale_up = "optional", practitioner = "skip" }
+exports = []
+starts_from = []
+real_model_links = ["https://github.com/facebookresearch/DiT/blob/main/train.py"]
+references = ["1. The short version", "3. Suggested learning path", "4. Foundations"]
+last_checked = 2026-12-25
+
+[[runs]]
+config = "smoke.toml"
+hardware = "any laptop"
+result = "ch01-smoke"

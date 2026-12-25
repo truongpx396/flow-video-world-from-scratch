@@ -1,0 +1,8 @@
+[[failures]]
+id = "ch03-guidance-too-strong"
+title = "Guidance is far too strong"
+bug = "generate(guided(model, wishes, guidance=12), noise)"
+looks_like = { text = "Harsh colors, objects that are too large, and spots in the background", preview = "media/too_strong.png" }
+loss_looks = "normal"
+caught_by = "many numbers outside the range from -1 to 1, and a low `right_shape` score"
+fix = "Lower the guidance. Compare 1, 2, and 4 with the same noise, and keep the lowest one that follows the wish."

@@ -1,0 +1,31 @@
+id = "ch04"
+slug = "transformer"
+title = "Attention and the diffusion transformer"
+part = "I"
+slice = 1
+status = "draft"
+goals = [
+    "Cut pictures into tokens and put them back together",
+    "Build attention and check it against PyTorch",
+    "Tell the model where each token belongs",
+    "Stack blocks that start as \"do nothing\"",
+    "Spot missing positions from the samples",
+]
+ideas = ["token", "attention", "position", "transformer", "adaptive layer norm"]
+needs = ["ch03"]
+tracks = { laptop = "required", single_gpu = "required", scale_up = "required", practitioner = "skip" }
+exports = ["flowworld/models/attention.py", "flowworld/models/dit.py"]
+starts_from = []
+real_model_links = ["https://github.com/facebookresearch/DiT/blob/main/models.py"]
+references = ["4. Foundations", "6. Diffusion transformers", "11. Efficiency: train and sample faster"]
+last_checked = 2026-12-25
+
+[[runs]]
+config = "smoke.toml"
+hardware = "any laptop"
+result = "ch04-smoke"
+
+[[runs]]
+config = "laptop.toml"
+hardware = "reference laptop"
+result = "ch04-laptop"
