@@ -13,7 +13,9 @@
 #
 # | Goals | Time |
 # |---|---|
-# | Double a number | {{result:ch02-laptop.minutes}} minutes |
+# | Double a number in {{reading_minutes}} minutes, checked on {{last_checked}} | see below |
+#
+# The run takes {{result:ch02-laptop.minutes}} minutes.
 #
 # ## 1. Doubling
 #
@@ -75,7 +77,7 @@ def main(argv=None):
 #
 # ## Check yourself
 #
-# The questions are in `quiz.toml`.
+# {{quiz}}
 #
 # ## Exercises
 #

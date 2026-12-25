@@ -11,6 +11,7 @@ boxes, and the ownership and import rules for library files.
 import argparse
 import ast
 import difflib
+import math
 import re
 import sys
 import tomllib
@@ -22,6 +23,7 @@ import nbformat
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from flowworld.core.results import NOT_MEASURED, quote  # noqa: E402
+from tools.readability import reading_minutes  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 CHAPTER_FOLDERS = ("flow", "models", "train", "data")  # the only places chapters may write to
@@ -167,6 +169,37 @@ def fill_results(text: str, chapter: Chapter, root: Path) -> str:
     return re.sub(r"\{\{result:([\w.-]+)\}\}", show, text)
 
 
+def quiz_text(questions: list[dict]) -> str:
+    """The questions of quiz.toml. Each answer is folded, so that nobody reads it too early."""
+    parts = []
+    for number, q in enumerate(questions, 1):
+        letters = [f"{chr(65 + i)}. {option}" for i, option in enumerate(q["options"])]
+        right = letters[q["answer"] - 1][:2]
+        parts.append(
+            f"**Question {number}.** {q['question']}\n\n"
+            + "\n".join(f"- {line}" for line in letters)
+            + f"\n\n<details>\n<summary>Show the answer</summary>\n\n**{right}** "
+            f"{q['explanation']}\n\n</details>"
+        )
+    return "\n\n".join(parts)
+
+
+def fill_page(text: str, chapter: Chapter, root: Path) -> str:
+    """Replace all `{{...}}` marks: results, reading time, last-checked date, and the quiz."""
+    text = fill_results(text, chapter, root)
+    minutes = 5 * math.ceil(reading_minutes(chapter.cells) / 5)
+    text = text.replace("{{reading_minutes}}", str(minutes))
+    text = text.replace("{{last_checked}}", str(chapter.record.get("last_checked", "never")))
+    path = chapter.folder / "quiz.toml"
+    if "{{quiz}}" in text and path.exists():
+        questions = tomllib.loads(path.read_text(encoding="utf-8")).get("questions", [])
+        try:
+            text = text.replace("{{quiz}}", quiz_text(questions))
+        except (KeyError, IndexError):
+            pass  # tools/check_chapters.py names the mistake in quiz.toml
+    return text
+
+
 # ---- the rules for library files (data-model.md, section 6) ----
 
 
@@ -233,7 +266,7 @@ def render_all(root: Path) -> dict[Path, str]:
             chapter.folder,
             chapter.record,
             [
-                Cell(c.kind, fill_results(c.source, chapter, root), c.tags)
+                Cell(c.kind, fill_page(c.source, chapter, root), c.tags)
                 if c.kind == "markdown"
                 else c
                 for c in chapter.cells

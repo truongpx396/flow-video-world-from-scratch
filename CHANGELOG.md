@@ -16,5 +16,7 @@ All notable changes to the course and its library are listed here. The newest ar
 - Appendix A (framework primer) and appendix B (math refresher), as drafts.
 - Weekly checks of all links and smoke runs.
 - Chapter 02 (flow matching on 2D points), the pilot, as a draft. Its library parts are `flowworld/flow/paths.py`, `flowworld/models/point_mlp.py`, and `flowworld/train/loop.py`.
+- `templates/chapter/`: a template made from the approved pilot, with a guide in `templates/README.md`.
+- Chapter pages show their reading time, the date of the last check, and a quiz with folded answers.
 - A test that runs every code cell of every chapter and compares it with its expected output.
 - `tools/measure.py`: measures a chapter with several seeds and saves the ranges.

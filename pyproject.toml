@@ -52,5 +52,7 @@ select = ["E", "F", "W", "I", "B", "UP"]
 [tool.ruff.lint.per-file-ignores]
 # Paragraphs are single long lines, and each cell imports what it needs.
 "chapters/*/main.py" = ["E402", "E501", "F811", "I001"]
+"templates/chapter/main.py" = ["E402", "E501", "F811", "I001"]
+"templates/chapter/tests/*.py" = ["I001"] # the module exists only in a copy
 "chapters/*/exercises.py" = ["E402", "E501", "F401"]
 "chapters/*/solutions.py" = ["E402", "E501"]

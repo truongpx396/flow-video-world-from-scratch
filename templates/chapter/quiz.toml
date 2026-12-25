@@ -1,0 +1,17 @@
+[[questions]]
+question = "TODO(question 1)?"
+options = ["TODO(option A)", "TODO(option B)", "TODO(option C)"]
+answer = 1                 # 1 is the first option
+explanation = "TODO(why this is right)."
+
+[[questions]]
+question = "TODO(question 2)?"
+options = ["TODO(option A)", "TODO(option B)", "TODO(option C)"]
+answer = 2                 # 1 is the first option
+explanation = "TODO(why this is right)."
+
+[[questions]]
+question = "TODO(question 3)?"
+options = ["TODO(option A)", "TODO(option B)", "TODO(option C)"]
+answer = 3                 # 1 is the first option
+explanation = "TODO(why this is right)."

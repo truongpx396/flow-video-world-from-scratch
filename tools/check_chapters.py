@@ -132,6 +132,9 @@ def check_parts(cells: list[Cell], chapter_id: str) -> list[str]:
         problems.append(f"the parts must be in this order: {', '.join(SECTIONS)}")
     rules = (
         ("What you will make", r"!\[", 1, "needs a picture"),
+        ("At a glance", r"\{\{reading_minutes\}\}", 1, "needs {{reading_minutes}}"),
+        ("At a glance", r"\{\{last_checked\}\}", 1, "needs {{last_checked}}"),
+        ("Check yourself", r"\{\{quiz\}\}", 1, "needs {{quiz}}"),
         ("Common problems", r"^\|(?!\s*-)", 4, "needs a table with at least 3 rows"),
         ("In real models", r"\]\(https?://", 1, "needs a link to an open model"),
         ("Further reading", r"resources\.md", 3, "needs at least 3 links to docs/resources.md"),
@@ -142,9 +145,17 @@ def check_parts(cells: list[Cell], chapter_id: str) -> list[str]:
             problems.append(f"{name} {message}")
     if found["Recap"] and len(re.findall(r"^\s*(?:[-*]|\d+\.)\s", found["Recap"], re.M)) != 5:
         problems.append("Recap needs exactly 5 points")
-    if "TODO" in text:
-        problems.append("unfinished text: TODO")
     return problems
+
+
+def check_unfinished(folder: Path) -> list[str]:
+    """Files that still contain the mark TODO. Generated files repeat their source, so skip them."""
+    files = [p for kind in ("*.py", "*.toml") for p in folder.rglob(kind) if p.name != "summary.py"]
+    return [
+        f"unfinished text: TODO in {path.relative_to(folder).as_posix()}"
+        for path in sorted(files)
+        if "TODO" in path.read_text(encoding="utf-8")
+    ]
 
 
 def prints_something(source: str) -> bool:
@@ -258,7 +269,10 @@ def check_one_chapter(chapter, root: Path, status: dict, today: datetime.date) -
     problems += check_outputs(chapter.cells)
     problems += check_cells(chapter.cells)
     text = "\n\n".join(c.source for c in chapter.cells if c.kind == "markdown")
-    problems += check_text(text, read_glossary(root))
+    questions = read_toml(folder / "quiz.toml") if (folder / "quiz.toml").is_file() else {}
+    quiz = [str(v) for q in questions.get("questions", []) for v in q.values() if type(v) is str]
+    problems += check_text("\n\n".join([text, *quiz]), read_glossary(root))
+    problems += check_unfinished(folder)
     problems += check_links(text, folder, root, status)
     images = [p.read_text(encoding="utf-8") for p in folder.glob("media/*.svg")]
     problems += check_colors([c.source for c in chapter.cells if c.kind == "code"] + images, root)
