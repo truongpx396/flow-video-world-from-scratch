@@ -60,19 +60,21 @@ def test_smoke_run_compares_three_methods_and_repeats(tmp_path):
     assert again == pytest.approx(metrics, abs=1e-3)  # threads may change the last digits
 
 
-@pytest.mark.parametrize("stop", ["base", "noisy"])
-def test_a_stopped_run_continues(tmp_path, stop):
+def test_a_stopped_run_continues(tmp_path):
     """The run can stop while the base learns, or while one of the methods learns."""
-    script = tmp_path / "stop.py"
-    script.write_text(STOP.format(folder=str(FOLDER), step={"base": 5, "noisy": 50}[stop]))
     whole = run(tmp_path)
-    (tmp_path / "part").mkdir()
-    stopped = subprocess.run(
-        [sys.executable, str(script), *map(str, COMMAND[2:]), "--device", "cpu"],
-        cwd=tmp_path / "part", capture_output=True, text=True, encoding="utf-8", timeout=600,
-    )  # fmt: skip
-    assert "Time limit reached" in stopped.stdout, stopped.stderr
-    resumed = run(tmp_path / "part", "--resume")
-    assert whole.returncode == resumed.returncode == 0, whole.stderr + resumed.stderr
-    results = [scores_of(folder / "runs" / "ch13") for folder in (tmp_path, tmp_path / "part")]
-    assert results[0] == pytest.approx(results[1], abs=1e-3)
+    assert whole.returncode == 0, whole.stderr
+    expected = pytest.approx(scores_of(tmp_path / "runs" / "ch13"), abs=1e-3)
+    script, options = tmp_path / "stop.py", [*map(str, COMMAND[2:]), "--device", "cpu"]
+    for step in (5, 50):
+        folder = tmp_path / str(step)
+        folder.mkdir()
+        script.write_text(STOP.format(folder=str(FOLDER), step=step), encoding="utf-8")
+        stopped = subprocess.run(
+            [sys.executable, str(script), *options],
+            cwd=folder, capture_output=True, text=True, encoding="utf-8", timeout=600,
+        )  # fmt: skip
+        assert "Time limit reached" in stopped.stdout, stopped.stderr
+        resumed = run(folder, "--resume")
+        assert resumed.returncode == 0, resumed.stderr
+        assert scores_of(folder / "runs" / "ch13") == expected

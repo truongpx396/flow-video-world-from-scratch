@@ -479,6 +479,8 @@ uv run python chapters/ch13_long_worlds/summary.py --config chapters/ch13_long_w
 
 Then start the long run with `laptop.toml`. When it is done, open `quality.png`, and watch the movies side by side.
 
+Do not expect the large difference of the dot world. In our short test of this run, the three curves were much closer together. Single scores even changed places. So compare several seeds before you call a winner.
+
 On the reference laptop, these were the results at the end of the long videos:
 
 | Method | `shape` at the end | `drift` per 10 seconds | `memory` |
