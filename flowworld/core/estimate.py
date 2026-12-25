@@ -20,9 +20,7 @@ class Estimate:
         download = f"{self.download_mb:.0f} MB" if self.download_mb else "none"
         cost = f"US${self.cost_usd:.2f}" if self.cost_usd else "none"
         minutes = unknown if self.minutes is None else in_words(self.minutes)
-        return (
-            f"Expected time: {minutes} | memory: {memory} | download: {download} | cost: {cost}"
-        )
+        return f"Expected time: {minutes} | memory: {memory} | download: {download} | cost: {cost}"
 
 
 def in_words(minutes: float) -> str:

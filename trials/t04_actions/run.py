@@ -25,6 +25,7 @@ from shared import (  # noqa: E402
 
 from flowworld.core.device import pick_device  # noqa: E402
 from flowworld.world.render import coverage  # noqa: E402
+from flowworld.world.scores import FAINT  # noqa: E402
 
 MOVES = np.array([[0, 0], [0, -1], [0, 1], [-1, 0], [1, 0]])  # none, up, down, left, right
 RADIUS, SPEED = 4.0, 2.0
@@ -66,6 +67,7 @@ def dream(model, first, actions, steps=10):
 def grade(frames, actions):
     """Share of steps in which the ball moved as told, away from walls."""
     light = frames.max(-1).astype(float)
+    light[light < FAINT] = 0  # as in the scores: a haze that nobody can see does not count
     total = np.maximum(light.sum((2, 3)), 1e-6)
     grid = np.arange(32)
     x, y = (light.sum(2) * grid).sum(-1) / total, (light.sum(3) * grid).sum(-1) / total

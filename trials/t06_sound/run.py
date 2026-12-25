@@ -25,7 +25,7 @@ from shared import (  # noqa: E402
 
 from flowworld.core.device import pick_device  # noqa: E402
 from flowworld.world.clip import make_clip  # noqa: E402
-from flowworld.world.scores import score  # noqa: E402
+from flowworld.world.scores import FAINT, score  # noqa: E402
 
 PER_FRAME = 32  # loudness values per frame, 3.1 ms each
 SOFTEST = 0.4  # pixels per frame. A slower touch makes no sound, as it can hardly be seen
@@ -68,6 +68,7 @@ def sound_starts(sound):
 def seen_impacts(frames):
     """Times in ms at which the drawn object turns around, from lines fitted before and after."""
     light = frames.max(-1).astype(float)
+    light[light < FAINT] = 0  # as in the scores: a haze that nobody can see does not count
     total = np.maximum(light.sum((1, 2)), 1e-6)
     grid = np.arange(32)
     found = []
