@@ -110,9 +110,9 @@ Trial code stays in `trials/` and never moves into chapters unchanged. Run these
 
 ### Shared pages for the first chapters
 
-- [ ] T033 [P] [US1] Write `docs/conventions.md`: the fixed direction of time, a translation table for major papers and codebases, shared names, and the shared color list (FR-018, FR-019, FR-065)
-- [ ] T034 [P] [US1] Start `docs/glossary.md` with every term used in chapter 02 (FR-016, FR-063)
-- [ ] T035 [P] [US1] Start `docs/patterns.md`: `data-model.md` `Pattern.problem`, `Pattern.pattern`, `Pattern.where it is used`, `Pattern.measured benefit`, and `Pattern.when not to use it`. First entries: memorize one small batch, test against a trusted version, change one thing at a time, and look at samples (FR-047, FR-048)
+- [X] T033 [P] [US1] Write `docs/conventions.md`: the fixed direction of time, a translation table for major papers and codebases, shared names, and the shared color list (FR-018, FR-019, FR-065)
+- [X] T034 [P] [US1] Start `docs/glossary.md` with every term used in chapter 02 (FR-016, FR-063)
+- [X] T035 [P] [US1] Start `docs/patterns.md`: `data-model.md` `Pattern.problem`, `Pattern.pattern`, `Pattern.where it is used`, `Pattern.measured benefit`, and `Pattern.when not to use it`. First entries: memorize one small batch, test against a trusted version, change one thing at a time, and look at samples (FR-047, FR-048)
 
 ### Chapter 02, the pilot
 
@@ -155,17 +155,17 @@ Trial code stays in `trials/` and never moves into chapters unchanged. Run these
 
 ### Appendices, website, and release
 
-- [ ] T066 [P] [US1] Write appendix A, the framework primer, in `appendices/appA_framework_primer/README.md`
-- [ ] T067 [P] [US1] Write appendix B, the math refresher, in `appendices/appB_math_refresher/README.md`
+- [X] T066 [P] [US1] Write appendix A, the framework primer, in `appendices/appA_framework_primer/README.md`
+- [X] T067 [P] [US1] Write appendix B, the math refresher, in `appendices/appB_math_refresher/README.md`
 - [ ] T068 [P] [US1] Write appendix D in `appendices/appD_troubleshooting/README.md`: out-of-memory steps in order, exploding training, hardware differences from `docs/hardware_notes.md`, and a link to the generated `docs/failure_gallery.md` (FR-063)
 - [ ] T069 [P] [US1] Complete `docs/glossary.md` for chapters 00 to 06, and add `appendices/appF_glossary/README.md`, which points to it
-- [ ] T070 [P] [US1] Write `docs/responsible_use.md` for generated video and sound (FR-064)
-- [ ] T071 [P] [US1] Write `README.md` with the one-page visual roadmap, the four tracks, study time, and hardware. Link only to released chapters, and list others as "coming" (FR-002, FR-003, FR-004, FR-058)
-- [ ] T072 [US1] Write the questions in `docs/feedback.md` so that they measure SC-001 to SC-004, ask whether the person is a beginner, and do not ask for a name or email. Leave a place for the form link (FR-057)
+- [X] T070 [P] [US1] Write `docs/responsible_use.md` for generated video and sound (FR-064)
+- [X] T071 [P] [US1] Write `README.md` with the one-page visual roadmap, the four tracks, study time, and hardware. Link only to released chapters, and list others as "coming" (FR-002, FR-003, FR-004, FR-058)
+- [X] T072 [US1] Write the questions in `docs/feedback.md` so that they measure SC-001 to SC-004, ask whether the person is a beginner, and do not ask for a name or email. Leave a place for the form link (FR-057)
 - [ ] T073 [US1] OWNER: create the anonymous online form from `docs/feedback.md`, and add its link there (FR-057)
 - [ ] T074 [US1] Configure the website in `zensical.toml` and `.github/workflows/site.yml`, and check that sound, video, and text descriptions work.
 - [ ] T075 [US1] OWNER: turn on GitHub Pages for `.github/workflows/site.yml`, and confirm that the public address in `README.md` opens
-- [ ] T076 [US1] Add `.github/workflows/weekly.yml`: all smoke runs on three systems, external links, and chapters not checked for 6 months (FR-055, SC-013, SC-014)
+- [X] T076 [US1] Add `.github/workflows/weekly.yml`: all smoke runs on three systems, external links, and chapters not checked for 6 months (FR-055, SC-013, SC-014)
 - [ ] T077 [US1] Write `notebooks/cloud_start.ipynb`: install the course on a free cloud notebook, run a chosen chapter or the GPU tests, and save the outputs before the session ends. Link it from `chapters/ch00_first_clip/main.py` for learners without graphics acceleration
 - [ ] T078 [US1] OWNER: run `notebooks/cloud_start.ipynb` on a free cloud NVIDIA GPU for the slice 1 chapters: tests marked `gpu`, and smoke runs. Record the GPU name, date, and any failure in `docs/hardware_notes.md`, then fix or document each difference. If no free GPU is available, say so in `CHANGELOG.md`
 - [ ] T079 [US1] OWNER: review slice 1 against the constitution, including SC-010 to SC-014 and no tool built early (FR-059). Release slice 1 after quickstart.md checks 1 to 7 pass. Then set chapters 00 to 06 and appendices A, B, D, and F to `released` in `chapters/*/chapter.toml` and `appendices/*/chapter.toml`, and update `CHANGELOG.md` and `README.md`

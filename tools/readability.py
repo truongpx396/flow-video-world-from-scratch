@@ -13,7 +13,8 @@ MAX_CODE_LINES = 40
 MAX_MINUTES = 60
 WORDS_PER_MINUTE = 180
 MINUTES_PER_CODE_CELL = 0.5
-KNOWN = {"AI", "API", "CPU", "GB", "GPU", "ID", "MB", "OK", "OWNER", "RAM", "US", "PNG", "GIF"}
+KNOWN = {"AI", "API", "CPU", "GB", "GPU", "ID", "MB", "OK", "RAM", "US", "PNG", "GIF"}
+KNOWN |= {"CC", "BY"}  # the license name CC BY 4.0
 ROMAN = {"II", "III", "IV", "VI", "VII", "VIII", "IX"}
 
 
