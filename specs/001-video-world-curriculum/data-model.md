@@ -76,7 +76,7 @@ Defined in [contracts/practice-world.md](./contracts/practice-world.md). Clips a
 | `id`, `title` | unique |
 | `bug` | the one-line change that causes it |
 | `looks_like` | plain words (`text`) plus a preview file (`preview`) |
-| `loss_looks` | `normal`, `high`, or `explodes` |
+| `loss_looks` | `normal`, `high`, `explodes`, or `too good` |
 | `caught_by` | the test or score that detects it |
 | `fix` | one or two sentences |
 

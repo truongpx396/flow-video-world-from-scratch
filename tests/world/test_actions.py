@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from flowworld.world.clip import ACTIONS, YOUR_SPEED, WorldSettings, make_clip
+from flowworld.world.clip import ACTIONS, YOUR_SPEED, WorldSettings, beginning, make_clip
 from flowworld.world.render import extents
 
 SEEDS = range(60)
@@ -67,6 +67,16 @@ def test_random_actions_use_every_button_and_hold_it_for_a_while():
     share = np.bincount(actions.ravel(), minlength=5) / actions.size
     assert share.min() > 0.1 and actions.dtype == np.int64
     assert 0.6 < (actions[:, 1:] == actions[:, :-1]).mean() < 0.9
+
+
+def test_the_beginning_of_a_clip_is_a_shorter_clip():
+    actions = np.arange(48) % 5
+    long = make_clip(3, ["actions"], WorldSettings(frames=48), actions)
+    short = make_clip(3, ["actions"], WorldSettings(frames=16), actions[:16])
+    cut = beginning(long, 16)
+    for name in ("frames", "positions", "velocities", "visible", "actions", "audio"):
+        assert np.array_equal(getattr(cut, name), getattr(short, name)), name
+    assert cut.impacts == short.impacts and cut.objects == short.objects
 
 
 def test_wrong_actions_are_errors():

@@ -1,0 +1,30 @@
+id = "ch11"
+slug = "causal"
+title = "One frame after the other"
+part = "III"
+slice = 3
+status = "draft"
+goals = [
+    "Explain why a world model must not see the future",
+    "Prove with one test that nothing leaks",
+    "Train each frame with the true frames before it",
+    "Make long videos without doing the same work twice",
+]
+ideas = ["world model", "causal mask", "teacher forcing", "rollout", "key-value cache"]
+needs = ["ch05", "ch06", "ch08"]
+tracks = { laptop = "required", single_gpu = "required", scale_up = "required", practitioner = "required" }
+exports = ["flowworld/models/causal_dit.py", "flowworld/flow/rollout.py"]
+starts_from = []
+real_model_links = ["https://github.com/guandeh17/Self-Forcing/blob/main/wan/modules/causal_model.py"]
+references = ["8. Autoregressive video and world models", "6. Diffusion transformers", "11. Efficiency: train and sample faster"]
+last_checked = 2026-12-25
+
+[[runs]]
+config = "smoke.toml"
+hardware = "any laptop"
+result = "ch11-smoke"
+
+[[runs]]
+config = "laptop.toml"
+hardware = "reference laptop"
+result = "ch11-laptop"

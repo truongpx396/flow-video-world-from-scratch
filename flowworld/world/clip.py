@@ -1,7 +1,7 @@
 """Make Practice World clips with known answers (contracts/practice-world.md)."""
 
 import itertools
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 
@@ -127,6 +127,18 @@ def several_objects(rng, settings: WorldSettings) -> Clip:
         caption=describe(objects, fast),
         impacts=impacts,
         audio=np.zeros(settings.frames * settings.audio_rate // settings.fps, np.float32),
+    )
+
+
+def beginning(clip: Clip, frames: int, fps: int = 10) -> Clip:
+    """The first frames of a clip, with everything that is true about them."""
+    share = len(clip.audio) // len(clip.frames)  # pieces of sound per frame
+    names = ("frames", "positions", "velocities", "visible", "actions")
+    return replace(
+        clip,
+        **{name: getattr(clip, name)[:frames] for name in names},
+        impacts=[hit for hit in clip.impacts if hit["time_s"] * fps <= frames - 1],
+        audio=clip.audio[: frames * share],
     )
 
 

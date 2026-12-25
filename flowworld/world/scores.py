@@ -36,8 +36,10 @@ def score(clip: np.ndarray | Clip, expected: Clip | None = None) -> dict[str, fl
     whole clip. The speed is then compared with the average of all real clips.
     """
     frames = clip.frames if isinstance(clip, Clip) else np.asarray(clip)
-    if expected is not None and (len(expected.objects) > 1 or any(expected.wall)):
-        return score_crowd(frames, expected)
+    if expected is not None:
+        plain = len(expected.objects) == 1 and not expected.objects[0].get("yours")
+        if not plain or any(expected.wall):
+            return score_crowd(frames, expected)
     seen = look_at(frames)
     size = frames.shape[1]
     if expected is None:
@@ -230,6 +232,8 @@ def follow_actions(seen, others, fair, expected, size) -> tuple[np.ndarray, np.n
 def free_speed(looks: list[dict], expected: Clip, size: int, where=slice(None)) -> float:
     """The speed of the objects that move on their own, divided by the true one."""
     free = [k for k, thing in enumerate(expected.objects) if not thing.get("yours")]
+    if not free:
+        return np.nan
     real = np.sqrt((expected.velocities[0, free].astype(np.float64) ** 2).sum(-1).mean())
     paths, fair = ([looks[k][name][where] for k in free] for name in ("centers", "fair"))
     return common_speed(paths, size, fair) / real

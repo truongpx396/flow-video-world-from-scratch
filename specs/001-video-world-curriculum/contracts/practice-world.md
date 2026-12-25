@@ -71,7 +71,7 @@ An unknown feature name is an error. Without `collisions`, objects pass in front
 - **Color is never the only clue (FR-065).** Object colors come from a small fixed set. A test simulates common kinds of color blindness and checks that every pair still looks different. Objects in the same clip also differ in shape.
 - **Scorers are tested on real clips first.** On true clips, every 0-to-1 score is at least 0.99 and `sync_ms` is at most 20.
 - **Scorers are tested on broken clips too.** Frozen, melting, wrong-color, teleporting, and late-sound clips must each fail the matching score.
-- **What we cannot see is not judged.** Frames in which an object touches the wall or is behind it count for no score except `memory`. An object that stays away for more than 2 seconds longer than it should counts as lost.
+- **What we cannot see is not judged.** Frames in which an object touches the wall or is behind it count for no score except `memory`. An object that has been gone for more than 2 seconds counts as lost, unless the true object is hidden, too.
 - **`speed_ratio` is always shown with `motion`**, because a frozen object also moves "in a straight line".
 - **Scores work when features are combined.** `motion` and `speed_ratio` use only the objects the learner does not control. `sync_ms` counts only impacts that can be seen. Tests cover the world with every feature on.
 - **`sync_ms` finds impacts from fitted paths, not from the nearest frame.** One frame lasts 100 ms, which is as large as the whole target, so frame-level timing is too coarse.

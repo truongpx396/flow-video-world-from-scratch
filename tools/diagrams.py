@@ -26,7 +26,7 @@ def box_diagram(path: Path, boxes: dict, arrows, size=(9, 2.4), notes=()) -> Non
             x, y, text, ha="center", va="center", color=ink, fontsize=11, bbox=style, zorder=3
         )
     for start, end, *more in arrows:
-        text, bend = (*more, "", 0)[:2] if len(more) < 2 else more
+        text, bend = (*more, *("", 0)[len(more) :])
         look = {"arrowstyle": "-|>", "color": ARROW, "linewidth": 2, "mutation_scale": 16}
         look |= {"connectionstyle": f"arc3,rad={bend}", "shrinkA": 2, "shrinkB": 2}
         look |= {"patchA": drawn[start].get_bbox_patch(), "patchB": drawn[end].get_bbox_patch()}
