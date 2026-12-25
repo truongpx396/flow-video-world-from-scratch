@@ -1,0 +1,13 @@
+question = "Is our own 64x64 autoencoder good enough, and does Part II make training 3 times faster?"
+fallback = "Less compression, or report the true speed-up and correct SC-008 in the spec"
+blocks = ["slice 2"]
+outcome = "open"
+result = ""
+
+[pass_bar.autoencoder]                 # scores of rebuilt clips
+shape = { min = 0.95 }
+motion = { min = 0.95 }
+fewer_tokens = { min = 4 }
+
+[pass_bar.speed_up]                    # time until `shape`, `steady`, and `motion` reach 0.9
+time_simple_divided_by_fast = { min = 3 }

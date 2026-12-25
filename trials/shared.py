@@ -309,19 +309,26 @@ def train(
     name="trial",
     also=(),
     clock=time.monotonic,
+    make_optimizer=None,
 ):
     """Train until the bar is met twice in a row, the time is over, or the battery is low.
 
     `args` holds minutes, resume, and session_minutes. All other entries must stay the same when
     a run continues. `also` lists other things that learn, such as a second model and its
-    optimizer. The clock stands still while a laptop sleeps.
+    optimizer. `make_optimizer(model, lr=...)` replaces AdamW. The clock stands still while a
+    laptop sleeps.
     Returns (moving average of the model, last scores, minutes of training).
     """
     minutes, device = args.minutes, next(model.parameters()).device
     settings = {k: v for k, v in vars(args).items() if k not in ("resume", "session_minutes")}
     folder = open_folder(name, args.resume)
     average = copy.deepcopy(model).requires_grad_(False)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=lr, betas=(0.9, 0.99), weight_decay=0.01)
+    if make_optimizer:
+        optimizer = make_optimizer(model, lr=lr)
+    else:
+        optimizer = torch.optim.AdamW(
+            model.parameters(), lr=lr, betas=(0.9, 0.99), weight_decay=0.01
+        )
     parts = [model, average, optimizer, *also]
     earlier, step, good, due, scores = 0.0, 0, 0, every, {}
     if args.resume and (folder / "resume.pt").exists():
