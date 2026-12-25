@@ -12,11 +12,20 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from shared import RUNS, VideoModel, flow_times, mix, to_frames, to_model, train  # noqa: E402
+from shared import (  # noqa: E402
+    RUNS,
+    VideoModel,
+    add_run_options,
+    flow_times,
+    mix,
+    to_frames,
+    to_model,
+    train,
+)
 
 from flowworld.core.device import pick_device  # noqa: E402
 from flowworld.world.clip import make_clip  # noqa: E402
-from flowworld.world.scores import score  # noqa: E402
+from flowworld.world.scores import FAINT, score  # noqa: E402
 
 PER_FRAME = 32  # loudness values per frame, 3.1 ms each
 SOFTEST = 0.4  # pixels per frame. A slower touch makes no sound, as it can hardly be seen
@@ -59,6 +68,7 @@ def sound_starts(sound):
 def seen_impacts(frames):
     """Times in ms at which the drawn object turns around, from lines fitted before and after."""
     light = frames.max(-1).astype(float)
+    light[light < FAINT] = 0  # as in the scores: a haze that nobody can see does not count
     total = np.maximum(light.sum((1, 2)), 1e-6)
     grid = np.arange(32)
     found = []
@@ -132,6 +142,7 @@ def main():
     parser.add_argument("--minutes", type=float, default=15)
     parser.add_argument("--batch", type=int, default=16)
     parser.add_argument("--seed", type=int, default=0)
+    add_run_options(parser)
     args = parser.parse_args()
     device = pick_device()
     torch.manual_seed(args.seed)
@@ -171,7 +182,7 @@ def main():
         return s["sync_ms"] <= LIMIT and s["impacts_seen"] >= 15
 
     every = min(3, args.minutes)
-    _, scores, minutes = train(model, loss, args.minutes, evaluate, every, passed, name=name)
+    _, scores, minutes = train(model, loss, args, evaluate, every, passed, name=name)
     print(f"passed={passed(scores)} minutes={minutes:.1f}")
 
 

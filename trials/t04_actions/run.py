@@ -12,10 +12,20 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from shared import RUNS, VideoModel, flow_times, mix, to_frames, to_model, train  # noqa: E402
+from shared import (  # noqa: E402
+    RUNS,
+    VideoModel,
+    add_run_options,
+    flow_times,
+    mix,
+    to_frames,
+    to_model,
+    train,
+)
 
 from flowworld.core.device import pick_device  # noqa: E402
 from flowworld.world.render import coverage  # noqa: E402
+from flowworld.world.scores import FAINT  # noqa: E402
 
 MOVES = np.array([[0, 0], [0, -1], [0, 1], [-1, 0], [1, 0]])  # none, up, down, left, right
 RADIUS, SPEED = 4.0, 2.0
@@ -57,6 +67,7 @@ def dream(model, first, actions, steps=10):
 def grade(frames, actions):
     """Share of steps in which the ball moved as told, away from walls."""
     light = frames.max(-1).astype(float)
+    light[light < FAINT] = 0  # as in the scores: a haze that nobody can see does not count
     total = np.maximum(light.sum((2, 3)), 1e-6)
     grid = np.arange(32)
     x, y = (light.sum(2) * grid).sum(-1) / total, (light.sum(3) * grid).sum(-1) / total
@@ -75,13 +86,14 @@ def main():
     parser.add_argument("--minutes", type=float, default=15)
     parser.add_argument("--batch", type=int, default=16)
     parser.add_argument("--seed", type=int, default=0)
+    add_run_options(parser)
     args = parser.parse_args()
     device = pick_device()
     torch.manual_seed(args.seed)
     model = VideoModel(width=144, depth=4, heads=6, causal=True, actions=5).to(device)
-    rng = np.random.default_rng(args.seed)
 
     def loss(model, average, step):
+        rng = np.random.default_rng([args.seed, step])  # the same clips after a pause
         frames, held = play(rng, args.batch)
         x = to_model(frames, device)
         t = flow_times(x.shape[:2], device)
@@ -103,7 +115,7 @@ def main():
 
     every = min(3, args.minutes)
     _, scores, minutes = train(
-        model, loss, args.minutes, evaluate, every, lambda s: s["action"] >= 0.6, name="t04-early"
+        model, loss, args, evaluate, every, lambda s: s["action"] >= 0.6, name="t04-early"
     )
     print(f"passed={scores['action'] >= 0.6} minutes={minutes:.1f}")
 

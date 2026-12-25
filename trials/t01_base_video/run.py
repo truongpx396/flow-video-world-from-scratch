@@ -9,7 +9,16 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from shared import RUNS, VideoModel, flow_times, mix, to_frames, to_model, train  # noqa: E402
+from shared import (  # noqa: E402
+    RUNS,
+    VideoModel,
+    add_run_options,
+    flow_times,
+    mix,
+    to_frames,
+    to_model,
+    train,
+)
 
 from flowworld.core.device import MemoryMeter, pick_device  # noqa: E402
 from flowworld.world.clip import make_clip  # noqa: E402
@@ -70,6 +79,7 @@ def main():
     parser.add_argument("--every", type=float, default=4, help="minutes between scores")
     parser.add_argument("--batch", type=int, default=32)
     parser.add_argument("--seed", type=int, default=0)
+    add_run_options(parser)
     args = parser.parse_args()
     device = pick_device()
     torch.manual_seed(args.seed)
@@ -90,15 +100,15 @@ def main():
         _, scores, minutes = train(
             model,
             lambda model, average, step: loss(model, step, args.batch),
-            args.minutes,
+            args,
             evaluate,
             min(args.every, args.minutes),
             passed,
             name=name,
         )
-    own = torch.mps.driver_allocated_memory() / 1024**3 if device.type == "mps" else 0
     print(f"passed={passed(scores)} minutes={minutes:.1f}")
-    print(f"peak memory: {meter.peak_gb:.1f} GB with all programs, this graphics {own:.1f} GB")
+    what = "of the graphics card" if device.type == "cuda" else "with all programs"
+    print(f"peak memory: {meter.peak_gb:.1f} GB {what}")
 
 
 if __name__ == "__main__":

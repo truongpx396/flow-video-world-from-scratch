@@ -14,10 +14,33 @@ uv run python trials/t06_sound/run.py --minutes 15
 
 Run them one at a time, plugged in, with other programs closed. Each one stops early when it meets its bar, and stops when the battery falls below 50%. `--minutes 0.3` is a quick test that everything works.
 
+## Pause and continue
+
+Add `--resume` to continue a run. The same command also starts it when nothing is saved yet:
+
+```bash
+uv run python trials/t01_base_video/run.py --attention split --minutes 600 --resume
+```
+
+- A run is saved about every 5 minutes. After a pause it continues as if it had never stopped.
+- `--session-minutes 120` pauses after two hours. `--minutes` stays the total over all sessions.
+- Without `--resume`, the earlier run is kept under another name, such as `t04-early-old-1`.
+- `summary.json` in the run's folder holds the scores, steps, minutes, and the name of the chip.
+
+## On a free cloud GPU
+
+[cloud_start.ipynb](../notebooks/cloud_start.ipynb) runs the trials on Google Colab or Kaggle and saves the results:
+
+- [Open it in Colab](https://colab.research.google.com/github/truongpx396/flow-video-world-from-scratch/blob/001-cloud-trials/notebooks/cloud_start.ipynb)
+- [Open it in Kaggle](https://www.kaggle.com/kernels/welcome?src=https://github.com/truongpx396/flow-video-world-from-scratch/blob/001-cloud-trials/notebooks/cloud_start.ipynb)
+
+**What a cloud run can answer:** the scores of T1 and of the early passes of T4, T5, and T6. **What it cannot answer:** whether T1 fits into 10 hours and 16 GB on the laptop. For the time, multiply the steps that the cloud run needed by the seconds per step on the laptop. Use the same batch size for both. The memory must be measured on the laptop.
+
 ## Status
 
 All outcomes are still **open**. No bar has been met yet.
 
-- **T1, split attention**: one try, on battery and with other programs open. It ended after 52 minutes at `shape` 0.15, `steady` 0.26, `motion` 0.05. The first 8 minutes gave 2,804 steps, but the next 44 only 950, so the run was disturbed. It says nothing about the 10-hour question. It must be repeated under the conditions above.
+- **T1, split attention**: one try, on battery and with other programs open. It ended after 52 minutes at `shape` 0.77, `steady` 0.49, `motion` 0.14. (Earlier, this page said 0.15, 0.26, and 0.05. Those scores were wrong: they counted a haze of 1 out of 255 on the black background, which nobody can see. The scores now ignore light below 12 out of 255. The saved clips were scored again. The pass bars did not change.) The first 8 minutes gave 2,804 steps, but the next 44 only 950, so the run was disturbed. It says nothing about the 10-hour question. It must be repeated under the conditions above.
+- **The model of all trials now starts with small label and action numbers** (`std=0.02`, as in the original DiT code). Before, they were 50 times larger. The gates of the blocks then opened too fast, and the model learned almost nothing at first. In a small test on one clip, the loss after 200 steps was 0.70 instead of 1.04. The T1 try above used the old start, so start T1 again without `--resume`.
 - **T1, full attention, T4, T5, T6**: only quick tests that the code runs.
 - T5 needs a finished T1 model and a finished T4 model as teachers, so run those first.

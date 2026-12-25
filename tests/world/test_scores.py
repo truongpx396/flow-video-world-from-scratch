@@ -58,6 +58,22 @@ def test_clips_without_an_object_score_near_zero(kind):
     assert max(result["shape"], result["motion"]) <= 0.1, result
 
 
+def test_a_haze_that_nobody_can_see_does_not_spoil_a_good_clip():
+    """Models leave tiny values on the black background. Once, they made good clips score 0."""
+    rng = np.random.default_rng(0)
+    for seed in range(60):
+        clip = make_clip(seed)
+        haze = rng.integers(0, 7, clip.frames.shape, np.uint8)
+        result = score(np.maximum(clip.frames, haze), clip)
+        assert min(result[k] for k in FRACTIONS) >= 0.99, (seed, result)
+
+
+def test_a_haze_that_everybody_can_see_is_caught():
+    clip = make_clip(0)
+    haze = np.random.default_rng(0).integers(0, 60, clip.frames.shape, np.uint8)
+    assert score(np.maximum(clip.frames, haze), clip)["shape"] <= 0.1
+
+
 def test_many_clips_are_averaged():
     clips = [make_clip(seed) for seed in range(8)]
     result = score_many(np.stack([c.frames for c in clips]))

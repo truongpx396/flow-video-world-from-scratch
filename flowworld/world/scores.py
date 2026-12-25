@@ -12,6 +12,7 @@ from flowworld.world.render import SHAPES, SQUARE_HALF, TRIANGLE_TIP, coverage, 
 
 GOOD_FIT = 0.8  # overlap with a perfect drawing of the object
 SOME_OBJECT = 0.7  # below this overlap, the frame shows no object at all
+FAINT = 12  # darker light, out of 255, cannot be seen and is not part of the object
 SAME_SIZE = 0.15  # allowed change of the area
 SAME_SPEED = 0.35  # allowed change of the speed between frames, in pixels of a 32-pixel world
 AREA = {"ball": np.pi, "square": 4 * SQUARE_HALF**2, "triangle": 0.75 * 3**0.5 * TRIANGLE_TIP**2}
@@ -63,6 +64,7 @@ def look_at(frames: np.ndarray) -> dict[str, np.ndarray]:
     """Measure the object in each frame: center, area, color, and fit with every shape."""
     pixels = frames.astype(np.float64)
     light = pixels.max(-1)
+    light = np.where(light < FAINT, 0, light)  # over 1,000 pixels, even a faint haze adds up
     total = np.maximum(light.sum((1, 2)), 1e-6)
     grid = np.arange(frames.shape[1])
     centers = np.stack([(light.sum(1) * grid).sum(1), (light.sum(2) * grid).sum(1)], -1)

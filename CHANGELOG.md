@@ -20,3 +20,7 @@ All notable changes to the course and its library are listed here. The newest ar
 - Chapter pages show their reading time, the date of the last check, and a quiz with folded answers.
 - A test that runs every code cell of every chapter and compares it with its expected output.
 - `tools/measure.py`: measures a chapter with several seeds and saves the ranges.
+- Fix: the scores of the Practice World ignore a haze that nobody can see. Before, a perfect clip with a haze of 1 out of 255 scored 0.27 for `shape` instead of 1.
+- Fix: the model of the trials starts with small label and action numbers. Before, it learned almost nothing in its first steps.
+- Trials can pause and continue in another session, with the same result as without a pause.
+- `notebooks/cloud_start.ipynb` and `tools/cloud.py`: run the trials, chapter 02, or the tests on a free cloud GPU, and keep the results.

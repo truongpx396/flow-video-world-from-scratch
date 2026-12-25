@@ -34,6 +34,7 @@ python chapters/ch05_video/summary.py --config chapters/ch05_video/configs/lapto
 
 | Command | Purpose | Slice |
 |---|---|---|
+| `notebooks/cloud_start.ipynb`, which calls `cloud.run(JOB)` in `tools/cloud.py` | Run trials, chapter 02, or the tests on Colab or Kaggle. Save the results, and continue unfinished runs | 1 |
 | `python tools/build_chapters.py [--check]` | Build notebooks, pages, scripts, and library files. `--check` fails on any difference | 1 |
 | `python tools/measure.py CHAPTER CONFIG [--seeds N ...]` | Run a chapter with 3 seeds and save the ranges in `results/`. It refuses uncommitted code, and laptop runs on a computer that is already too full | 1 |
 | `python tools/check_chapters.py [--strict]` | Check chapter parts, readability, links, and licenses. Also checks the text and links of appendices, `docs/`, and `README.md`. Gaps in drafts are listed, and fail only with `--strict` | 1 |

@@ -89,7 +89,7 @@ FR-060 requires evidence before chapters are written. Trials are throwaway code 
 
 T8 has no budget. The pro tier stays "coming" until someone provides a complete measured run (FR-051). Two-GPU scaling in chapter 18 and the recipe in appendix G also have no budget. Neither blocks slice 5 (see the spec's Release slices).
 
-**NVIDIA checks without a budget.** The main machine is an Apple laptop. Before slices 1, 2, 3, and 5 are released, the owner runs `notebooks/cloud_start.ipynb` on a free cloud NVIDIA GPU. It runs the slice's tests and smoke runs. In slice 4, the T9 machine does this. If no free GPU is available, the release notes say so.
+**NVIDIA checks without a budget.** The main machine is an Apple laptop. Before slices 1, 2, 3, and 5 are released, the owner runs `notebooks/cloud_start.ipynb` on a free cloud NVIDIA GPU. It runs the slice's tests and smoke runs. The same notebook can run the trials T1 and T4 to T6. A cloud run answers their scores. The time and memory limits of T1 are for the laptop, so they still need a laptop run. In slice 4, the T9 machine does this. If no free GPU is available, the release notes say so.
 
 ## How one model grows
 

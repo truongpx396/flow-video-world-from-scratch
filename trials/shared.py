@@ -7,6 +7,8 @@ It moves into no chapter. Shapes: clips are [B, T, 3, S, S] in -1..1, flow time 
 import copy
 import json
 import math
+import os
+import platform
 import re
 import subprocess
 import sys
@@ -19,7 +21,8 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNS = ROOT / "runs" / "trials"
+RUNS = Path(os.environ.get("TRIAL_RUNS", ROOT / "runs" / "trials"))
+SAVE_EVERY = 5  # minutes
 BATTERY_LIMIT = 50
 
 
@@ -117,6 +120,9 @@ class VideoModel(nn.Module):
         if self.jump:
             nn.init.zeros_(self.jump.weight)
             nn.init.zeros_(self.jump.bias)
+        for table in (self.label, self.action):  # small, or the gates open too fast (see README)
+            if table:
+                nn.init.normal_(table.weight, std=0.02)
 
         head = width // heads
         t, g = torch.arange(frames).float(), torch.arange(self.grid).float()
@@ -237,19 +243,121 @@ def mix(x, t):
     return (1 - t) * noise + t * x, x - noise
 
 
-def train(model, make_loss, minutes, evaluate, every, passed, lr=1e-3, name="trial"):
+def add_run_options(parser):
+    """Options that let a long run continue in another session."""
+    parser.add_argument(
+        "--resume", action="store_true", help="continue the saved run, or start if there is none"
+    )
+    parser.add_argument(
+        "--session-minutes",
+        type=float,
+        default=math.inf,
+        help="pause after this time. Run the same command with --resume to continue",
+    )
+
+
+def get_random(device):
+    """The state of all random numbers that training uses."""
+    state = {"cpu": torch.get_rng_state()}
+    if device.type != "cpu":
+        state[device.type] = getattr(torch, device.type).get_rng_state()
+    return state
+
+
+def set_random(state, device):
+    """The way back. A run that moved to another kind of device keeps only the CPU state."""
+    torch.set_rng_state(state["cpu"])
+    if device.type != "cpu" and device.type in state:
+        getattr(torch, device.type).set_rng_state(state[device.type])
+
+
+def write_safely(path, write):
+    """Write to a temporary file first, so that a stopped run never leaves half a file."""
+    temporary = path.with_name(path.name + ".tmp")
+    write(temporary)
+    os.replace(temporary, path)
+
+
+def open_folder(name, resume):
+    """The folder of a run. Starting again keeps the earlier run under another name."""
+    folder = RUNS / name
+    if folder.exists() and not resume:
+        number = 1
+        while (RUNS / f"{name}-old-{number}").exists():
+            number += 1
+        folder.rename(RUNS / f"{name}-old-{number}")
+        print(f"The earlier run is now in {name}-old-{number}", flush=True)
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder
+
+
+def machine(device):
+    """The name of the chip, for the record."""
+    if device.type == "cuda":
+        return torch.cuda.get_device_name()
+    return f"{platform.machine()} {device.type}"
+
+
+def train(
+    model,
+    make_loss,
+    args,
+    evaluate,
+    every,
+    passed,
+    lr=1e-3,
+    name="trial",
+    also=(),
+    clock=time.monotonic,
+):
     """Train until the bar is met twice in a row, the time is over, or the battery is low.
 
+    `args` holds minutes, resume, and session_minutes. All other entries must stay the same when
+    a run continues. `also` lists other things that learn, such as a second model and its
+    optimizer. The clock stands still while a laptop sleeps.
     Returns (moving average of the model, last scores, minutes of training).
     """
-    folder = RUNS / name
-    folder.mkdir(parents=True, exist_ok=True)
-    log = open(folder / "log.jsonl", "a", encoding="utf-8")  # noqa: SIM115
+    minutes, device = args.minutes, next(model.parameters()).device
+    settings = {k: v for k, v in vars(args).items() if k not in ("resume", "session_minutes")}
+    folder = open_folder(name, args.resume)
     average = copy.deepcopy(model).requires_grad_(False)
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, betas=(0.9, 0.99), weight_decay=0.01)
-    start, spent, step, good, due, scores = time.time(), 0.0, 0, 0, every, {}
+    parts = [model, average, optimizer, *also]
+    earlier, step, good, due, scores = 0.0, 0, 0, every, {}
+    if args.resume and (folder / "resume.pt").exists():
+        saved = torch.load(folder / "resume.pt", map_location="cpu", weights_only=True)
+        if saved["settings"] != settings:
+            raise SystemExit(f"Cannot continue {name}: it was started with {saved['settings']}")
+        for part, state in zip(parts, saved["parts"], strict=True):
+            part.load_state_dict(state)
+        set_random(saved["random"], device)
+        earlier, step, good, due = (saved[k] for k in ("spent", "step", "good", "due"))
+        scores = saved["scores"]
+        if saved["done"]:
+            print(f"{name} is already finished", flush=True)
+            return average, scores, earlier
+        print(f"Continuing {name} after step {step}, {earlier:.1f} minutes", flush=True)
+
+    def save(spent, done):
+        state = {
+            "parts": [part.state_dict() for part in parts],
+            "random": get_random(device),
+            "settings": settings,
+            **{"spent": spent, "step": step, "good": good, "due": due, "scores": scores},
+            "done": done,
+        }
+        write_safely(folder / "resume.pt", lambda path: torch.save(state, path))
+        facts = {
+            **{"name": name, "finished": done, "passed": bool(scores) and bool(passed(scores))},
+            **{"step": step, "minutes": round(spent, 2), "scores": scores, "settings": settings},
+            "seconds_per_step": round(60 * spent / step, 4),
+            **{"machine": machine(device), "torch": torch.__version__},
+        }
+        write_safely(folder / "summary.json", lambda p: p.write_text(json.dumps(facts, indent=2)))
+
+    start, last_save = clock(), earlier
     while True:
-        spent = (time.time() - start) / 60
+        spent = earlier + (clock() - start) / 60
         for group in optimizer.param_groups:  # warm up, then slow down during the last 30%
             left = max(0.0, 1 - spent / minutes)
             group["lr"] = lr * min(1, (step + 1) / 200, max(0.05, left / 0.3))
@@ -264,17 +372,29 @@ def train(model, make_loss, minutes, evaluate, every, passed, lr=1e-3, name="tri
             ours, theirs = list(average.parameters()), list(model.parameters())
             torch._foreach_lerp_(ours, theirs, 1 - keep)
         over = spent >= minutes
-        if spent >= due or over:
+        pause = spent - earlier >= args.session_minutes
+        if spent >= due or over or pause:
             due = spent + every
+            random = get_random(device)  # scoring must not change the training
             scores = evaluate(average)
+            set_random(random, device)
             facts = {"step": step, "minutes": round(spent, 2), "loss": round(loss.item(), 4)}
-            row = {**facts, **scores}
-            print(json.dumps(row), flush=True)
-            print(json.dumps(row), file=log, flush=True)
-            torch.save(average.state_dict(), folder / "model.pt")
+            row = json.dumps({**facts, **scores})
+            print(row, flush=True)
+            with open(folder / "log.jsonl", "a", encoding="utf-8") as log:
+                log.write(row + "\n")
+            write_safely(folder / "model.pt", lambda path: torch.save(average.state_dict(), path))
             good = good + 1 if passed(scores) else 0
             low = battery_low()
-            if low:
-                print(f"Battery below {BATTERY_LIMIT}%: stopped early", flush=True)
-            if over or low or good >= 2:
+            done = over or good >= 2
+            save(spent, done)
+            last_save = spent
+            if low and not done:
+                print(f"Battery below {BATTERY_LIMIT}%: paused", flush=True)
+            if (pause or low) and not done:
+                print("PAUSED. Run the same command with --resume to continue", flush=True)
+            if done or pause or low:
                 return average, scores, spent
+        elif spent - last_save >= SAVE_EVERY:
+            save(spent, False)
+            last_save = spent
