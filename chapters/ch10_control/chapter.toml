@@ -1,0 +1,32 @@
+id = "ch10"
+slug = "control"
+title = "Tell the model what to show"
+part = "II"
+slice = 2
+status = "draft"
+milestone = 2
+goals = [
+    "Turn a prompt into numbers and read it as a whole",
+    "Explain three ways to feed a condition into a model",
+    "Continue a clip from a starting picture",
+    "Use guidance with prompts, and drop prompts in training",
+    "Prove that a model follows its prompts",
+]
+ideas = ["prompt", "word table", "cross-attention", "starting picture", "prompt dropping"]
+needs = ["ch05", "ch06", "ch08"]
+tracks = { laptop = "required", single_gpu = "required", scale_up = "required", practitioner = "required" }
+exports = ["flowworld/models/text.py", "flowworld/models/conditioning.py"]
+starts_from = []
+real_model_links = ["https://github.com/Wan-Video/Wan2.2/blob/main/wan/modules/model.py"]
+references = ["7. Video: VAEs, 3D tokens, and full models", "6. Diffusion transformers", "12. Data"]
+last_checked = 2026-12-25
+
+[[runs]]
+config = "smoke.toml"
+hardware = "any laptop"
+result = "ch10-smoke"
+
+[[runs]]
+config = "laptop.toml"
+hardware = "reference laptop"
+result = "ch10-laptop"

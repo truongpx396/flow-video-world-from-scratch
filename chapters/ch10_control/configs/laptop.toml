@@ -1,0 +1,29 @@
+# The overnight run: a video model that follows your prompts.
+[run]
+seed = 0
+max_hours = 10.0               # stop cleanly after 10 hours, whatever happens
+
+[world]
+features = ["collisions"]      # two or three objects that bounce off each other
+frames = 16                    # frames per clip
+
+[model]
+width = 192                    # numbers per token
+depth = 6                      # blocks: three for space, three for time
+heads = 6                      # questions that each token asks at once
+patch = 4                      # pixels per side of a patch
+conditions = ["text", "image"] # what the model listens to
+
+[flow]
+time_sampling = "logit-normal" # which flow times to practice: uniform | logit-normal
+steps = 10                     # Heun steps when we make new clips
+guidance = 2.0                 # how strongly to follow the prompt
+
+[train]
+steps = 100000                 # training steps
+batch = 16                     # clips per training step
+optimizer = "muon+adamw"       # adamw | muon+adamw (chapter 08)
+lr = 1e-3                      # learning rate: how far each step changes the model
+
+[log]
+sample_every_minutes = 10

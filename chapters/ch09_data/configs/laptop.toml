@@ -1,0 +1,22 @@
+# The same video model, trained once on clean clips and once on messy clips.
+[run]
+seed = 0
+max_hours = 8.0                # each of the two trainings shows its expected time first
+
+[world]
+frames = 16                    # frames per clip
+
+[model]
+width = 192                    # numbers per token
+depth = 6                      # blocks: three for space, three for time
+heads = 6                      # questions that each token asks at once
+patch = 4                      # pixels per side of a patch
+
+[flow]
+time_sampling = "logit-normal" # which flow times to practice: uniform | logit-normal
+steps = 20                     # Heun steps when we make new clips
+
+[train]
+steps = 30000                  # for each model. The messy folder gets a fifth as many videos
+batch = 16                     # clips per training step
+lr = 1e-3                      # learning rate: how far each step changes the model

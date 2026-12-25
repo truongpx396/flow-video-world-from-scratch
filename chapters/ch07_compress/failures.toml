@@ -1,0 +1,8 @@
+[[failures]]
+id = "ch07-no-normal-range"
+title = "The latents are far too large"
+bug = "return self.shrink(clips)  # without subtracting the average and dividing by the spread"
+looks_like = { text = "Broken shapes, although rebuilt clips are perfect", preview = "media/no_range.png" }
+loss_looks = "high"
+caught_by = "test_the_normal_range_is_exact_and_changes_nothing_else, and a look at the average and spread of the latents"
+fix = "Measure the average and the spread of each channel after training the autoencoder, and use them in encode and decode."

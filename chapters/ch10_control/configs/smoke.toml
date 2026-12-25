@@ -1,0 +1,29 @@
+# A very short run that only shows that everything works.
+[run]
+seed = 0
+max_hours = 0.15               # stop cleanly after 9 minutes, whatever happens
+
+[world]
+features = ["collisions"]      # two or three objects that bounce off each other
+frames = 8                     # frames per clip
+
+[model]
+width = 48                     # numbers per token
+depth = 2                      # blocks: one for space, one for time
+heads = 2                      # questions that each token asks at once
+patch = 4                      # pixels per side of a patch
+conditions = ["text", "image"] # what the model listens to
+
+[flow]
+time_sampling = "logit-normal" # which flow times to practice: uniform | logit-normal
+steps = 3                      # Heun steps when we make new clips
+guidance = 2.0                 # how strongly to follow the prompt
+
+[train]
+steps = 60                     # training steps
+batch = 8                      # clips per training step
+optimizer = "muon+adamw"       # adamw | muon+adamw (chapter 08)
+lr = 1e-3                      # learning rate: how far each step changes the model
+
+[log]
+sample_every_minutes = 1

@@ -1,0 +1,31 @@
+id = "ch09"
+slug = "data"
+title = "Clean your data"
+part = "II"
+slice = 2
+status = "draft"
+goals = [
+    "Check whether you may use a video",
+    "Read video files at a steady speed",
+    "Find cuts, still clips, and copies",
+    "Write and check captions",
+    "Group clips by size and length",
+]
+ideas = ["data card", "cut", "fingerprint", "caption", "bucket"]
+needs = ["ch05", "ch06"]
+tracks = { laptop = "required", single_gpu = "required", scale_up = "required", practitioner = "required" }
+exports = ["flowworld/data/read_video.py", "flowworld/data/clean.py", "flowworld/data/captions.py", "flowworld/data/buckets.py"]
+starts_from = []
+real_model_links = ["https://github.com/hpcaitech/Open-Sora/blob/v1.2.0/tools/scene_cut/scene_detect.py"]
+references = ["12. Data", "15. License traps", "7. Video: VAEs, 3D tokens, and full models"]
+last_checked = 2026-12-25
+
+[[runs]]
+config = "smoke.toml"
+hardware = "any laptop"
+result = "ch09-smoke"
+
+[[runs]]
+config = "laptop.toml"
+hardware = "reference laptop"
+result = "ch09-laptop"

@@ -1,0 +1,8 @@
+[[failures]]
+id = "ch09-clips-across-cuts"
+title = "Training clips cross a cut"
+bug = "clip = video[first : first + length]  # without find_cuts"
+looks_like = { text = "Objects suddenly turn into other objects", preview = "media/jumps.png" }
+loss_looks = "normal"
+caught_by = "find_cuts on the new clips and on the training clips, and test_no_kept_clip_contains_a_planted_cut"
+fix = "Split each video at its cuts first. Then take clips from inside the parts."

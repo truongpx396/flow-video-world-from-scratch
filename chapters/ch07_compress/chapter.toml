@@ -1,0 +1,31 @@
+id = "ch07"
+slug = "compress"
+title = "Compress the video first"
+part = "II"
+slice = 2
+status = "draft"
+goals = [
+    "Build a frame autoencoder",
+    "Measure what compression loses",
+    "Bring latents to a normal range",
+    "Save compressed clips and reuse them",
+    "Explain time compression and what it costs",
+]
+ideas = ["autoencoder", "latent", "spread", "latent cache", "time compression"]
+needs = ["ch05", "ch06"]
+tracks = { laptop = "required", single_gpu = "required", scale_up = "required", practitioner = "required" }
+exports = ["flowworld/models/frame_autoencoder.py", "flowworld/data/latent_cache.py"]
+starts_from = []
+real_model_links = ["https://github.com/Wan-Video/Wan2.2/blob/main/wan/modules/vae2_2.py"]
+references = ["7. Video: VAEs, 3D tokens, and full models", "11. Efficiency: train and sample faster", "15. License traps"]
+last_checked = 2026-12-25
+
+[[runs]]
+config = "smoke.toml"
+hardware = "any laptop"
+result = "ch07-smoke"
+
+[[runs]]
+config = "laptop.toml"
+hardware = "reference laptop"
+result = "ch07-laptop"

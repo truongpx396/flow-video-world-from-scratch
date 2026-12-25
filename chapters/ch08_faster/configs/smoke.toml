@@ -1,0 +1,23 @@
+# A very short run that only shows that everything works.
+[run]
+seed = 0
+max_hours = 0.15               # start no new training after 9 minutes
+
+[world]
+size = 32                      # pixels per side
+frames = 8                     # frames per clip
+
+[model]
+width = 48                     # numbers per token
+depth = 2                      # blocks: one for space, one for time
+heads = 2                      # questions that each token asks at once
+
+[flow]
+time_sampling = "logit-normal" # which flow times to practice: uniform | logit-normal
+steps = 2                      # Heun steps when we make new clips
+guidance = 1.5                 # how strongly to follow the label
+
+[train]
+steps = 20                     # for each technique
+batch = 4                      # clips per training step
+lr = 1e-3                      # learning rate: how far each step changes the model
