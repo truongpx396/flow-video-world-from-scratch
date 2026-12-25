@@ -1,0 +1,30 @@
+# A very short run that only shows that everything works.
+[run]
+seed = 0
+max_hours = 0.15               # stop cleanly after 9 minutes, whatever happens
+
+[world]
+features = ["hiding", "actions"] # a wall, a free object, and a white ball that you control
+frames = 8                     # frames per training clip, and the reach of the memory
+
+[model]
+width = 48                     # numbers per token
+depth = 2                      # blocks: one for space, one for time
+heads = 2                      # questions that each token asks at once
+patch = 4                      # pixels per side of a patch
+causal = true                  # no frame looks at a later one
+conditions = ["image", "action"] # a starting picture, and a button for each frame
+
+[flow]
+time_sampling = "logit-normal" # which flow times to practice: uniform | logit-normal
+frame_noise = "per-frame"      # each frame has its own flow time
+steps = 2                      # Heun steps for each new frame
+
+[train]
+steps = 64                     # 5/8 for the base, and 1/8 for each method
+batch = 8                      # clips per training step
+optimizer = "muon+adamw"       # adamw | muon+adamw (chapter 08)
+lr = 1e-3                      # learning rate: how far each step changes the model
+
+[log]
+sample_every_minutes = 1

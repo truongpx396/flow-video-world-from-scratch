@@ -1,0 +1,39 @@
+[[questions]]
+question = "Why does a world get worse with time, although each single frame is good?"
+options = [
+    "The computer gets warm and makes mistakes",
+    "Each new frame builds on earlier frames, so small mistakes add up",
+    "The noise gets stronger from frame to frame",
+]
+answer = 2
+explanation = "This is drift. A mistake goes into the past, and all later frames build on it."
+
+[[questions]]
+question = "Two models start from the same base. Model A trains on the true past and has the loss 0.003. Model B trains on its own past and has the loss 0.02. Which one makes the better long videos?"
+options = [
+    "Probably B. Its task was harder, but it is the task that counts in a rollout",
+    "A, because its loss is lower",
+    "Both are equal, because they have the same base",
+]
+answer = 1
+explanation = "The two losses measure different tasks, so you cannot compare them. Make long videos and look."
+
+[[questions]]
+question = "In self-rollout training, why does the model redraw a real frame with a little noise, and not start from pure noise?"
+options = [
+    "Pure noise needs more memory",
+    "The model cannot start from pure noise",
+    "The copy must stay close to the real clip. Otherwise, the true next frame would no longer fit",
+]
+answer = 3
+explanation = "If the ball in the copy flies somewhere else, the real next frame is the wrong answer."
+
+[[questions]]
+question = "What is the advantage of key frames?"
+options = [
+    "They look far back with a small, fixed number of notes",
+    "They make every frame sharper",
+    "They remove the need for a causal mask",
+]
+answer = 1
+explanation = "Neighboring frames are nearly the same. A few old frames are enough to remember what was there."

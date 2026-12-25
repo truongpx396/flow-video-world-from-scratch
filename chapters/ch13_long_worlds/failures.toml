@@ -1,0 +1,8 @@
+[[failures]]
+id = "ch13-only-true-past"
+title = "The model has only practiced with perfect pasts"
+bug = "loss = loss_after(model, clips, clips)  # redraw(model, clips) is missing"
+looks_like = { text = "The first seconds are good, then the world melts or fades away", preview = "media/melting.png" }
+loss_looks = "too good"
+caught_by = "a chart of the quality over time in videos that are much longer than the training clips"
+fix = "Train the last part on the model's own past: own_past_loss(model, clips)."

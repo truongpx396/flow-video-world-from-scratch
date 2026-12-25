@@ -1,0 +1,30 @@
+id = "ch13"
+slug = "long_worlds"
+title = "Worlds that last"
+part = "III"
+slice = 3
+status = "draft"
+goals = [
+    "Explain why small mistakes grow in a rollout",
+    "Measure the quality of a world over time",
+    "Train a model on its own past",
+    "Give a model a long memory with few notes",
+]
+ideas = ["drift", "self-rollout", "key frames"]
+needs = ["ch11", "ch12"]
+tracks = { laptop = "required", single_gpu = "required", scale_up = "required", practitioner = "required" }
+exports = ["flowworld/train/self_rollout.py", "flowworld/models/memory.py"]
+starts_from = []
+real_model_links = ["https://github.com/guandeh17/Self-Forcing/blob/main/pipeline/self_forcing_training.py"]
+references = ["8. Autoregressive video and world models", "13. Evaluation", "11. Efficiency: train and sample faster"]
+last_checked = 2026-12-25
+
+[[runs]]
+config = "smoke.toml"
+hardware = "any laptop"
+result = "ch13-smoke"
+
+[[runs]]
+config = "laptop.toml"
+hardware = "reference laptop"
+result = "ch13-laptop"
