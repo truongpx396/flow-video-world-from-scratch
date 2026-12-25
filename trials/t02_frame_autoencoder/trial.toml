@@ -4,10 +4,10 @@ blocks = ["slice 2"]
 outcome = "open"
 result = ""
 
-[pass_bar.autoencoder]                 # scores of rebuilt clips
-shape = { min = 0.95 }
-motion = { min = 0.95 }
+[pass_bar]
+# scores of clips that the autoencoder has rebuilt
+rebuilt_shape = { min = 0.95 }
+rebuilt_motion = { min = 0.95 }
 fewer_tokens = { min = 4 }
-
-[pass_bar.speed_up]                    # time until `shape`, `steady`, and `motion` reach 0.9
+# time until `shape`, `steady`, and `motion` reach 0.9
 time_simple_divided_by_fast = { min = 3 }
