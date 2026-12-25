@@ -1,0 +1,30 @@
+id = "ch02"
+slug = "flow_points"
+title = "Flow matching on 2D points"
+part = "I"
+slice = 1
+status = "draft"
+goals = [
+    "Mix noise and data at any flow time",
+    "Train a model to predict the velocity",
+    "Turn noise into new points with Euler steps",
+    "Spot a flipped sign from the samples",
+]
+ideas = ["path", "velocity", "flow matching", "Euler step", "diffusion"]
+needs = ["ch01"]
+tracks = { laptop = "required", single_gpu = "required", scale_up = "required", practitioner = "optional" }
+exports = ["flowworld/flow/paths.py", "flowworld/models/point_mlp.py", "flowworld/train/loop.py"]
+starts_from = []
+real_model_links = ["https://github.com/willisma/SiT/blob/main/transport/path.py"]
+references = ["3. Suggested learning path", "4. Foundations", "5. Flow matching"]
+last_checked = 2026-12-25
+
+[[runs]]
+config = "smoke.toml"
+hardware = "any laptop"
+result = "ch02-smoke"
+
+[[runs]]
+config = "laptop.toml"
+hardware = "reference laptop"
+result = "ch02-laptop"

@@ -4,4 +4,13 @@
 
 Does your result look wrong? Find the picture that looks most like it. Every bug here was made on purpose in a chapter.
 
-No examples yet.
+## The sign of the velocity is flipped
+
+![The dots fly apart instead of forming the face](../chapters/ch02_flow_points/media/backwards.png)
+
+- **Looks like:** The dots fly apart instead of forming the face
+- **Loss:** normal
+- **The bug:** `velocity = noise - data`
+- **Caught by:** test_target_is_data_minus_noise_and_the_ends_are_right, and a low `on_shape` score
+- **Fix:** Use `data - noise`. When you reuse a model that runs time backwards, flip the sign of its answer.
+- **Chapter:** 02

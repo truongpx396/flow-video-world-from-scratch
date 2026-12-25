@@ -48,3 +48,9 @@ extend-exclude = [".claude", ".specify", "specs", "*.ipynb", "chapters/*/summary
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Paragraphs are single long lines, and each cell imports what it needs.
+"chapters/*/main.py" = ["E402", "E501", "F811", "I001"]
+"chapters/*/exercises.py" = ["E402", "E501", "F401"]
+"chapters/*/solutions.py" = ["E402", "E501"]

@@ -1,0 +1,8 @@
+[[failures]]
+id = "ch02-flipped-sign"
+title = "The sign of the velocity is flipped"
+bug = "velocity = noise - data"
+looks_like = { text = "The dots fly apart instead of forming the face", preview = "media/backwards.png" }
+loss_looks = "normal"
+caught_by = "test_target_is_data_minus_noise_and_the_ends_are_right, and a low `on_shape` score"
+fix = "Use `data - noise`. When you reuse a model that runs time backwards, flip the sign of its answer."
