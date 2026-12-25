@@ -6,6 +6,7 @@ import pytest
 import torch
 
 from chapters.ch08_faster.summary import verdict
+from flowworld.core.checkpoint import load_training, save_training
 from flowworld.models.video_dit import VideoDiT
 from flowworld.train.evaluate import ClipReader
 from flowworld.train.feature_alignment import FeatureAlignment, reader_features
@@ -85,3 +86,30 @@ def test_verdicts():
     assert verdict(speed=0.5, memory=1, quality=0) == "no"
     assert verdict(speed=2, memory=1, quality=-0.2) == "depends"
     assert verdict(speed=0.5, memory=0.2, quality=0) == "depends"
+
+
+def test_a_reloaded_optimizer_goes_on_exactly(tmp_path):
+    """Once, the step count came back with fewer digits, and a resumed run differed a little."""
+
+    def make():
+        torch.manual_seed(0)
+        model = torch.nn.ModuleDict(
+            {"blocks": torch.nn.Linear(6, 6), "norm": torch.nn.Linear(6, 6)}
+        )
+        return model, MuonAdamW(model, lr=0.01)
+
+    def step(model, optimizer, number):
+        x = torch.randn(4, 6, generator=torch.Generator().manual_seed(number))
+        optimizer.zero_grad()
+        model["norm"](model["blocks"](x)).square().mean().backward()
+        optimizer.step()
+
+    whole, first, second = make(), make(), make()
+    for number in range(6):
+        step(*whole, number)
+        step(*(first if number < 2 else second), number)
+        if number == 1:
+            save_training(tmp_path, *first, {}, {}, "test")
+            load_training(tmp_path, *second)
+    pairs = zip(whole[0].parameters(), second[0].parameters(), strict=True)
+    assert all(torch.equal(one, two) for one, two in pairs)

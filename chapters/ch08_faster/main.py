@@ -370,7 +370,7 @@ def adamw_step(gradient, state):
     """Average the gradients, and divide by their usual size."""
     average = state.setdefault("average", torch.zeros_like(gradient))
     square = state.setdefault("square", torch.zeros_like(gradient))
-    state["count"] = count = state.get("count", 0) + 1
+    state["count"] = count = int(state.get("count", 0)) + 1
     average.lerp_(gradient, 0.1)
     square.lerp_(gradient**2, 0.001)
     return (average / (1 - 0.9**count)) / ((square / (1 - 0.999**count)).sqrt() + 1e-8)
