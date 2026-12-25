@@ -39,3 +39,7 @@ All notable changes to the course and its library are listed here. The newest ar
 - Chapters 11 (one frame after the other), 12 (press a button), and 13 (worlds that last), as drafts. They are not measured yet. After a training run, chapter 12 lets you play in the terminal.
 - The Practice World, levels 3 and 4: a wall that hides objects, and a white ball that follows your buttons. New scores: `action`, `memory`, and `drift`.
 - A decision guide (whole clip or step by step?) and a pattern (prove that nothing leaks from the future).
+- Chapter 14 (few steps, fast worlds), as a draft. It is not measured yet. It trains three fast copies of a slow world: with a teacher, on their own outputs, and as a shortcut model.
+- `uv run flowworld play`: steer a world in your browser. Without a trained model, it opens the real Practice World.
+- New scores: `variety` and `travel`. They show when a fast model always makes the same video.
+- A decision guide: how to need fewer steps. It has no measured numbers yet.

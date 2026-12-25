@@ -1,0 +1,31 @@
+id = "ch14"
+slug = "few_steps"
+title = "Few steps, fast worlds"
+part = "III"
+slice = 3
+milestone = 4
+status = "draft"
+goals = [
+    "Explain why few steps lead to the average of all good answers",
+    "Train a fast student with a slow teacher and a critic",
+    "Train a shortcut model without a teacher",
+    "Measure the speed, quality, and variety of a fast world",
+]
+ideas = ["distillation", "critic", "distribution matching distillation (DMD)", "self forcing", "shortcut model"]
+needs = ["ch03", "ch12"]
+tracks = { laptop = "required", single_gpu = "required", scale_up = "required", practitioner = "required" }
+exports = ["flowworld/flow/few_step.py", "flowworld/train/distill.py", "flowworld/train/shortcut.py"]
+starts_from = []
+real_model_links = ["https://github.com/guandeh17/Self-Forcing/blob/main/model/dmd.py"]
+references = ["8. Autoregressive video and world models", "11. Efficiency: train and sample faster", "13. Evaluation"]
+last_checked = 2026-12-26
+
+[[runs]]
+config = "smoke.toml"
+hardware = "any laptop"
+result = "ch14-smoke"
+
+[[runs]]
+config = "laptop.toml"
+hardware = "reference laptop"
+result = "ch14-laptop"

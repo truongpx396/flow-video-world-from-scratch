@@ -62,3 +62,24 @@ A video model can draw all frames at once (chapter 05), or one after the other (
 **You can switch later.** Many teams first train a whole-clip model, because this is easier. Then they turn it into a model that works step by step. See [the resources](resources.md#8-autoregressive-video-and-world-models).
 
 **What would change our mind:** a whole-clip model that is fast enough to make its whole clip again after each button.
+
+## How to need fewer steps
+
+Each step costs one or two questions to the model. So fewer steps are the most direct way to a fast model. First, find out **if you need a special training at all**: draw many videos from the same start with few steps, and compare their quality and variety with the slow way.
+
+| Your situation | Take | Why |
+|---|---|---|
+| The past nearly decides the next frame | the slow model with fewer steps | There is only one good answer, so the average is right. This needs no training |
+| Many good answers, and you have a good slow model | a student with a teacher (DMD) | It learns quickly, and keeps the skill of the teacher |
+| The same, and the student also makes long videos frame by frame | a student that learns on its own outputs | The training looks like the real use, so it learns to live with its own mistakes |
+| No slow model yet, or no memory for three models | a shortcut model | One training, one model. It can also trade speed for quality later, because it knows many jump sizes |
+
+**What a fast student costs you:**
+
+1. **Memory and time in the training.** Student, teacher, and critic must fit together. Each training step asks all three.
+2. **Variety.** This is the first thing that you lose, and no quality score shows it. Measure it from the first day (chapter 14).
+3. **A new training after each change.** If the slow model gets better, the student does not.
+
+**We have no measured numbers for this choice yet.** They will come from the long run of chapter 14.
+
+**What would change our mind:** a shortcut model that keeps as much quality and variety as a student with a teacher, in the same total time.

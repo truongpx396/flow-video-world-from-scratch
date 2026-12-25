@@ -8,14 +8,17 @@ import torch
 
 from flowworld.core.checkpoint import load_checkpoint
 from flowworld.core.config import ConfigError, ModelSettings, WorldSettings
+from flowworld.flow.few_step import FastWorld
 from flowworld.flow.rollout import World
 from flowworld.models.actions import ActionDiT
 from flowworld.models.memory import KeyFrames
+from flowworld.train.shortcut import ShortcutDiT, jump_draw
 from flowworld.world.batches import to_frames, to_model
 from flowworld.world.clip import MOVES, YOUR_SPEED, draw, make_clip
 from flowworld.world.collide import play
 
 LAST = Path("checkpoints/last/model.safetensors")
+FAST = "fast.safetensors"  # the fast world of chapter 14
 
 
 class RealWorld:
@@ -79,10 +82,11 @@ def open_world(place: str | Path, device):
     """
     path = Path(place)
     if path.is_dir():
-        path = path / LAST
+        path = path / (FAST if (path / FAST).is_file() else LAST)
     if not path.is_file():
         raise ConfigError(f"no trained model here: {path}. Train one first, for example chapter 12")
     weights, facts = load_checkpoint(path)
+    draw = facts["settings"].get("draw", "heun")  # chapter 14 saves how its worlds draw
     size = ModelSettings(**facts["settings"]["model"])
     world = WorldSettings(**facts["settings"]["world"])
     steps = facts["settings"]["flow"]["steps"]
@@ -93,7 +97,13 @@ def open_world(place: str | Path, device):
         raise ConfigError(f"{path} has no buttons, so you cannot steer it. Use chapter 12 or later")
     rule = KeyFrames(reach=world.frames) if "hiding" in world.features else None
     shape = (size.width, size.depth, size.heads, size.patch, world.frames, world.size)
-    model = ActionDiT(*shape, rule=rule).to(device)
+    kind = ShortcutDiT if "length.weight" in weights else ActionDiT
+    model = kind(*shape, rule=rule).to(device)
     model.load_state_dict(weights)
+    methods = {
+        "heun": World,
+        "quick": FastWorld,
+        "jump": lambda model, steps: FastWorld(model, steps, jump_draw),
+    }
     name = f"{Path(place).name}, {steps} steps for each frame"
-    return lambda: ModelWorld(lambda: World(model, steps), world, device, name)
+    return lambda: ModelWorld(lambda: methods[draw](model, steps), world, device, name)
