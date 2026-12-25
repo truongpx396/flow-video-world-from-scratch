@@ -10,7 +10,6 @@ the result names the commit that made it.
 import argparse
 import datetime
 import json
-import platform
 import subprocess
 import sys
 import tempfile
@@ -18,19 +17,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from flowworld.core.config import load_config  # noqa: E402
-from flowworld.core.device import memory_in_use_gb, total_memory_gb  # noqa: E402
+from flowworld.core.device import hardware, memory_in_use_gb  # noqa: E402
 from flowworld.core.results import LAPTOP_LIMIT_GB, write_result  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-
-
-def hardware() -> str:
-    """The processor and the memory size, such as `Apple M4 Pro, 24 GB`."""
-    name = platform.processor() or platform.machine()
-    if sys.platform == "darwin":
-        command = ["/usr/sbin/sysctl", "-n", "machdep.cpu.brand_string"]
-        name = subprocess.check_output(command, text=True).strip()
-    return f"{name}, {total_memory_gb():.0f} GB"
 
 
 def combine(runs: list[dict], **facts) -> dict:

@@ -33,3 +33,51 @@ Good habits that save time, money, and frustration. Each one says when **not** t
 - **Where it is used**: every training run saves into `samples/`. Chapter 06 explains the scores.
 - **Measured benefit**: not measured.
 - **When not to use it**: as your only evidence. Eight nice clips can be luck, so confirm with scores over many clips.
+
+## Make it correct, then measure, then make it fast
+
+- **Problem**: you make a model faster and break it at the same time. Or you spend a week on a part that takes 2% of the time.
+- **Pattern**: write the simple version first, and test it. Then measure where the time goes. Change only the slowest part, and test that the answer stays the same.
+- **Where it is used**: every fast version in the course has a test called `test_same_answer.py`. Chapter 08 starts with a stopwatch.
+- **Measured benefit**: not measured. But the first efficiency ledger showed that our "fast attention" saved no memory. PyTorch had silently used its slow way, and no test had noticed.
+- **When not to use it**: when the simple version is so slow that you cannot test it at all. Then test it on a tiny example.
+
+## Save compressed clips once and reuse them
+
+- **Problem**: the same clips go through the same encoder in every training run.
+- **Pattern**: compress all clips once and save the result. Save a fingerprint of the encoder with it, so that old files are refused after any change.
+- **Where it is used**: chapter 07, in `flowworld/data/latent_cache.py`.
+- **Measured benefit**: not measured.
+- **When not to use it**: when you change each clip at random in training, such as flips or crops. Or when the clips are made on the fly and the encoder is tiny.
+
+## Estimate the cost before you train
+
+- **Problem**: after a night of training, you find out that the run needs four more nights.
+- **Pattern**: time a few steps, and multiply by the number of steps. Print the result before the run starts, and set a hard limit in hours.
+- **Where it is used**: every training run prints its expected time, and `run.max_hours` stops it cleanly. Appendix E shows the calculation.
+- **Measured benefit**: not measured.
+- **When not to use it**: for runs of a minute. Just start them.
+
+## Try ideas at small scale first
+
+- **Problem**: a new idea fails, but you only learn it after an expensive run.
+- **Pattern**: test the idea with a small model, small frames, and a clear goal that you write down **before** the run. Spend more only if it reaches the goal.
+- **Where it is used**: the [trials](../trials/README.md) and the smoke settings of each chapter.
+- **Measured benefit**: not measured.
+- **When not to use it**: for effects that appear only in large models. A small test can then say "no" to a good idea. Look for reports from larger models first.
+
+## Keep settings, data, and checkpoints together
+
+- **Problem**: you find a good model from last month, and nobody knows how it was made.
+- **Pattern**: save the settings, the seed, and the version of the data inside each checkpoint. Refuse to continue a run with other settings.
+- **Where it is used**: `flowworld/core/checkpoint.py` and every run folder.
+- **Measured benefit**: not measured.
+- **When not to use it**: never skip it. It costs a few lines of text.
+
+## Start from a good first guess
+
+- **Problem**: the loss stands still for hundreds of steps, although the code is right.
+- **Pattern**: ask what the best answer is if you know nothing about the example. Let the new model start with that answer. For dark videos this is "all black". For data in a normal range, it is 0.
+- **Where it is used**: the decoder in chapter 07 and `first_guess` in chapter 10.
+- **Measured benefit**: not measured in a full run. In a small test on four pictures, the loss was 0.26 after 40 steps instead of 1.05.
+- **When not to use it**: when you do not know the average of your data. Measure it first, or bring the data to a normal range.

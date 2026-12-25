@@ -38,6 +38,13 @@ def simple_attention(query, key, value, mask=None):
     return fit.softmax(dim=-1) @ value
 
 
+def fast_attention(query, key, value, mask=None):
+    """The same answer from PyTorch. Its fast programs want exactly 4 dimensions."""
+    parts = (x.flatten(0, -4) for x in (query, key, value))  # [rows, heads, N, D / heads]
+    answer = F.scaled_dot_product_attention(*parts, mask)
+    return answer.unflatten(0, query.shape[:-3])
+
+
 class Attention(nn.Module):
     """All tokens [.., N, D] ask each other, with several heads."""
 
@@ -46,7 +53,7 @@ class Attention(nn.Module):
         self.heads = heads
         self.ask = nn.Linear(width, 3 * width)  # query, key, and value in one go
         self.out = nn.Linear(width, width)
-        self.look = simple_attention if simple else F.scaled_dot_product_attention
+        self.look = simple_attention if simple else fast_attention
 
     def forward(self, x, turn=None, mask=None):
         parts = self.ask(x).unflatten(-1, (3, self.heads, -1))  # [.., N, 3, heads, D / heads]
@@ -88,12 +95,13 @@ class Block(nn.Module):
 
 
 class DiT(nn.Module):
-    """A diffusion transformer that predicts the velocity of pictures [B, 3, H, W]."""
+    """A diffusion transformer that predicts the velocity of pictures [B, C, H, W]."""
 
-    def __init__(self, width=128, depth=4, heads=4, patch=4, size=32, labels=12, positions=True):
+    def __init__(self, width=128, depth=4, heads=4, patch=4, size=32, labels=12, positions=True,
+                 channels=3):  # fmt: skip
         super().__init__()
         self.patch, self.labels = patch, labels  # the number `labels` means "no label"
-        self.enter = nn.Linear(3 * patch**2, width)
+        self.enter = nn.Linear(channels * patch**2, width)
         pattern = places(size // patch, size // patch, width) * positions
         self.places = nn.Parameter(pattern)  # training may improve the patterns
         self.clock = nn.Sequential(nn.Linear(64, width), nn.SiLU(), nn.Linear(width, width))
@@ -101,15 +109,19 @@ class DiT(nn.Module):
         nn.init.normal_(self.name.weight, std=0.02)  # small, so the gates open slowly
         self.blocks = nn.ModuleList(Block(width, heads) for _ in range(depth))
         self.norm = nn.LayerNorm(width)
-        self.leave = nn.Linear(width, 3 * patch**2)
+        self.leave = nn.Linear(width, channels * patch**2)
         nn.init.zeros_(self.leave.weight)
         nn.init.zeros_(self.leave.bias)
         self.places.requires_grad_(positions)
 
-    def forward(self, x_t, t, label=None):
+    def describe(self, t, label=None):
+        """The condition: the flow time and the label, as one list of numbers."""
         if label is None:
-            label = torch.full((len(x_t),), self.labels, device=x_t.device)
-        condition = (self.clock(waves(t)) + self.name(label))[:, None]  # one for all tokens
+            label = torch.full_like(t, self.labels, dtype=torch.long)
+        return self.clock(waves(t)) + self.name(label)
+
+    def forward(self, x_t, t, label=None):
+        condition = self.describe(t, label)[:, None]  # one for all tokens
         x = self.enter(to_patches(x_t, self.patch)) + self.places
         for block in self.blocks:
             x = block(x, condition)

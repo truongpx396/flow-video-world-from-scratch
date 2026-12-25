@@ -1,0 +1,39 @@
+[[questions]]
+question = "Why is the average of the word lists not enough for \"a red ball and a blue square\"?"
+options = [
+    "The average is too slow to calculate",
+    "It is the same if the two colors are swapped",
+    "Averages work only for pictures",
+]
+answer = 2
+explanation = "The words are the same, only their order differs. An average cannot see the order."
+
+[[questions]]
+question = "In cross-attention, who asks and who answers?"
+options = [
+    "The video tokens ask, and the words answer",
+    "The words ask, and the video tokens answer",
+    "The words ask each other",
+]
+answer = 1
+explanation = "The queries come from the video tokens. The keys and values come from the words."
+
+[[questions]]
+question = "How do we tell the model that frame 0 is a finished starting picture?"
+options = [
+    "We write it in the prompt",
+    "We make frame 0 brighter",
+    "We give frame 0 the flow time 1 and keep it fixed",
+]
+answer = 3
+explanation = "Flow time 1 means \"this is data\". The attention over time lets the other frames look at it."
+
+[[questions]]
+question = "Your clips score 0.9 for their own prompts, and also 0.9 for the prompts of other clips. What does this mean?"
+options = [
+    "The model is excellent",
+    "The model ignores the prompts, or the score does not look at them",
+    "The guidance is too high",
+]
+answer = 2
+explanation = "A model that listens must score much lower for the wrong prompts."

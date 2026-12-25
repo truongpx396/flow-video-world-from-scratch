@@ -1,0 +1,22 @@
+# A very short run that only shows that everything works.
+[run]
+seed = 0
+max_hours = 0.15
+
+[world]
+frames = 8                     # frames per clip
+
+[model]
+width = 48                     # numbers per token
+depth = 2                      # blocks: one for space, one for time
+heads = 2                      # questions that each token asks at once
+patch = 4                      # pixels per side of a patch
+
+[flow]
+time_sampling = "logit-normal" # which flow times to practice: uniform | logit-normal
+steps = 4                      # Heun steps when we make new clips
+
+[train]
+steps = 60                     # for each model. The messy folder has 40 videos
+batch = 8                      # clips per training step
+lr = 1e-3                      # learning rate: how far each step changes the model

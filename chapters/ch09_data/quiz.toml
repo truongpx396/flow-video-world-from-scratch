@@ -1,0 +1,35 @@
+[[questions]]
+question = "You find a great video on a website. What do you check first?"
+options = [
+    "Whether it has enough pixels",
+    "Whether its license and the website allow your use",
+    "Whether it has a cut",
+]
+answer = 2
+explanation = "If you may not use it, everything else is wasted work."
+
+[[questions]]
+question = "In a car chase, every change between two frames is large. Why does `find_cuts` not report a cut at each frame?"
+options = [
+    "It compares each change with its neighbors, and they are large, too",
+    "It ignores cars",
+    "It looks only at the first frame",
+]
+answer = 1
+explanation = "A cut is a single large change between small ones. In a chase, all changes are about equal."
+
+[[questions]]
+question = "Your model makes clips in which objects suddenly change. The loss is low. What do you check first?"
+options = ["The learning rate", "The number of sampling steps", "Whether training clips cross a cut"]
+answer = 3
+explanation = "The loss only says that the model imitates the data well. If the data jumps, a good model jumps, too."
+
+[[questions]]
+question = "Why does the cleaning tool write a report with a reason for each removed clip?"
+options = [
+    "So that you can check its decisions and find rules that are too strict",
+    "So that the training gets faster",
+    "Because video files need it",
+]
+answer = 1
+explanation = "Every rule makes mistakes. Without a report, you would never see them."

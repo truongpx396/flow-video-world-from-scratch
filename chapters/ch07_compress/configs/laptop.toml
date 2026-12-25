@@ -1,0 +1,28 @@
+# A video model for frames with 64 x 64 pixels, trained on compressed clips.
+[run]
+seed = 0
+max_hours = 6.0                # stop cleanly after 6 hours, whatever happens
+
+[world]
+size = 64                      # pixels per side: twice as many as in chapter 05
+frames = 16                    # frames per clip
+
+[model]
+space = "latent"               # pixels | latent: the model works on compressed clips
+width = 192                    # numbers per token
+depth = 6                      # blocks: three for space, three for time
+heads = 6                      # questions that each token asks at once
+patch = 2                      # latent places per side of a patch
+
+[flow]
+time_sampling = "logit-normal" # which flow times to practice: uniform | logit-normal
+steps = 10                     # Heun steps when we make new clips
+guidance = 1.5                 # how strongly to follow the label
+
+[train]
+steps = 40000                  # for the video model. The autoencoder gets a tenth of it
+batch = 16                     # clips per training step
+lr = 1e-3                      # learning rate: how far each step changes the model
+
+[log]
+sample_every_minutes = 10

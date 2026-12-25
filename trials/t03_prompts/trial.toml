@@ -1,0 +1,9 @@
+question = "Do short prompts work for rooms with two or three objects?"
+fallback = "A smaller word list, or fewer objects"
+blocks = ["slice 2"]
+outcome = "open"
+result = ""
+
+[pass_bar]
+prompt = { min = 0.9 }
+minutes = { max = 180 }

@@ -1,0 +1,24 @@
+# The efficiency ledger: ten small trainings with the same number of steps.
+# The chapter itself decides which technique is on. These settings are the same for all.
+[run]
+seed = 0
+max_hours = 8.0                # start no new training after 8 hours
+
+[world]
+size = 64                      # pixels per side
+frames = 16                    # frames per clip
+
+[model]
+width = 192                    # numbers per token
+depth = 6                      # blocks: three for space, three for time
+heads = 6                      # questions that each token asks at once
+
+[flow]
+time_sampling = "logit-normal" # which flow times to practice: uniform | logit-normal
+steps = 10                     # Heun steps when we make new clips
+guidance = 1.5                 # how strongly to follow the label
+
+[train]
+steps = 3000                   # for each technique
+batch = 8                      # clips per training step
+lr = 1e-3                      # learning rate: how far each step changes the model

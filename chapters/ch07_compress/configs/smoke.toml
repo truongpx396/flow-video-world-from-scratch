@@ -1,0 +1,28 @@
+# A very short run that only shows that everything works.
+[run]
+seed = 0
+max_hours = 0.15               # stop cleanly after 9 minutes, whatever happens
+
+[world]
+size = 32
+frames = 8                     # frames per clip
+
+[model]
+space = "latent"               # pixels | latent: the model works on compressed clips
+width = 48                     # numbers per token
+depth = 2                      # blocks: one for space, one for time
+heads = 2                      # questions that each token asks at once
+patch = 2                      # latent places per side of a patch
+
+[flow]
+time_sampling = "logit-normal" # which flow times to practice: uniform | logit-normal
+steps = 4                      # Heun steps when we make new clips
+guidance = 1.5                 # how strongly to follow the label
+
+[train]
+steps = 100                    # for the video model. The autoencoder gets a tenth of it
+batch = 8                      # clips per training step
+lr = 1e-3                      # learning rate: how far each step changes the model
+
+[log]
+sample_every_minutes = 1

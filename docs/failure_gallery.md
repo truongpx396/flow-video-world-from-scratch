@@ -102,3 +102,47 @@ Does your result look wrong? Find the picture that looks most like it. Every bug
 - **Caught by:** a low `motion` score, while `shape` stays perfect
 - **Fix:** Check that a change in the first frame reaches the last frame.
 - **Chapter:** 06
+
+## The latents are far too large
+
+![Broken shapes, although rebuilt clips are perfect](../chapters/ch07_compress/media/no_range.png)
+
+- **Looks like:** Broken shapes, although rebuilt clips are perfect
+- **Loss:** high
+- **The bug:** `return self.shrink(clips)  # without subtracting the average and dividing by the spread`
+- **Caught by:** test_the_normal_range_is_exact_and_changes_nothing_else, and a look at the average and spread of the latents
+- **Fix:** Measure the average and the spread of each channel after training the autoencoder, and use them in encode and decode.
+- **Chapter:** 07
+
+## The weights are stored with 16 bits
+
+![The model hardly improves, although nothing seems wrong](../chapters/ch08_faster/media/rounded.png)
+
+- **Looks like:** The model hardly improves, although nothing seems wrong
+- **Loss:** normal
+- **The bug:** `weights.copy_(weights.bfloat16())  # or model.bfloat16() before training`
+- **Caught by:** comparing the weights before and after some steps: most of them have not changed
+- **Fix:** Keep the weights with 32 bits, and calculate with 16 bits only inside autocast.
+- **Chapter:** 08
+
+## Training clips cross a cut
+
+![Objects suddenly turn into other objects](../chapters/ch09_data/media/jumps.png)
+
+- **Looks like:** Objects suddenly turn into other objects
+- **Loss:** normal
+- **The bug:** `clip = video[first : first + length]  # without find_cuts`
+- **Caught by:** find_cuts on the new clips and on the training clips, and test_no_kept_clip_contains_a_planted_cut
+- **Fix:** Split each video at its cuts first. Then take clips from inside the parts.
+- **Chapter:** 09
+
+## The model never saw an empty prompt
+
+![Bleached colors and a dirty background as soon as guidance is on](../chapters/ch10_control/media/never_dropped.png)
+
+- **Looks like:** Bleached colors and a dirty background as soon as guidance is on
+- **Loss:** normal
+- **The bug:** `loss = prompt_loss(model, clips, words, drop=0.0)`
+- **Caught by:** clips made with an empty prompt: they show garbage instead of random objects
+- **Fix:** Replace about one prompt out of ten with an empty one during training.
+- **Chapter:** 10

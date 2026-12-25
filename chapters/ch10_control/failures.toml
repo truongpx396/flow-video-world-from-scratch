@@ -1,0 +1,8 @@
+[[failures]]
+id = "ch10-prompt-never-dropped"
+title = "The model never saw an empty prompt"
+bug = "loss = prompt_loss(model, clips, words, drop=0.0)"
+looks_like = { text = "Bleached colors and a dirty background as soon as guidance is on", preview = "media/never_dropped.png" }
+loss_looks = "normal"
+caught_by = "clips made with an empty prompt: they show garbage instead of random objects"
+fix = "Replace about one prompt out of ten with an empty one during training."

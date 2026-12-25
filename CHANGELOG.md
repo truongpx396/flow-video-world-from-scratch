@@ -27,3 +27,12 @@ All notable changes to the course and its library are listed here. The newest ar
 - Fix: the page of chapter 06 promised exact numbers that differ between computers. It now checks statements that hold everywhere.
 - `flowworld/world/batches.py`: labeled batches of pictures and clips, and a way to save them as an animation. New scores in `flowworld/world/scores.py`: does a picture or clip show what was asked for?
 - `notebooks/cloud_start.ipynb` and `tools/cloud.py`: run the trials, chapter 02, or the tests on a free cloud GPU, and keep the results.
+- Chapters 07 (compress the video first), 08 (train faster), 09 (clean your data), and 10 (tell the model what to show), as drafts. They are not measured yet.
+- The Practice World, level 2: rooms with two or three objects that bounce off each other, and a `prompt` score that compares a clip with its caption.
+- `flowworld ledger`: tests each efficiency technique on your own computer. [docs/ledger.md](docs/ledger.md) will show our results.
+- `flowworld fetch`: downloads a published file and checks that it is the right one. Nothing is published yet.
+- Optional comparisons with open models. `uv sync --group compare` installs what they need. Each part is listed in `flowworld/components.toml` with its version, license, and limits.
+- A data card for CoinRun, and a tool that makes a small sample of it without trusting the original files.
+- Decision guides, six more patterns, appendix E (hardware and cost), and appendix H (license guide). Both appendices are drafts.
+- Code for trials T2 and T3. The trials have not been run yet.
+- Fix: the fast attention of chapter 04 was not fast for videos. With 5 dimensions, PyTorch silently uses its slow way. A test now fails if this happens again.

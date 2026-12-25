@@ -52,11 +52,11 @@ There are no unresolved `NEEDS CLARIFICATION` items. Open performance questions 
 | VII. No Unmeasured Numbers | Pass | Chapters can show a course number only through a result file. Trial numbers stay in research.md |
 | VIII. Reproducible by Default | Pass | Lockfile, recorded seeds, unknown settings are errors, runs resume |
 | IX. Simple, Single-Source | Pass, with additions justified in [Complexity Tracking](#complexity-tracking) | Each library file has one owner. Later chapters add files and never edit earlier ones |
-| X. Ship Finished Slices | Pass, with two exceptions in [Complexity Tracking](#complexity-tracking) | Slice order below. Every slice has trials before its chapters. The owner checks each slice against the constitution before release, approves the pilot, and public feedback is reviewed between slices. Tools are scheduled with the slice that first needs them |
+| X. Ship Finished Slices | Pass, with three exceptions in [Complexity Tracking](#complexity-tracking) | Slice order below. Every slice has trials before its chapters. The owner checks each slice against the constitution before release, approves the pilot, and public feedback is reviewed between slices. Tools are scheduled with the slice that first needs them |
 
-**Result**: two recorded exceptions to Principle X, for chapters 01 to 06 (see [Complexity Tracking](#complexity-tracking)). Principles V and VII have no exceptions.
+**Result**: three recorded exceptions to Principle X, for chapters 01 to 10 (see [Complexity Tracking](#complexity-tracking)). Principles V and VII have no exceptions.
 
-The owner approved the tone and depth of the pilot, chapter 02, on 2026-12-25 (T040). The trial review (T025) is still open. Until it is done, chapters 01 to 06 stay drafts, and all other chapters are blocked.
+The owner approved the tone and depth of the pilot, chapter 02, on 2026-12-25 (T040). The trial review (T025) is still open. Until it is done, chapters 01 to 10 stay drafts. The exceptions below say why they were written anyway.
 
 ## Trials
 
@@ -198,12 +198,13 @@ tests/                       # library, world, tools, and contract tests
 
 ## Complexity Tracking
 
-Two exceptions to Principle X (FR-060):
+Three exceptions to Principle X (FR-060):
 
 | Exception | Why needed | Simpler option rejected because |
 |---|---|---|
 | Chapter 02 is written before the trials T1 and T4–T6 are finished and reviewed (T025) | The project owner asked for the pilot on 2026-12-25. It uses 2D points only, so no trial can change its content: the trials are about video, actions, few steps, and sound. This exception covers chapter 02 only | Waiting for the trials delays the review of tone and depth, which every later chapter depends on |
-| Chapters 01 and 03 to 06 are written before the trial review (T025) | The project owner asked for them on 2026-12-25. Chapters 01, 03, and 04 use no video. Chapters 05 and 06 depend on T1. If T1 fails, the settings and texts of 05 and 06 must change. All five stay `draft`, so no learner is sent to them. T025 still blocks chapter 00 and every chapter from 07 on | Waiting for the trials keeps the owner from seeing the text and code. The trials need many hours of computer time |
+| Chapters 01 and 03 to 06 are written before the trial review (T025) | The project owner asked for them on 2026-12-25. Chapters 01, 03, and 04 use no video. Chapters 05 and 06 depend on T1. If T1 fails, the settings and texts of 05 and 06 must change. All five stay `draft`, so no learner is sent to them. T025 still blocks chapter 00 | Waiting for the trials keeps the owner from seeing the text and code. The trials need many hours of computer time |
+| Chapters 07 to 10 are written before trials T2 and T3 are run and reviewed (T080, T083–T085) | The project owner asked for phase 4 on 2026-12-25. The trials now use the code of the chapters, so they test exactly what learners get. If T2 or T3 fails, the settings and texts of chapters 07, 08, and 10 must change, and SC-008 must be corrected openly. All four stay `draft` until they are measured | Waiting for the trials keeps the owner from seeing the text and code. The trials need many hours on the reference laptop, plugged in and with other programs closed |
 
 There are no other violations. Principle IX asks for new dependencies and tools to be justified here.
 

@@ -1,0 +1,35 @@
+[[questions]]
+question = "Your rebuilt clips have a `shape` score of 0.8. What does this mean for the video model?"
+options = [
+    "Nothing, because the video model can repair the clips",
+    "It can hardly score higher than 0.8, because every clip goes through the decoder",
+    "It needs guidance",
+]
+answer = 2
+explanation = "The decoder draws the final frames. What it cannot draw, no video model can show. So test the autoencoder first."
+
+[[questions]]
+question = "Why do we divide the latents by their spread?"
+options = [
+    "So that they have about the same size as the noise",
+    "So that they need less space on the disk",
+    "So that the decoder gets faster",
+]
+answer = 1
+explanation = "Flow matching mixes data with noise. If one of them is much larger, the model sees almost only that one at most flow times."
+
+[[questions]]
+question = "A clip has 33 frames. The first stays alone, and the others are joined in groups of 4. How many latent frames are there?"
+options = ["8", "9", "33"]
+answer = 2
+explanation = "1 for the first frame, and 32 / 4 = 8 for the rest."
+
+[[questions]]
+question = "You improved your autoencoder a little. What about the latents that you saved yesterday?"
+options = [
+    "They are still fine, because the shapes are the same",
+    "They must be saved again, because the same numbers now mean something else",
+    "They must be divided by 2",
+]
+answer = 2
+explanation = "Latents belong to exactly one autoencoder. Our cache checks a fingerprint, so it refuses old ones."

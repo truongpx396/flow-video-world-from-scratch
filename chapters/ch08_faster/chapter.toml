@@ -1,0 +1,31 @@
+id = "ch08"
+slug = "faster"
+title = "Train faster"
+part = "II"
+slice = 2
+status = "draft"
+goals = [
+    "Find out where the time of a training step goes",
+    "Use smaller numbers without losing small steps",
+    "Trade time for memory",
+    "Build the Muon optimizer and an average of the weights",
+    "Judge a technique by your own measurements",
+]
+ideas = ["profiling", "lower precision", "Muon", "weight averaging", "feature alignment"]
+needs = ["ch05", "ch06", "ch07"]
+tracks = { laptop = "required", single_gpu = "required", scale_up = "required", practitioner = "required" }
+exports = ["flowworld/train/speed.py", "flowworld/train/optimizers.py", "flowworld/train/feature_alignment.py"]
+starts_from = []
+real_model_links = ["https://github.com/huggingface/diffusers/blob/main/examples/text_to_image/train_text_to_image.py"]
+references = ["11. Efficiency: train and sample faster", "6. Diffusion transformers", "14. What training costs"]
+last_checked = 2026-12-25
+
+[[runs]]
+config = "smoke.toml"
+hardware = "any laptop"
+result = "ch08-smoke"
+
+[[runs]]
+config = "laptop.toml"
+hardware = "reference laptop"
+result = "ch08-laptop"

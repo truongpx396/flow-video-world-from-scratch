@@ -1,0 +1,35 @@
+[[questions]]
+question = "The model takes 9 of 10 seconds per step, and making clips takes 1. You make the clips 10 times faster. How much time do you save?"
+options = ["About 1 second per step", "About 9 seconds per step", "The training is 10 times faster"]
+answer = 1
+explanation = "You can never save more than the part itself takes. First work on the largest part."
+
+[[questions]]
+question = "Which numbers may have 16 bits during training?"
+options = [
+    "Everything, also the weights",
+    "The results of most calculations, but not the weights",
+    "Only the loss",
+]
+answer = 2
+explanation = "A training step changes a weight only a little. With 16 bits, such small changes are often rounded away."
+
+[[questions]]
+question = "What does gradient checkpointing do?"
+options = [
+    "It saves the model to disk more often",
+    "It makes the gradients shorter",
+    "It forgets results on the way forward and calculates them again on the way backward",
+]
+answer = 3
+explanation = "It needs less memory, but each block runs forward twice. The name has nothing to do with saved checkpoints on disk."
+
+[[questions]]
+question = "A technique makes each step 1.5 times faster on a friend's graphics card. What should you do?"
+options = [
+    "Switch it on, too",
+    "Measure it on your own device, against the same baseline",
+    "Ignore it",
+]
+answer = 2
+explanation = "Gains differ between devices. The same technique can even make another device slower."

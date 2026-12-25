@@ -1,0 +1,8 @@
+id = "appH"
+slug = "licenses"
+title = "License guide: may I use this?"
+part = "appendix"
+slice = 2
+status = "draft"
+references = ["15. License traps", "12. Data"]
+last_checked = 2026-12-25
