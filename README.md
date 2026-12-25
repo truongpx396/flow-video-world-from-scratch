@@ -85,7 +85,7 @@ Laptops without a fast graphics chip can do every quick run. For the longer ones
 | 11 | One frame after the other | Hide the future, and make videos without an end | coming |
 | 12 | Press a button | Steer a world that your own model draws | coming |
 | 13 | Worlds that last | Slow down the drift, and remember hidden things | coming |
-| 11–14 | World models | Play your generated world live | later |
+| 14 | Few steps, fast worlds | Draw a frame in two steps, and play in your browser | coming |
 | 15–16 | Sound | Make sound that fits the picture | later |
 | 17–20 | Pro | Plan, scale, tune, and ship | later |
 | 21 | Capstone | The whole world in one command | later |
@@ -99,7 +99,10 @@ git clone https://github.com/truongpx396/flow-video-world-from-scratch.git
 cd flow-video-world-from-scratch
 uv sync
 uv run flowworld --version
+uv run flowworld play
 ```
+
+The last command opens a small world in your browser. Steer the white ball with the arrow keys. This one is the real Practice World, the model answer for all world models of this course. Later, you play in a world that your own model draws.
 
 ## Helpful pages
 

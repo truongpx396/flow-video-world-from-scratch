@@ -179,3 +179,14 @@ Does your result look wrong? Find the picture that looks most like it. Every bug
 - **Caught by:** a chart of the quality over time in videos that are much longer than the training clips
 - **Fix:** Train the last part on the model's own past: own_past_loss(model, clips).
 - **Chapter:** 13
+
+## The fast model has lost its variety
+
+![All results are nearly the same. In a world, the free object almost stops, or always takes the same way](../chapters/ch14_few_steps/media/lazy.png)
+
+- **Looks like:** All results are nearly the same. In a world, the free object almost stops, or always takes the same way
+- **Loss:** normal
+- **The bug:** `direction = guess(teacher, x_t, t) - fake  # the critic is missing`
+- **Caught by:** the scores variety and travel, over many videos from the same first picture
+- **Fix:** Ask the critic: guess(teacher, x_t, t) - guess(critic, x_t, t). And let it learn in every step.
+- **Chapter:** 14

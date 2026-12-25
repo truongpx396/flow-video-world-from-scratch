@@ -10,7 +10,7 @@ from types import SimpleNamespace
 import numpy as np
 
 from flowworld.world.clip import FAST_WORD, FASTEST, MOVES, SLOWEST, YOUR_SPEED, Clip
-from flowworld.world.collide import contact_shape, gap_to
+from flowworld.world.collide import contact_shape, gap_to, play
 from flowworld.world.colors import COLORS, WALL
 from flowworld.world.render import SHAPES, SQUARE_HALF, TRIANGLE_TIP, coverage, extents
 
@@ -445,6 +445,54 @@ def score_many(clips: np.ndarray, expected: list[Clip] | None = None) -> dict[st
     rows = [score(clip, answer) for clip, answer in zip(clips, answers, strict=True)]
     names = dict.fromkeys(name for row in rows for name in row)
     return {name: float(np.mean([row[name] for row in rows if name in row])) for name in names}
+
+
+def variety(videos: np.ndarray, expected: list[Clip]) -> dict[str, float]:
+    """How different are many videos from the same first picture? Scores one free object.
+
+    `videos` has the shape [S, N, T, H, W, 3]: N videos after the first picture of each of the S
+    clips in `expected`. One picture does not show where the object flies. So real worlds go on in
+    all directions, and `variety` and `travel` compare the videos with them. 1 is ideal.
+    """
+    made, real, size, frames = [], [], videos.shape[3], videos.shape[2]
+    for some, clip in zip(videos, expected, strict=True):
+        free = [thing for thing in clip.objects if not thing.get("yours")]
+        if len(free) != 1 or any(clip.wall):
+            raise ValueError("variety needs a world with one free object, and without a wall")
+        ways = [way_of(video, free[0]["color"]) for video in some]
+        made.append(ways)
+        real.append(real_ways(free, clip.positions[0, :1], size, frames))
+    made, real = np.array(made), np.array(real)  # [S, N, 2]: from the first to the last frame
+
+    def spread(ways):
+        return np.sqrt(((ways - ways.mean(1, keepdims=True)) ** 2).sum(-1).mean())
+
+    def length(ways):
+        return np.linalg.norm(ways, axis=-1).mean()
+
+    return {
+        "variety": float(spread(made) / spread(real)),
+        "travel": float(length(made) / length(real)),
+    }
+
+
+def way_of(video: np.ndarray, color: str) -> np.ndarray:
+    """From where to where does this color move? What fades away or melts goes nowhere."""
+    seen = look_at(only_color(video[[0, -1]], color))
+    there = big_enough(seen, video.shape[1]).all() and seen["fit"][:, 1].max() >= SOME_OBJECT
+    there = there and seen["area"][1] > 0.5 * seen["area"][0]
+    return seen["centers"][1] - seen["centers"][0] if there else np.zeros(2)
+
+
+def real_ways(thing: list[dict], start, size: int, frames: int) -> np.ndarray:
+    """The ways of the real object, for 24 directions and 5 speeds."""
+    ways = []
+    for speed in np.linspace(SLOWEST, FASTEST, 5) * size / 32:
+        for angle in np.arange(24) / 24 * 2 * np.pi:
+            velocity = speed * np.array([[np.cos(angle), np.sin(angle)]])
+            places, _, _ = play(thing, start.astype(float), velocity, size, frames)
+            ways.append(places[-1, 0] - places[0, 0])
+    return np.array(ways)
 
 
 def score_pictures(pictures: np.ndarray, labels) -> dict[str, float]:

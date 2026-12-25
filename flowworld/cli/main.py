@@ -3,11 +3,12 @@
 import argparse
 from importlib.metadata import version
 
-from flowworld.cli import fetch, ledger
+from flowworld.cli import fetch, ledger, play
 
 COMMANDS = {
     "fetch": (fetch.main, "download a published file, and check that it is the right one"),
     "ledger": (ledger.main, "measure each efficiency technique on this computer"),
+    "play": (play.main, "steer a world in your browser"),
 }
 
 
