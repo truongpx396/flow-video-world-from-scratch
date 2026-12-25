@@ -6,15 +6,22 @@ from dataclasses import dataclass
 import numpy as np
 
 from flowworld.core.config import WorldSettings
-from flowworld.world.collide import contact_shape, gap_to, simulate
-from flowworld.world.colors import BACKGROUND, COLORS
+from flowworld.world.collide import contact_shape, gap_to, play, simulate
+from flowworld.world.colors import BACKGROUND, COLORS, WALL
 from flowworld.world.render import SHAPES, coverage, extents
 
 FEATURES = ("collisions", "hiding", "actions", "sound")
-READY = ("collisions",)  # features that exist so far. Later slices add more
+READY = ("collisions", "hiding", "actions")  # features that exist so far
 SLOWEST, FASTEST = 1.0, 2.5  # pixels per frame in a 32-pixel world
 FAST_WORD = (SLOWEST + FASTEST) / 2  # from this speed on, the caption says "fast"
 SLOW, FAST = (SLOWEST, 1.5), (2.0, FASTEST)  # with several objects, the words are far apart
+RADII, SMALL_RADII = (3.0, 5.0), (2.6, 3.2)  # the small ones fit behind the wall
+HIDING_SPEED = 1.5  # at least this fast, so that objects come out from behind the wall in time
+ACTIONS = ("none", "up", "down", "left", "right")
+MOVES = np.array([[0, 0], [0, -1], [0, 1], [-1, 0], [1, 0]])  # (x, y) for each action
+YOUR_SPEED = 2.0  # pixels per frame in a 32-pixel world
+YOURS = {"shape": "ball", "color": "white"}  # the object that the learner controls
+HOLD = 0.75  # how likely a random player keeps the same button for one more frame
 DATA_VERSION = "practice-world-1"  # changes whenever the same seed would give another clip
 
 
@@ -31,15 +38,27 @@ class Clip:
     caption: str
     impacts: list[dict]  # time_s, objects, and speed of each contact
     audio: np.ndarray  # float32 [T * audio_rate / fps]
+    wall: tuple[int, int] = (0, 0)  # the first column of the wall, and the first one after it
 
 
 def make_clip(
-    seed: int, features: list[str] | tuple[str, ...] = (), settings: WorldSettings | None = None
+    seed: int,
+    features: list[str] | tuple[str, ...] = (),
+    settings: WorldSettings | None = None,
+    actions=None,
 ) -> Clip:
-    """Make one clip. The same arguments always give the same clip."""
+    """Make one clip. The same arguments always give the same clip.
+
+    `actions` holds one number from 0 to 4 per frame. Without it, a random player presses buttons.
+    The same seed with other actions starts with the same picture.
+    """
     settings = settings or WorldSettings()
     check_features(features)
+    if actions is not None and "actions" not in features:
+        raise ValueError("this world has no object for your actions. Add the feature `actions`")
     rng = np.random.default_rng(seed)
+    if "hiding" in features or "actions" in features:
+        return rich_world(rng, features, settings, actions)
     if "collisions" in features:
         return several_objects(rng, settings)
     scale = settings.size / 32
@@ -111,25 +130,150 @@ def several_objects(rng, settings: WorldSettings) -> Clip:
     )
 
 
-def free_places(rng, objects: list[dict], size: int) -> np.ndarray:
-    """Random places in the room where no two objects touch."""
+def rich_world(rng, features, settings: WorldSettings, actions=None) -> Clip:
+    """A world with a wall, with an object for the learner, or with both."""
+    size, scale, frames = settings.size, settings.size / 32, settings.frames
+    crowd, acting = "collisions" in features, "actions" in features
+    wall = wall_columns(size) if "hiding" in features else (0, 0)
+    objects, fast, speeds = free_objects(rng, crowd, acting, wall != (0, 0), scale)
+    count = len(objects)
+    if acting:
+        radius = SMALL_RADII[1] if wall != (0, 0) else 4.0
+        objects.append({**YOURS, "radius": radius * scale, "yours": True})
+    start = free_places(rng, objects, size, wall)
+    angles = rng.uniform(0, 2 * np.pi, count)
+    if wall != (0, 0) and not crowd:  # straight to the wall, or up to 35 degrees away from it
+        angles = rng.uniform(-0.6, 0.6, count) + np.pi * (start[:count, 0] > size / 2)
+    velocity = speeds[:, None] * np.stack([np.cos(angles), np.sin(angles)], 1)
+    actions = check_actions(actions, frames) if acting else np.zeros(frames, np.int64)
+    if acting and actions is None:
+        actions = random_actions(rng, frames)
+    moves = YOUR_SPEED * scale * MOVES[actions] if acting else None
+    positions, velocities, contacts = play(
+        objects, start, velocity, size, frames, moves, meet=crowd
+    )
+    picture, visible = draw(objects, positions, size, wall)
+    return Clip(
+        frames=picture,
+        positions=positions.astype(np.float32),
+        velocities=velocities.astype(np.float32),
+        visible=visible,
+        objects=objects,
+        actions=actions,
+        caption=describe(objects, fast),
+        impacts=[
+            {"time_s": time / settings.fps, "objects": who, "speed": speed}
+            for time, who, speed in contacts
+        ],
+        audio=np.zeros(frames * settings.audio_rate // settings.fps, np.float32),
+        wall=wall,
+    )
+
+
+def free_objects(rng, crowd: bool, acting: bool, hiding: bool, scale: float):
+    """The objects that move on their own: what they are, and how fast they are."""
+    shapes = [shape for shape in SHAPES if not (acting and shape == YOURS["shape"])]
+    colors = [color for color in COLORS if not (acting and color == YOURS["color"])]
+    count = (2 if acting else int(rng.integers(2, 4))) if crowd else 1
+    objects = [
+        {"shape": str(shape), "color": str(color)}
+        for shape, color in zip(
+            rng.permutation(shapes)[:count], rng.permutation(colors)[:count], strict=True
+        )
+    ]
+    for thing in objects:  # behind the wall, there is only room for smaller objects
+        thing["radius"] = float(rng.uniform(*(SMALL_RADII if hiding else RADII))) * scale
+    if crowd:
+        fast = bool(rng.integers(2))
+        speeds = rng.uniform(*(FAST if fast else SLOW), count)
+    else:
+        speeds = rng.uniform(HIDING_SPEED if hiding else SLOWEST, FASTEST, count)
+        fast = bool(speeds[0] >= FAST_WORD)
+    return objects, fast, speeds * scale
+
+
+def wall_columns(size: int) -> tuple[int, int]:
+    """The wall stands in the middle. It is a little wider than the largest object behind it."""
+    half = size // 8
+    return size // 2 - half, size // 2 + half
+
+
+def random_actions(rng, frames: int) -> np.ndarray:
+    """A player who holds each button for a few frames."""
+    actions = rng.integers(0, len(ACTIONS), frames)
+    keep = rng.random(frames) < HOLD
+    for t in range(1, frames):
+        if keep[t]:
+            actions[t] = actions[t - 1]
+    return actions
+
+
+def check_actions(actions, frames: int) -> np.ndarray | None:
+    """One whole number from 0 to 4 for each frame."""
+    if actions is None:
+        return None
+    actions = np.asarray(actions, dtype=np.int64)
+    if actions.shape != (frames,):
+        raise ValueError(f"{frames} frames need {frames} actions, not {actions.shape}")
+    if actions.min() < 0 or actions.max() >= len(ACTIONS):
+        raise ValueError("an action is a number from 0 to 4: " + ", ".join(ACTIONS))
+    return actions
+
+
+def draw(objects: list[dict], positions, size: int, wall) -> tuple[np.ndarray, np.ndarray]:
+    """Draw all objects and the wall. Later objects stand in front of earlier ones.
+
+    Returns the frames, and which fraction of each object can be seen.
+    """
+    frames = len(positions)
+    picture = np.broadcast_to(np.array(BACKGROUND, float), (frames, size, size, 3))
+    open_air = np.ones((frames, size, size))  # what nothing in front has taken yet
+    open_air[:, :, slice(*wall)] = 0
+    lights = [
+        coverage(thing["shape"], positions[:, k], thing["radius"], size)
+        for k, thing in enumerate(objects)
+    ]
+    visible = np.ones((frames, len(objects)), np.float32)
+    for k in reversed(range(len(objects))):
+        visible[:, k] = (lights[k] * open_air).sum((1, 2)) / lights[k].sum((1, 2))
+        open_air = open_air * (1 - lights[k])
+    for thing, light in zip(objects, lights, strict=True):
+        picture = (
+            picture * (1 - light[..., None]) + np.array(COLORS[thing["color"]]) * light[..., None]
+        )
+    picture = np.rint(picture).astype(np.uint8)
+    picture[:, :, slice(*wall)] = WALL
+    return picture, visible
+
+
+def free_places(rng, objects: list[dict], size: int, wall=(0, 0)) -> np.ndarray:
+    """Random places in the room where no two objects touch, and nothing is hidden."""
     reach = np.array([extents(thing["shape"], thing["radius"]) for thing in objects])
     low, high = reach[:, [0, 2]] - 0.5, size - 0.5 - reach[:, [1, 3]]
     pairs = list(itertools.combinations(range(len(objects)), 2))
     outlines = [contact_shape(objects[i], objects[j]) for i, j in pairs]
+    if wall != (0, 0):  # the two places next to the wall, as ranges for the centers
+        ends = np.stack([wall[0] - 0.5 - reach[:, 1], high[:, 0]])
+        begins = np.stack([low[:, 0], wall[1] - 0.5 + reach[:, 0]])
     while True:
+        if wall != (0, 0):
+            side = rng.integers(0, 2, len(objects)), np.arange(len(objects))
+            low[:, 0], high[:, 0] = begins[side], ends[side]
         start = rng.uniform(low, high)
         gaps = [
             gap_to(outline, start[j] - start[i])
             for (i, j), outline in zip(pairs, outlines, strict=True)
         ]
-        if min(gaps) > size / 32:
+        if min(gaps, default=size) > size / 32:
             return start
 
 
 def describe(objects: list[dict], fast: bool) -> str:
     """The caption, such as "a red ball and a blue square, fast"."""
-    names = [f"a {thing['color']} {thing['shape']}" for thing in objects]
+    names = [
+        f"{'your' if thing.get('yours') else 'a'} {thing['color']} {thing['shape']}"
+        for thing in objects
+    ]
     if len(names) > 2:
         names = [", ".join(names[:-1]) + ",", names[-1]]
     return f"{' and '.join(names)}, {'fast' if fast else 'slow'}"

@@ -48,6 +48,15 @@ def caption_batch(
     return to_model(frames, device), [clip.caption for clip in clips]
 
 
+def action_batch(
+    count: int, settings: WorldSettings, device="cpu"
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Random training clips [B, T, C, H, W] from -1 to 1, and their actions [B, T]."""
+    clips = random_clips(count, settings)
+    actions = torch.as_tensor(np.stack([clip.actions for clip in clips]), device=device)
+    return to_model(np.stack([clip.frames for clip in clips]), device), actions
+
+
 def picture_batch(count: int, size: int = 32, device="cpu") -> tuple[torch.Tensor, torch.Tensor]:
     """Random training pictures [B, C, H, W] from -1 to 1, and their labels [B]."""
     clips, labels = clip_batch(count, WorldSettings(size=size, frames=1), device)

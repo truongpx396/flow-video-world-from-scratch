@@ -5,7 +5,7 @@ import itertools
 import numpy as np
 import pytest
 
-from flowworld.world.colors import BACKGROUND, COLORS
+from flowworld.world.colors import BACKGROUND, COLORS, WALL
 
 # How colors look with the three common kinds of color blindness, at full strength.
 # Matrices for linear light from Machado, Oliveira, and Fernandes (2009).
@@ -45,7 +45,7 @@ def lab(rgb, matrix):
 
 @pytest.mark.parametrize("eyes", SEEN_AS)
 def test_every_pair_looks_different(eyes):
-    everything = {**COLORS, "background": BACKGROUND}
+    everything = {**COLORS, "background": BACKGROUND, "wall": WALL}
     for (a, first), (b, second) in itertools.combinations(everything.items(), 2):
         distance = np.linalg.norm(lab(first, SEEN_AS[eyes]) - lab(second, SEEN_AS[eyes]))
         assert distance > CLEARLY_DIFFERENT, f"{a} and {b} are {distance:.0f} apart"

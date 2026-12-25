@@ -4,6 +4,7 @@ Color is still never the only clue: shapes differ too, and captions name both.
 """
 
 BACKGROUND = (0, 0, 0)
+WALL = (120, 20, 120)  # the wall that hides objects. No object has this color
 COLORS = {
     "red": (230, 60, 50),
     "blue": (60, 110, 255),

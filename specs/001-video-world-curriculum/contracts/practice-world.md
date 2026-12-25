@@ -8,15 +8,19 @@ A small, deterministic world that produces video with known answers. Code: `flow
 |---|---|---|---|
 | 1 | (none) | One moving object that bounces off walls | ch05 |
 | 2 | `collisions` | Several objects that collide | ch07 |
-| 3 | `hiding` | A wall that hides objects | ch13 |
+| 3 | `hiding` | A wall in the middle that hides objects | ch13 |
 | 4 | `actions` | One extra object the learner controls: `none, up, down, left, right` | ch12 |
 | 5 | `sound` | A sound at every impact. Pitch depends on the object, loudness on impact speed | ch15 |
 
 **Levels are the teaching order. Settings list features instead**, so any of them can be combined (FR-023):
 
 - `features = []` is level 1.
-- `features = ["actions"]` is one free object and one controlled object.
+- `features = ["actions"]` is one free object and one controlled object. The controlled one is always a white ball, and always the last object.
 - `features = ["collisions", "hiding", "actions", "sound"]` is the capstone world.
+
+**When the controlled object meets another one** (`collisions` with `actions`), the other one flies straight away from it, as fast as before. The controlled one is pushed back until the next frame. So nobody can press an object flat against a wall, and the free objects keep their energy.
+
+**With `hiding`, all objects are small enough to disappear behind the wall.** Every object starts in the open.
 
 An unknown feature name is an error. Without `collisions`, objects pass in front of each other, and `visible` records it. Chapters 02 to 04 use 2D points and single frames.
 
@@ -31,7 +35,7 @@ An unknown feature name is an error. Without `collisions`, objects pass in front
 
 ## Clip record
 
-`make_clip(seed, features, settings) -> Clip`. Every field is always present: without `actions`, all actions are `none`, and without `sound`, the audio is silent. The same arguments give identical arrays on the same platform, and pixel values within 1/255 across platforms.
+`make_clip(seed, features, settings, actions=None) -> Clip`. With `actions`, the same seed starts with the same picture, but the controlled object does what you say. Without it, a random player holds each button for a few frames. Every field is always present: without `actions`, all actions are `none`, and without `sound`, the audio is silent. The same arguments give identical arrays on the same platform, and pixel values within 1/255 across platforms.
 
 | Field | Shape or type | Meaning |
 |---|---|---|
@@ -39,7 +43,8 @@ An unknown feature name is an error. Without `collisions`, objects pass in front
 | `positions` | `float32 [T, K, 2]` | object centers in pixels |
 | `velocities` | `float32 [T, K, 2]` | pixels per frame |
 | `visible` | `float32 [T, K]` | visible fraction of each object, 0 to 1 |
-| `objects` | list of `{shape, color, radius}` | what each object is |
+| `objects` | list of `{shape, color, radius}` | what each object is. The controlled one also has `yours: true` |
+| `wall` | `(first, after)` | the pixel columns of the wall, or `(0, 0)` |
 | `actions` | `int64 [T]` | the action applied between frame `t` and `t+1` |
 | `caption` | `str` | for example "a red ball and a blue square, fast" |
 | `impacts` | list of `{time_s, objects, speed}` | exact moments of contact, finer than one frame |
@@ -56,9 +61,9 @@ An unknown feature name is an error. Without `collisions`, objects pass in front
 | `motion` | Away from contacts, does it move in a straight line at constant speed? | ch06 |
 | `speed_ratio` | Average speed divided by the real average (1 is ideal, near 0 means frozen) | ch06 |
 | `prompt` | Do count, color, shape, and speed match the caption? `score_prompt(frames, caption)` gives it, because it needs no other facts about the clip | ch10 |
-| `action` | Does the controlled object move as commanded? | ch12 |
-| `memory` | After hiding, does the object return with the right look and place? | ch13 |
-| `drift` | How do the other scores change per 10 seconds of video? | ch13 |
+| `action` | Does the controlled object move as commanded? Steps next to a contact or behind the wall do not count | ch12 |
+| `memory` | After hiding, does the object return with the right look and place? Left out if nothing returns | ch13 |
+| `drift` | How do the other scores change per 10 seconds of video? The unit is points per 10 seconds, and below 0 means worse. `score_over_time` gives the curves, and `drift` their slope | ch13 |
 | `sync_ms` | Average gap between a visible impact and its sound, in milliseconds | ch16 |
 
 ## Rules
@@ -66,6 +71,7 @@ An unknown feature name is an error. Without `collisions`, objects pass in front
 - **Color is never the only clue (FR-065).** Object colors come from a small fixed set. A test simulates common kinds of color blindness and checks that every pair still looks different. Objects in the same clip also differ in shape.
 - **Scorers are tested on real clips first.** On true clips, every 0-to-1 score is at least 0.99 and `sync_ms` is at most 20.
 - **Scorers are tested on broken clips too.** Frozen, melting, wrong-color, teleporting, and late-sound clips must each fail the matching score.
+- **What we cannot see is not judged.** Frames in which an object touches the wall or is behind it count for no score except `memory`. An object that stays away for more than 2 seconds longer than it should counts as lost.
 - **`speed_ratio` is always shown with `motion`**, because a frozen object also moves "in a straight line".
 - **Scores work when features are combined.** `motion` and `speed_ratio` use only the objects the learner does not control. `sync_ms` counts only impacts that can be seen. Tests cover the world with every feature on.
 - **`sync_ms` finds impacts from fitted paths, not from the nearest frame.** One frame lasts 100 ms, which is as large as the whole target, so frame-level timing is too coarse.

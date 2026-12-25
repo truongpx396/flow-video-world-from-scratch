@@ -130,6 +130,61 @@ def simulate(objects: list[dict], start, velocity, size: int, frames: int):
     raise RuntimeError("too many contacts in one clip")
 
 
+def play(objects: list[dict], start, velocity, size: int, frames: int, moves=None, meet=True):
+    """Like `simulate`, but the last object can be yours: `moves[t]` is its speed after frame t.
+
+    Your object stops at walls. If it meets another one, the other one flies straight away from
+    it, as fast as before. Yours is pushed back until the next frame. So nobody can press an
+    object flat against a wall. Without `meet`, objects pass in front of each other.
+    """
+    reach = np.array([extents(thing["shape"], thing["radius"]) for thing in objects])
+    low, high = reach[:, [0, 2]] - 0.5, size - 0.5 - reach[:, [1, 3]]
+    yours = None if moves is None else len(objects) - 1
+    pairs = {
+        (i, j): contact_shape(objects[i], objects[j])
+        for i, j in itertools.combinations(range(len(objects)) if meet else (), 2)
+    }
+    place, speed = np.array(start, dtype=float), np.zeros((len(objects), 2))
+    speed[: len(velocity)] = velocity
+    positions, velocities, contacts = [], [], []
+    for t in range(frames):
+        if yours is not None:
+            at_wall = np.where(
+                moves[t] > 0, place[yours] >= high[yours], place[yours] <= low[yours]
+            )
+            speed[yours] = np.where(at_wall, 0, moves[t])
+        positions.append(place.copy())
+        velocities.append(speed.copy())
+        if t + 1 == frames:
+            return np.stack(positions), np.stack(velocities), contacts
+        left = 1.0  # the rest of this frame
+        for _ in range(MOST_EVENTS):
+            time, event = next_event(place, speed, low, high, pairs)
+            if time >= left:
+                break
+            left, place = left - time, place + speed * time
+            contacts.append((t + 1 - left, *meet_yours(speed, event, yours)))
+        else:
+            raise RuntimeError("too many contacts in one frame")
+        place = np.clip(place + speed * left, low, high)
+
+
+def meet_yours(speed, event, yours) -> tuple[list[int], float]:
+    """Change the speeds at a contact. Your object follows its own rules."""
+    who, direction = event
+    if yours not in who:
+        return bounce_apart(speed, event)
+    if len(who) == 1:  # a wall stops your object
+        closing = abs(float(speed[yours, direction]))
+        speed[yours, direction] = 0
+        return list(who), closing
+    other = who[0]  # yours is always the last one, so `direction` points from the other to yours
+    closing = float((speed[other] - speed[yours]) @ direction)
+    fast = np.linalg.norm(speed[other])
+    speed[other], speed[yours] = -fast * direction, fast * direction
+    return list(who), closing
+
+
 def next_event(place, speed, low, high, pairs):
     """The next contact: its time from now, the objects, and the direction between them."""
     with np.errstate(divide="ignore", invalid="ignore"):

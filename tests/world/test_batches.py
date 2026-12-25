@@ -65,3 +65,9 @@ def test_grid_and_animation(tmp_path):
     assert table.shape == (16, 2 * 34 * 2, 3 * 34 * 2, 3)
     save_gif(tmp_path / "a.gif", table)
     assert Image.open(tmp_path / "a.gif").n_frames == 16
+
+
+def test_action_batches_hold_clips_and_their_actions():
+    clips, actions = action_batch(3, WorldSettings(features=["actions"], frames=8))
+    assert clips.shape == (3, 8, 3, 32, 32) and actions.shape == (3, 8)
+    assert actions.dtype == torch.int64 and 0 <= actions.min() and actions.max() <= 4

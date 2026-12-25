@@ -9,9 +9,9 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from flowworld.world.clip import FAST_WORD, FASTEST, SLOWEST, Clip
+from flowworld.world.clip import FAST_WORD, FASTEST, MOVES, SLOWEST, YOUR_SPEED, Clip
 from flowworld.world.collide import contact_shape, gap_to
-from flowworld.world.colors import COLORS
+from flowworld.world.colors import COLORS, WALL
 from flowworld.world.render import SHAPES, SQUARE_HALF, TRIANGLE_TIP, coverage, extents
 
 GOOD_FIT = 0.8  # overlap with a perfect drawing of the object
@@ -20,9 +20,12 @@ FAINT = 12  # darker light, out of 255, cannot be seen and is not part of the ob
 SAME_SIZE = 0.15  # allowed change of the area
 SAME_SPEED = 0.35  # allowed change of the speed between frames, in pixels of a 32-pixel world
 HIGHEST = 4.5  # no collision makes an object faster than this, in pixels per frame
-USUAL = 3.0  # a normal way between two frames when two objects run into each other
+USUAL = 3.5  # a normal way between two frames when two objects run into each other
 SMALLEST = 10  # fewer pixels, in a 32-pixel world, are only a speck
 ALMOST = 0.15  # speeds this close to the border between slow and fast count as both
+PATIENCE = 20  # so many frames, an object may stay behind the wall without a question
+SAME_STEP = 0.8  # allowed difference between your step and the one that the action asks for
+SAME_PLACE = 3.0  # an object that comes back may be this far from its true place
 AREA = {"ball": np.pi, "square": 4 * SQUARE_HALF**2, "triangle": 0.75 * 3**0.5 * TRIANGLE_TIP**2}
 
 
@@ -33,7 +36,7 @@ def score(clip: np.ndarray | Clip, expected: Clip | None = None) -> dict[str, fl
     whole clip. The speed is then compared with the average of all real clips.
     """
     frames = clip.frames if isinstance(clip, Clip) else np.asarray(clip)
-    if expected is not None and len(expected.objects) > 1:
+    if expected is not None and (len(expected.objects) > 1 or any(expected.wall)):
         return score_crowd(frames, expected)
     seen = look_at(frames)
     size = frames.shape[1]
@@ -64,41 +67,219 @@ def score(clip: np.ndarray | Clip, expected: Clip | None = None) -> dict[str, fl
 
 
 def score_crowd(frames: np.ndarray, expected: Clip) -> dict[str, float]:
-    """The same four scores for several objects, as an average over the objects."""
-    size, looks, rows = frames.shape[1], [], []
-    for thing in expected.objects:
-        looks.append(look_at(only_color(frames, thing["color"])))
-    radii = [
-        np.sqrt(np.median(seen["area"]) / AREA[thing["shape"]])
-        for seen, thing in zip(looks, expected.objects, strict=True)
-    ]
-    bodies = [
-        {"shape": thing["shape"], "radius": radius}
-        for thing, radius in zip(expected.objects, radii, strict=True)
-    ]
+    """The scores for several objects, walls, and actions. Each is an average over the objects."""
+    looks, size = watch(frames, expected), frames.shape[1]
+    result = {name: average(rows) for name, rows in judge(looks, expected, size).items()}
+    result["speed_ratio"] = free_speed(looks, expected, size)
+    result["memory"] = returns(looks, expected, size)
+    order = ("shape", "steady", "motion", "speed_ratio", "action", "memory")
+    return {name: result[name] for name in order if not np.isnan(result.get(name, np.nan))}
+
+
+def average(rows: list, where=slice(None)) -> float:
+    """The average over the frames that we can judge: first per object, then over the objects."""
+    parts = [good[where][fair[where]].mean() for good, fair in rows if fair[where].any()]
+    return float(np.mean(parts)) if parts else np.nan
+
+
+def watch(frames: np.ndarray, expected: Clip) -> list[dict]:
+    """Look at each object on its own, and note in which frames we can judge it (`fair`).
+
+    We cannot judge an object that touches the wall or has gone behind it. Without collisions,
+    your object can also stand in front of another one.
+    """
+    things = expected.objects
+    cover = np.zeros(frames.shape[:3], dtype=bool)
+    cover[:, :, slice(*expected.wall)] = True
+    frames = np.where(cover[..., None], 0, frames).astype(np.uint8)
+    in_front = sum(not thing.get("yours") for thing in things) == 1
+    looks = []
+    for k in reversed(range(len(things))):  # yours is the last one, in front of all others
+        seen = look_around(frames, things[k]["color"], cover, expected.visible[:, k] >= 0.99)
+        there, fair = seen["there"], seen["fair"]
+        shape, some = things[k]["shape"], there & fair
+        typical = np.median(seen["area"][some if some.any() else slice(None)])
+        fit, best = seen["fit"][SHAPES.index(shape)], seen["fit"].max(0)
+        present = (best >= SOME_OBJECT) & there
+        looks.insert(0, {
+            "centers": seen["centers"],
+            "light": seen["light"],
+            "body": {"shape": shape, "radius": np.sqrt(typical / AREA[shape])},
+            "fair": fair,
+            "present": present,
+            "right": (fit >= GOOD_FIT) & (fit >= best - 0.02) & present,
+            "steady": present & (np.abs(seen["area"] - typical) <= SAME_SIZE * typical),
+        })  # fmt: skip
+        if in_front and things[k].get("yours"):
+            cover = cover | seen["light"]
+    return looks
+
+
+def look_around(frames, color: str, cover: np.ndarray, truly_open: np.ndarray) -> dict:
+    """Look at one color. `cover` marks the pixels [T, H, W] that can hide it."""
+    mine, size = only_color(frames, color), frames.shape[1]
+    seen, light = look_at(mine), mine.any(-1)
+    there, fair = big_enough(seen, size), np.ones(len(frames), dtype=bool)
+    if cover.any():
+        near = (light & grow(cover, int(np.ceil(HIGHEST * size / 32)))).any((1, 2))
+        fair = ~excused(there, near, truly_open) & ~(light & grow(cover, 1)).any((1, 2))
+    return {**seen, "light": light, "there": there, "fair": fair}
+
+
+def excused(there: np.ndarray, near: np.ndarray, truly_open: np.ndarray) -> np.ndarray:
+    """In which frames is an object missing for a good reason?
+
+    It was last seen next to something that can hide it. After PATIENCE frames, this counts only
+    if the true object is hidden, too.
+    """
+    result, hiding, gone = np.zeros(len(there), dtype=bool), not truly_open[0], 0
+    for t in range(len(there)):
+        if there[t]:
+            hiding, gone = near[t], 0
+        else:
+            gone += 1
+            result[t] = hiding and (gone <= PATIENCE or not truly_open[t])
+    return result
+
+
+def grow(mask: np.ndarray, steps: int) -> np.ndarray:
+    """Make the marked area [T, H, W] larger by some pixels in each direction."""
+    for axis in (1, 2):
+        wider = mask.copy()
+        for step in range(1, steps + 1):
+            for one, other in (
+                (slice(step, None), slice(-step)),
+                (slice(-step), slice(step, None)),
+            ):
+                to, start = [slice(None)] * 3, [slice(None)] * 3
+                to[axis], start[axis] = one, other
+                wider[tuple(to)] |= mask[tuple(start)]
+        mask = wider
+    return mask
+
+
+def judge(looks: list[dict], expected: Clip, size: int) -> dict[str, list]:
+    """For each score, one pair per object: which frames are good, and which are fair to judge."""
+    rows = {"shape": [], "steady": [], "motion": []}
     for k, seen in enumerate(looks):
-        fit = seen["fit"][SHAPES.index(bodies[k]["shape"])]
-        right_shape = (fit >= GOOD_FIT) & (fit >= seen["fit"].max(0) - 0.02)
-        present = (seen["fit"].max(0) >= SOME_OBJECT) & big_enough(seen, size)
-        typical = np.median(seen["area"])
-        others = [(looks[i]["centers"], bodies[i]) for i in range(len(looks)) if i != k]
-        free = follow_crowd(seen["centers"], bodies[k], others, size)
-        whole = present[:-2] & present[1:-1] & present[2:]
-        rows.append(
-            (
-                (right_shape & present).mean(),
-                (present & (np.abs(seen["area"] - typical) <= SAME_SIZE * typical)).mean(),
-                (free & whole).mean(),
-            )
+        rows["shape"].append((seen["right"], seen["fair"]))
+        rows["steady"].append((seen["steady"], seen["fair"]))
+        others = [look for i, look in enumerate(looks) if i != k]
+        fair, doubt = seen["fair"], near_a_hidden_one(seen, others, expected, size)
+        if expected.objects[k].get("yours"):
+            rows["action"] = [follow_actions(seen, others, fair & ~doubt, expected, size)]
+            continue
+        there, around = (
+            seen["present"],
+            [
+                (look["centers"], look["body"], bool(thing.get("yours")))
+                for i, (look, thing) in enumerate(zip(looks, expected.objects, strict=True))
+                if i != k
+            ],
         )
-    shape, steady, motion = np.mean(rows, axis=0)
-    real = np.sqrt((expected.velocities[0].astype(np.float64) ** 2).sum(-1).mean())
+        good = follow_crowd(seen["centers"], seen["body"], around, size)
+        good &= there[:-2] & there[1:-1] & there[2:]
+        doubt = doubt[:-2] | doubt[1:-1] | doubt[2:]  # a hidden contact could explain a turn
+        rows["motion"].append((good, fair[:-2] & fair[1:-1] & fair[2:] & (good | ~doubt)))
+    return rows
+
+
+def near_a_hidden_one(seen: dict, others: list[dict], expected: Clip, size: int) -> np.ndarray:
+    """Objects can meet at the edge of the wall, where we see only a part of the other one."""
+    result = np.zeros(len(seen["fair"]), dtype=bool)
+    if expected.wall == (0, 0) or not collide(expected):
+        return result
+    before, after, _, _ = extents(seen["body"]["shape"], seen["body"]["radius"])
+    x, (left, right) = seen["centers"][:, 0], expected.wall
+    for other in others:
+        lit = other["light"].any(1)  # [T, W]: the columns in which we see a part of it
+        columns = np.arange(size)
+        out_left = np.where(lit[:, :left], left - columns[:left], 0).max(1)
+        out_right = np.where(lit[:, right:], columns[right:] - right + 1, 0).max(1)
+        gap = np.where(x < left, left - 0.5 - (x + after) - out_left,
+                       x - before - (right - 0.5) - out_right)  # fmt: skip
+        result |= ~other["fair"] & (gap <= (HIGHEST + YOUR_SPEED) * size / 32)
+    return result
+
+
+def collide(expected: Clip) -> bool:
+    """Do the objects of this world meet? A single free object meets nobody."""
+    return sum(not thing.get("yours") for thing in expected.objects) > 1
+
+
+def follow_actions(seen, others, fair, expected, size) -> tuple[np.ndarray, np.ndarray]:
+    """Does your object make the step that each action asks for?"""
+    scale, centers = size / 32, seen["centers"]
+    left, right, up, down = extents(expected.objects[-1]["shape"], expected.objects[-1]["radius"])
+    low, high = np.array([left, up]) - 0.5, size - 0.5 - np.array([right, down])
+    step = YOUR_SPEED * scale * MOVES[expected.actions[:-1]]
+    wanted = np.clip(centers[:-1] + step, low, high)
+    good = np.linalg.norm(centers[1:] - wanted, axis=-1) <= SAME_STEP * scale
+    good &= seen["present"][1:] & seen["present"][:-1]
+    fair = fair[1:] & fair[:-1]
+    for other in others if collide(expected) else ():
+        outline = contact_shape(seen["body"], other["body"])
+        gaps = np.array([gap_to(outline, way) for way in other["centers"] - centers])
+        way = np.pad(np.linalg.norm(np.diff(other["centers"], axis=0), axis=-1), 1)
+        closing = np.max([way[:-2], way[1:-1], way[2:]], axis=0) + YOUR_SPEED * scale
+        contact = np.minimum(gaps[1:], gaps[:-1]) <= closing + SAME_SPEED * scale
+        fair &= ~(contact & other["fair"][1:] & other["fair"][:-1])
+    return good, fair
+
+
+def free_speed(looks: list[dict], expected: Clip, size: int, where=slice(None)) -> float:
+    """The speed of the objects that move on their own, divided by the true one."""
+    free = [k for k, thing in enumerate(expected.objects) if not thing.get("yours")]
+    real = np.sqrt((expected.velocities[0, free].astype(np.float64) ** 2).sum(-1).mean())
+    paths, fair = ([looks[k][name][where] for k in free] for name in ("centers", "fair"))
+    return common_speed(paths, size, fair) / real
+
+
+def returns(looks: list[dict], expected: Clip, size: int) -> float:
+    """How many hidden objects come back with the right look, and at the right place?"""
+    results = []
+    for k, seen in enumerate(looks):
+        away = np.linalg.norm(seen["centers"] - expected.positions[:, k], axis=-1)
+        good = seen["right"] & (away <= SAME_PLACE * size / 32)
+        hidden = False
+        for t, share in enumerate(expected.visible[:, k]):
+            if hidden and share >= 0.99:  # it may come back a moment too late
+                results.append(good[t : t + 3][expected.visible[t : t + 3, k] >= 0.99].any())
+            hidden = share <= 0.01 or (hidden and share < 0.99)
+    return float(np.mean(results)) if results else np.nan
+
+
+def score_over_time(clips, expected: list[Clip], window: int = 16) -> dict[str, list[float]]:
+    """How good are long clips in each part of `window` frames? Averages over all clips."""
+    curves = {}
+    for frames, truth in zip(clips, expected, strict=True):
+        looks, size = watch(frames, truth), frames.shape[1]
+        rows = judge(looks, truth, size)
+        for start in range(0, len(frames) - window + 1, window):
+            part = slice(start, start + window)
+            now = {name: average(pairs, part) for name, pairs in rows.items()}
+            now["speed_ratio"] = free_speed(looks, truth, size, part)
+            for name, value in now.items():
+                curves.setdefault(name, {}).setdefault(start // window, []).append(value)
     return {
-        "shape": float(shape),
-        "steady": float(steady),
-        "motion": float(motion),
-        "speed_ratio": float(common_speed([seen["centers"] for seen in looks], size) / real),
+        name: [float(np.nanmean(v)) if not np.isnan(v).all() else np.nan for v in parts.values()]
+        for name, parts in curves.items()
     }
+
+
+def drift(curves: dict[str, list[float]], window: int = 16, fps: int = 10) -> dict[str, float]:
+    """The change of each score per 10 seconds of video. Below 0, the video gets worse.
+
+    `drift` is the average of shape, steady, and motion.
+    """
+    result = {}
+    for name, curve in curves.items():
+        time, curve = np.arange(len(curve)) * window / fps, np.asarray(curve)
+        known = ~np.isnan(curve)
+        if known.sum() > 1:
+            result[name] = float(10 * np.polyfit(time[known], curve[known], 1)[0])
+    main = [result[name] for name in ("shape", "steady", "motion") if name in result]
+    return {**result, "drift": float(np.mean(main))} if main else result
 
 
 def big_enough(seen: dict, size: int) -> np.ndarray:
@@ -106,19 +287,27 @@ def big_enough(seen: dict, size: int) -> np.ndarray:
     return seen["area"] >= SMALLEST * (size / 32) ** 2
 
 
-def common_speed(paths: list[np.ndarray], size: int) -> float:
+def common_speed(paths: list[np.ndarray], size: int, fair=None) -> float:
     """One speed for all objects together. Collisions pass speed on, but never change this one.
 
-    A step with a bounce looks too short. So each path counts its middle steps only.
+    A step with a bounce looks too short. So each path counts its middle steps only. `fair` can
+    name the frames of each path that we can judge. Only the moments in which we see all objects
+    count, because a hidden one may have taken over the speed of another one.
     """
     energy, allowed = [], SAME_SPEED * size / 32
     for centers in paths:
-        steps = np.diff(centers, axis=0)
+        known = np.ones(len(centers), bool) if fair is None else np.all(fair, axis=0)
+        steps, known = np.diff(centers, axis=0), known[1:] & known[:-1]
         same = np.linalg.norm(steps[1:] - steps[:-1], axis=-1) <= allowed
+        same &= known[1:] & known[:-1]
         smooth = np.zeros(len(steps), dtype=bool)
         smooth[1:] |= same
         smooth[:-1] |= same
-        energy.append((steps[smooth if smooth.any() else slice(None)] ** 2).sum(-1).mean())
+        if not smooth.any():
+            if not known.all():
+                return np.nan  # we saw too little of this object
+            smooth = known
+        energy.append((steps[smooth] ** 2).sum(-1).mean())
     return float(np.sqrt(np.mean(energy)))
 
 
@@ -145,12 +334,13 @@ def follow_crowd(centers: np.ndarray, body: dict, others: list, size: int) -> np
             gap <= np.maximum(longest_step(steps[:, axis]), usual) + allowed
         )
     straight = steady.all(1)
-    for other_centers, other in others:
+    for other_centers, other, yours in others:
         outline = contact_shape(body, other)
         offsets = other_centers - centers
         gaps = np.array([gap_to(outline, offset) for offset in offsets[1:-1]])
         closing = longest_step(np.linalg.norm(np.diff(offsets, axis=0), axis=-1))
-        straight |= slow_enough & (gaps <= np.clip(closing, usual, highest) + allowed)
+        extra = YOUR_SPEED * scale * yours  # yours turns around at once, so its steps look short
+        straight |= slow_enough & (gaps <= np.clip(closing, usual, highest) + extra + allowed)
     return straight
 
 
@@ -194,33 +384,48 @@ def score_prompt(frames: np.ndarray, caption: str) -> dict[str, float]:
     asked, word = read_caption(caption)
     if not asked:
         raise ValueError(f"the caption names no object: {caption!r}")
-    size, there, paths = frames.shape[1], {}, []
-    fits = {}
-    for color in COLORS:
-        seen = look_at(only_color(frames, color))
-        there[color] = (seen["fit"].max(0) >= SOME_OBJECT) & big_enough(seen, size)
-        fits[color] = seen["fit"]
-        if there[color].mean() > 0.5:
-            paths.append(seen["centers"])
-    seen_colors = np.stack(list(there.values()))  # [colors, T]
+    size, there, looks, paths = frames.shape[1], {}, {}, []
+    cover, yours = find_wall(frames), re.findall(r"your (\w+)", caption)
+    frames = np.where(cover[..., None], 0, frames).astype(np.uint8)
+    for color in sorted(COLORS, key=lambda name: name not in yours):  # yours stands in front
+        seen = looks[color] = look_around(frames, color, cover, np.zeros(len(frames), bool))
+        there[color] = (seen["fit"].max(0) >= SOME_OBJECT) & seen["there"]
+        if color in [name for name, _ in asked]:
+            there[color] |= ~seen["fair"]  # we cannot see all of it, for a good reason
+        if there[color].mean() > 0.5 and color not in yours:
+            paths.append((seen["centers"], seen["fair"]))
+        if color in yours and len(asked) == 2:  # only then, it passes in front of the other one
+            cover = cover | seen["light"]
+    seen_colors = np.stack([there[color] for color in COLORS])  # [colors, T]
     wanted = np.isin(list(COLORS), [color for color, _ in asked])[:, None]
     either = np.maximum((seen_colors | wanted).sum(0), 1)
     right_shape = []
     for color, shape in asked:
-        fit = fits[color][SHAPES.index(shape)]
-        good = (fit >= GOOD_FIT) & (fit >= fits[color].max(0) - 0.02) & there[color]
-        right_shape.append(good.mean())
+        fits, fair = looks[color]["fit"], looks[color]["fair"]
+        fit = fits[SHAPES.index(shape)]
+        good = (fit >= GOOD_FIT) & (fit >= fits.max(0) - 0.02) & there[color]
+        right_shape.append(good[fair].mean() if fair.any() else 1.0)
     parts = {
         "count": float((seen_colors.sum(0) == len(asked)).mean()),
         "color": float(((seen_colors & wanted).sum(0) / either).mean()),
         "shape": float(np.mean(right_shape)),
     }
     if word:
-        speed = common_speed(paths, size) * 32 / size if paths else 0.0
-        parts["speed"] = float(
-            speed >= FAST_WORD - ALMOST if word == "fast" else 0 < speed <= FAST_WORD + ALMOST
-        )
+        speed = 0.0
+        if paths:
+            centers, fair = zip(*paths, strict=True)
+            speed = common_speed(centers, size, fair) * 32 / size
+        if not np.isnan(speed):  # hidden objects have no speed that we could see
+            fast, slow = speed >= FAST_WORD - ALMOST, 0 < speed <= FAST_WORD + ALMOST
+            parts["speed"] = float(fast if word == "fast" else slow)
     return {"prompt": float(np.mean(list(parts.values()))), **parts}
+
+
+def find_wall(frames: np.ndarray) -> np.ndarray:
+    """Mark the pixels [T, H, W] of columns that have the color of the wall nearly everywhere."""
+    likely = np.linalg.norm(frames.astype(np.float64) - np.array(WALL), axis=-1) < 60
+    columns = likely.mean((0, 1)) > 0.8
+    return np.broadcast_to(columns, frames.shape[:3])
 
 
 def score_prompts(clips: np.ndarray, captions: list[str]) -> dict[str, float]:
@@ -234,7 +439,8 @@ def score_many(clips: np.ndarray, expected: list[Clip] | None = None) -> dict[st
     """Average scores of many clips with shape [N, T, H, W, 3]."""
     answers = expected or [None] * len(clips)
     rows = [score(clip, answer) for clip, answer in zip(clips, answers, strict=True)]
-    return {name: float(np.mean([row[name] for row in rows])) for name in rows[0]}
+    names = dict.fromkeys(name for row in rows for name in row)
+    return {name: float(np.mean([row[name] for row in rows if name in row])) for name in names}
 
 
 def score_pictures(pictures: np.ndarray, labels) -> dict[str, float]:
@@ -260,7 +466,7 @@ def score_asked(clips: np.ndarray, labels) -> dict[str, float]:
     speed = (SLOWEST + FASTEST) / 2 * clips.shape[2] / 32
     for clip, label in zip(clips, np.asarray(labels).tolist(), strict=True):
         thing = {"shape": SHAPES[label // len(colors)], "color": colors[label % len(colors)]}
-        asked = SimpleNamespace(objects=[thing], velocities=np.array([[[speed, 0.0]]]))
+        asked = SimpleNamespace(objects=[thing], velocities=np.array([[[speed, 0.0]]]), wall=(0, 0))
         rows.append(score(clip, asked))
     return {name: float(np.mean([row[name] for row in rows])) for name in rows[0]}
 
