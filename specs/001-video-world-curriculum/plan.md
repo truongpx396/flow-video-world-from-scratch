@@ -56,7 +56,7 @@ There are no unresolved `NEEDS CLARIFICATION` items. Open performance questions 
 
 **Result**: one recorded exception to Principle X, for chapter 02 only (see [Complexity Tracking](#complexity-tracking)). Principles V and VII have no exceptions.
 
-One item needs the owner before other chapters are written: approve the pilot, chapter 02.
+The owner approved the tone and depth of the pilot, chapter 02, on 2026-12-25 (T040). The trial review (T025) is still open and blocks the other chapters.
 
 ## Trials
 
@@ -202,7 +202,7 @@ One exception to Principle X (FR-060), for chapter 02 only:
 
 | Exception | Why needed | Simpler option rejected because |
 |---|---|---|
-| Chapter 02 is written before the trials T1 and T4–T6 are finished and reviewed (T025) | The project owner asked for the pilot on 2026-12-25. It uses 2D points only, so no trial can change its content: the trials are about video, actions, few steps, and sound. T025 still blocks every other chapter, and so does the approval of the pilot (T040) | Waiting for the trials delays the review of tone and depth, which every later chapter depends on |
+| Chapter 02 is written before the trials T1 and T4–T6 are finished and reviewed (T025) | The project owner asked for the pilot on 2026-12-25. It uses 2D points only, so no trial can change its content: the trials are about video, actions, few steps, and sound. T025 still blocks every other chapter | Waiting for the trials delays the review of tone and depth, which every later chapter depends on |
 
 There are no other violations. Principle IX asks for new dependencies and tools to be justified here.
 

@@ -1,0 +1,29 @@
+id = "chNN"
+slug = "my_topic"
+title = "TODO(title)"
+part = "I"                 # 0, I, II, III, IV, or V: see the Chapter Map in the spec
+slice = 1
+status = "draft"           # draft, then ready when nothing is missing
+goals = [                  # 3 to 5, each starts with a verb
+    "TODO(first skill)",
+    "TODO(second skill)",
+    "TODO(third skill)",
+]
+ideas = ["velocity"]       # at most 5 new ideas, each one is in docs/glossary.md
+needs = ["ch02"]           # chapters that this one builds on
+tracks = { laptop = "required", single_gpu = "required", scale_up = "required", practitioner = "optional" }
+exports = ["flowworld/models/my_topic.py"]
+starts_from = []           # ids of provided models from artifacts/manifest.toml
+real_model_links = ["https://github.com/willisma/SiT/blob/main/models.py"]
+references = ["4. Foundations", "5. Flow matching", "6. Diffusion transformers"]
+last_checked = 2026-12-25
+
+[[runs]]
+config = "smoke.toml"
+hardware = "any laptop"
+result = "chNN-smoke"
+
+[[runs]]
+config = "laptop.toml"
+hardware = "reference laptop"
+result = "chNN-laptop"

@@ -1,0 +1,8 @@
+[[failures]]
+id = "chNN-TODO(short name)"
+title = "TODO(name of the bug)"
+bug = "TODO(the one wrong line)"
+looks_like = { text = "TODO(what the reader sees)", preview = "media/preview.png" }
+loss_looks = "normal"      # normal, high, or explodes
+caught_by = "TODO(test or score)"
+fix = "TODO(one or two sentences)"

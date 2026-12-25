@@ -26,7 +26,7 @@ chapters/chNN_slug/
 
 1. Title, then **In one sentence** (at most 30 words) and **Everyday analogy** (at most 3 sentences)
 2. **What you will make**: preview media, plus one diagram in the shared color code
-3. **At a glance**: goals, needed chapters, reading time, and time, memory, and cost per run
+3. **At a glance**: goals, needed chapters, reading time, last-checked date, and time, memory, and cost per run. Then **How to use this page** and a short plan of the sections
 4. **Concept sections** (at most 5 new ideas). Each one: picture and plain words → tiny example by hand → simple code → test → efficient version if any → measured comparison
 5. **Break it on purpose**: predict, run the bug, look at the result, detect it, fix it
 6. **Common problems**: at least 3 rows of symptom, cause, fix
@@ -45,6 +45,15 @@ Every runnable cell is followed by an **Expected output** block.
 | `export=flowworld/<path>.py` | The cell is written into that library module |
 | `compare=chNN:<Name>` | The page shows a "What changed" box: a line diff against that earlier class or function (FR-011) |
 | `skip-smoke` | The cell is skipped in automatic runs |
+
+## Marks that the build fills in
+
+| Mark | Becomes |
+|---|---|
+| `{{result:ID.METRIC}}` | the measured range with a link, or "not yet measured" |
+| `{{reading_minutes}}` | the reading time, rounded up to 5 minutes |
+| `{{last_checked}}` | the date in `chapter.toml` |
+| `{{quiz}}` | the questions of `quiz.toml`, with folded answers |
 
 ## Rules checked automatically
 

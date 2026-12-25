@@ -120,8 +120,8 @@ Trial code stays in `trials/` and never moves into chapters unchanged. Run these
 - [X] T037 [US1] Build `chapters/ch02_flow_points/main.py` and `configs/`: noise-to-data paths, velocity prediction, training times, Euler steps, and the link to diffusion. Export `flowworld/flow/paths.py`, `flowworld/models/point_mlp.py`, and `flowworld/train/loop.py` (FR-009, FR-035)
 - [X] T038 [US1] Write the remaining parts of `chapters/ch02_flow_points/`: animations of moving points, formulas in words, numbers, and code (FR-017, FR-020), quiz, exercises, and links. Planned bug: flip the sign of the velocity
 - [ ] T039 [US1] Run `chapters/ch02_flow_points/configs/laptop.toml` with 3 seeds, save `results/ch02-laptop.json`, and set the chapter to `ready`
-- [ ] T040 [US1] OWNER: review and approve the pilot in `chapters/ch02_flow_points/README.md`. No other chapter starts before this (FR-057). Suggested: ask one beginner to read it first
-- [ ] T041 [US1] Make `templates/chapter/` from the approved pilot, and confirm that a filled copy passes `tools/check_chapters.py` (FR-056)
+- [X] T040 [US1] OWNER: review and approve the pilot in `chapters/ch02_flow_points/README.md`. No other chapter starts before this (FR-057). Suggested: ask one beginner to read it first. **Approved by the owner on 2026-12-25**, on the condition that it is good, clear, well structured, and easy to understand. A review against this condition then added a reading time, a plan, instructions, a picture of crossing paths, and folded quiz answers. No beginner has read it yet
+- [X] T041 [US1] Make `templates/chapter/` from the approved pilot, and confirm that a filled copy passes `tools/check_chapters.py` (FR-056)
 
 ### Chapters 01 and 03 to 06
 

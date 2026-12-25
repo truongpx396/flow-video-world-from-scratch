@@ -99,3 +99,11 @@ def test_a_file_may_import_only_from_chapters_it_needs(chapter, course, edit):
     edit(new / "chapter.toml", 'needs = ["ch02"]', "needs = []")
     with pytest.raises(build.BuildError, match="ch02"):
         build.render_all(course)
+
+
+def test_reading_time_date_and_folded_quiz_are_filled_in(chapter):
+    page = (chapter / "README.md").read_text(encoding="utf-8")
+    assert "in 5 minutes, checked on 2026-12-25" in page
+    assert "**Question 1.** What is 4 doubled?\n\n- A. 6\n- B. 8\n- C. 16\n" in page
+    assert "<summary>Show the answer</summary>\n\n**B.** 4 + 4 = 8." in page
+    assert "{{" not in page

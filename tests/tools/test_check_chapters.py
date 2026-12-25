@@ -84,6 +84,8 @@ LONG = "This sentence goes on " + "and on " * 20 + "until nobody remembers how i
         ("By hand: 3 + 3 = 6.", "By hand: 3 + 3 = 6. TODO(write more)", "TODO"),
         ("print(double(3))", 'print(double(3), "#123456")', "#123456"),
         ("print(double(3))", "\n".join(f"a{i} = {i}" for i in range(41)), "40 lines"),
+        ("{{quiz}}", "The questions are in a file.", "{{quiz}}"),
+        ("{{last_checked}}", "today", "{{last_checked}}"),
         ("By hand:", "[Sound](media/a.wav). By hand:", "a.wav"),
     ],
 )
@@ -137,6 +139,7 @@ def test_a_broken_record_is_found(course, chapter, edit, old, new, named):
         ("failures.toml", 'loss_looks = "normal"', 'loss_looks = "odd"', "loss_looks"),
         ("failures.toml", 'fix = "Add the number to itself."', "", "fix"),
         ("failures.toml", 'preview = "media/preview.png"', 'preview = "media/no.png"', "no.png"),
+        ("quiz.toml", '"4 + 4 = 8."', '"TODO"', "TODO in quiz.toml"),
         ("exercises.py", "(stretch)", "(hard)", "stretch"),
     ],
 )

@@ -12,7 +12,7 @@
 
 Every dot starts at a random place. The model has never seen these starting places. It only learned which way to push.
 
-This is the engine inside modern video models. A video is just a point with many more numbers. If you understand the dots, you understand the core of the whole course.
+This is the engine inside many modern video models. A video is just a point with many more numbers. If you understand the dots, you understand the core of the whole course.
 
 ![Diagram: an orange circle marked noise, t = 0, and a blue square marked data, t = 1, joined by a straight line. On the line sits a point x_t at t = 0.25. A pink arrow marked velocity points along the line to the data](media/path.png)
 
@@ -20,14 +20,26 @@ This is the engine inside modern video models. A video is just a point with many
 
 | | |
 |---|---|
+| **Reading time** | about 30 minutes |
 | **You will learn to** | mix noise and data, train a model to predict velocity, turn noise into new points, and spot a flipped sign |
 | **You need** | basic Python, and the ideas of a tensor, a loss, and a training step (chapter 01) |
 | **You do not need** | a graphics card. Every step on this page runs on the processor |
+| **Last checked** | 2026-12-25 |
 
-| Run | What for | Minutes | Memory of the whole computer | Cost |
+| Run | What for | Minutes | Memory of the whole computer, in GB | Cost |
 |---|---|---|---|---|
-| `configs/smoke.toml` | shows that everything works | not yet measured | not yet measured GB | none |
-| `configs/laptop.toml` | the animation above | not yet measured | not yet measured GB | none |
+| `configs/smoke.toml` | shows that everything works | not yet measured | not yet measured | none |
+| `configs/laptop.toml` | the animation above | not yet measured | not yet measured | none |
+
+**How to use this page.** Read it from top to bottom, and run each piece of code yourself. This command opens the page as a notebook in your browser. The first time, it downloads the notebook program:
+
+```bash
+uv run --with jupyterlab jupyter lab chapters/ch02_flow_points/main.ipynb
+```
+
+Click on a cell and press Shift + Enter to run it. Your output should look like the **Expected output** below it.
+
+**The plan.** First we make the data (1). Then come the three ideas: a path (2), a game that teaches the arrows (3), and small steps along the arrows (6). In between, we build and train the model (4 and 5). At the end, we compare with diffusion (7) and do a longer run (8).
 
 ## 1. The data: a face made of dots
 
@@ -50,7 +62,9 @@ from PIL import Image
 COLORS = {"noise": "#E69F00", "data": "#0072B2", "model": "#009E73", "bug": "#A32A00"}
 ```
 
-Now the face. For each dot we choose a part: 60% of the dots go to the outline, 20% to the mouth, and 20% to the eyes. A tiny shake (`jitter`) makes the lines a little thick, like a real pencil.
+Now the face. **You do not need to understand this function.** It only draws our examples, with a bit of school geometry. All you need to know is what comes out: `count` random dots, two numbers each.
+
+For each dot we choose a part: 60% of the dots go to the outline, 20% to the mouth, and 20% to the eyes. A tiny shake (`jitter`) makes the lines a little thick, like a real pencil.
 
 ```python
 def face_points(count, jitter=0.03, generator=None):
@@ -70,8 +84,11 @@ def face_points(count, jitter=0.03, generator=None):
 
     clean = torch.where(part < 0.6, outline, torch.where(part < 0.8, mouth, eyes))
     return clean + jitter * torch.randn(count, 2, generator=generator)
+```
 
+One more helper: `draw` shows sets of dots side by side. You can skip its details too.
 
+```python
 def draw(pictures):
     """Draw sets of dots side by side. `pictures` is {title: (dots, kind)}."""
     figure, axes = plt.subplots(1, len(pictures), figsize=(3 * len(pictures), 3.3), squeeze=False)
@@ -82,7 +99,7 @@ def draw(pictures):
     return figure
 ```
 
-Let us draw the face next to the noise that we start from. **Noise** is random numbers without any pattern. Here it is a round cloud around the center.
+Now look at the face, next to the noise that we start from. **Noise** is random numbers without any pattern. Here it is a round cloud around the center.
 
 ```python
 torch.manual_seed(0)
@@ -157,6 +174,8 @@ end of the path: 6.0
 4. Compare its answer with the true velocity.
 
 This game is called **flow matching**. There is one catch, and it is the most important thing in this chapter: **many paths cross at the same place.** One goes to the left eye, another to the mouth. The model sees only the place, so it cannot know which path you are on. Its best answer is the **average** of all arrows that pass there.
+
+![Diagram: two straight paths from orange noise dots cross at one point. One goes up to a blue square marked eye, the other goes down to a blue square marked mouth. At the crossing, two thin pink arrows follow the two paths. A thick green arrow between them is marked: the model's answer, the average](media/crossing.png)
 
 **By hand.** There is one noise dot at 0, and two data dots, at 2 and at 6. At the start, the true arrow is 2 half of the time and 6 the other half. The model must give one answer. We score it with the average squared mistake:
 
@@ -248,7 +267,8 @@ class PointMLP(nn.Module):
 ```python
 torch.manual_seed(0)
 model = PointMLP()
-x_t, velocity = mix(torch.randn(8, 2), torch.randn(8, 2), t := torch.rand(8))
+t = torch.rand(8)
+x_t, velocity = mix(data=torch.randn(8, 2), noise=torch.randn(8, 2), t=t)
 print("numbers in:", model.layers[0].in_features)
 print("arrows out:", list(model(x_t, t).shape))
 
@@ -273,7 +293,7 @@ Here the loss does go to 0. These 8 paths never change, so there is nothing to a
 
 ## 5. Train it on the face
 
-Now the real training. The loop is the one you know: get a batch, measure the loss, change the model a little. Only the loss is new. This takes a few seconds.
+Now the real training. The loop is the one you know: get a batch, measure the loss, change the model a little. Only the loss is new. In the last fifth of the training, we make the learning rate smaller and smaller, so that the model settles down. This takes a few seconds.
 
 ```python
 def quick_train(loss_function, steps=2000, seed=0):
@@ -303,7 +323,9 @@ loss at the start: 1.7
 loss at the end:   1.3
 ```
 
-The loss fell, but it is far from 0. Is that a bad model? You know the answer from section 3: the paths cross, so no model can reach 0. To judge the model, we must look at what it makes.
+The loss fell, but it is far from 0. Is that a bad model? You know the answer from section 3: the paths cross, so no model can reach 0. To judge the model, we must look at what it makes. That is the next section.
+
+**Try it:** do the waves really help? Change `PointMLP()` to `PointMLP(speeds=())` in this cell, and run it and the cells of section 6 again. Then change it back.
 
 ## 6. Euler steps: follow the arrows
 
@@ -394,7 +416,7 @@ The laptop run trains a larger model for longer. These are its measured scores, 
 | 20 | not yet measured |
 | 100 | not yet measured |
 
-More steps cost more time, because the model runs once per step. For a video model, this is the main cost. Chapter 14 shows how to get good results with very few steps.
+More steps cost more time, because the model runs once per step. With a large video model, this adds up quickly. Chapter 14 shows how to get good results with very few steps.
 
 ## 7. And diffusion?
 
@@ -412,28 +434,32 @@ If you know the noise, you also know the data and the velocity. So one answer ca
 1. Remove the noise: 2.2 − 0.6 × 1 = 1.6. Divide by `keep`: 1.6 / 0.8 = 2. That is the data.
 2. The velocity is data − noise = 2 − 1 = 1.
 3. The share of data in the mix is our flow time: 0.8 / (0.8 + 0.6), which is about 0.57.
+4. Our weights must add up to 1, but 0.8 + 0.6 = 1.4. So our point is the mix divided by 1.4: 2.2 / 1.4, which is about 1.57. The check: 0.43 × 1 + 0.57 × 2 = 1.57.
 
 ```python
 def from_diffusion(mixed, noise, keep, add):
-    """Turn a diffusion model's answer (the noise) into our velocity and flow time."""
+    """Turn a diffusion model's answer (the noise) into our point, velocity, and flow time."""
     data = (mixed - add * noise) / keep
-    return data - noise, keep / (keep + add)
+    total = keep + add
+    return mixed / total, data - noise, keep / total
 ```
 
 Let us check it with the numbers from above.
 
 ```python
-velocity, t = from_diffusion(2.2, noise=1.0, keep=0.8, add=0.6)
-print(f"velocity {velocity:.1f} at flow time {t:.2f}")
+x_t, velocity, t = from_diffusion(2.2, noise=1.0, keep=0.8, add=0.6)
+print(f"point {x_t:.2f}, velocity {velocity:.1f}, flow time {t:.2f}")
 ```
 
-**Expected output:** `velocity 1.0 at flow time 0.57`
+**Expected output:** `point 1.57, velocity 1.0, flow time 0.57`
 
 So this is mostly a change of names and scale. We use flow matching because its path is a straight line and its formulas are shorter. To read code from other projects, use the table in [conventions](../../docs/conventions.md#reading-other-code). Some projects run the time backwards.
 
 ## 8. A loop for real runs
 
-The short loop from section 5 is fine for a few seconds. A long run needs more: it should say what it will cost, save its progress, and show samples on the way. Our `Run` class does the saving. The loop below is the same five lines, and later chapters use it again.
+There are no new ideas in this section, so you may read it quickly.
+
+The short loop from section 5 is fine for a few seconds. A long run needs more: it should say what it will cost, save its progress, and show samples on the way. Our `Run` class does the saving. Inside `train` you will find the same loop as before, and later chapters use it again.
 
 ```python
 import torch
@@ -596,7 +622,7 @@ The open project SiT makes pictures with the same method. Its file [path.py](htt
 
 ## Scale-up path
 
-- **10 times larger:** a graphics chip starts to help. For our tiny model, moving the data there can cost more time than it saves, so measure first.
+- **10 times larger:** a graphics chip becomes important. Compare for yourself: run `laptop.toml` once with `--device cpu` at the end, and once without it.
 - **100 times larger:** dots become pictures and videos. `mix`, `flow_loss`, and `sample` stay the same. The model changes, because it must understand how pixels belong together. Chapters 03 to 05 do this step by step.
 
 ## Recap
@@ -609,7 +635,59 @@ The open project SiT makes pictures with the same method. Its file [path.py](htt
 
 ## Check yourself
 
-Answer the questions in [quiz.toml](quiz.toml) before you read the answers there.
+Think of your answer first, then open the solution.
+
+**Question 1.** The noise is 1, the data is 5, and t is 0.75. Where is the point on the path?
+
+- A. 2
+- B. 3
+- C. 4
+
+<details>
+<summary>Show the answer</summary>
+
+**C.** 0.25 × 1 + 0.75 × 5 = 4. At t = 0.75 we are close to the data.
+
+</details>
+
+**Question 2.** Your loss stops falling at 1.3. What should you do first?
+
+- A. Look at samples, because the loss does not reach 0 here
+- B. Raise the learning rate until the loss is 0
+- C. Give up, because the model is broken
+
+<details>
+<summary>Show the answer</summary>
+
+**A.** Paths cross, so even a perfect model has a loss above 0. Samples and scores show if the model is good.
+
+</details>
+
+**Question 3.** Why does a single Euler step put all dots in the middle of the face?
+
+- A. The model has too few layers
+- B. At t = 0 the model can only give the average arrow, and it leads to the center
+- C. The noise is too strong
+
+<details>
+<summary>Show the answer</summary>
+
+**B.** From pure noise, every part of the face is still possible. The average of all these arrows leads to the center. Later steps know more.
+
+</details>
+
+**Question 4.** Your dots fly apart, but the loss looks normal. What is the most likely bug?
+
+- A. The batch is too small
+- B. Too many Euler steps
+- C. The sign of the velocity is flipped
+
+<details>
+<summary>Show the answer</summary>
+
+**C.** The model learned `noise - data` very well, so the loss is normal. But following these arrows leads away from the data.
+
+</details>
 
 ## Exercises
 

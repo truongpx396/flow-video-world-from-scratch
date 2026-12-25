@@ -99,9 +99,11 @@ def test_scores_know_real_points_from_noise_and_from_a_missing_part():
 
 
 def test_diffusion_answer_becomes_our_velocity():
-    velocity, t = CHAPTER["from_diffusion"](2.2, noise=1.0, keep=0.8, add=0.6)
+    x_t, velocity, t = CHAPTER["from_diffusion"](2.2, noise=1.0, keep=0.8, add=0.6)
+    assert x_t == pytest.approx(2.2 / 1.4)
     assert velocity == pytest.approx(1.0)
     assert t == pytest.approx(0.8 / 1.4)
     data, noise = torch.randn(9), torch.randn(9)
-    got, t = CHAPTER["from_diffusion"](0.28 * data + 0.96 * noise, noise, 0.28, 0.96)
-    assert torch.allclose(got, data - noise, atol=1e-5)
+    x_t, got, t = CHAPTER["from_diffusion"](0.28 * data + 0.96 * noise, noise, 0.28, 0.96)
+    ours, velocity = mix(data, noise, torch.full((9,), t))  # the same point on our own path
+    assert torch.allclose(x_t, ours, atol=1e-5) and torch.allclose(got, velocity, atol=1e-5)

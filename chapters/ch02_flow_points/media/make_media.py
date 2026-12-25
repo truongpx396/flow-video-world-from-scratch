@@ -1,7 +1,7 @@
 """Make all pictures of this chapter from its own code.
 
-Run: python chapters/ch02_flow_points/media/make_media.py MOVIE
-MOVIE is `samples/movie.gif` of a run with laptop.toml and seed 0.
+Run: python chapters/ch02_flow_points/media/make_media.py [MOVIE]
+MOVIE is `samples/movie.gif` of a run with laptop.toml and seed 0. It becomes preview.gif.
 """
 
 import shutil
@@ -38,6 +38,28 @@ def path_diagram():
     plt.close(figure)
 
 
+def crossing_diagram():
+    """Two paths cross. The model sees only the place, so it learns the average arrow."""
+    figure, axis = plt.subplots(figsize=(7, 3.6))
+    for start, end, name in (((0, 0), (6, 3), "eye"), ((0, 3), (6, 0), "mouth")):
+        axis.plot(*zip(start, end, strict=True), color=TEXT, linewidth=1, linestyle=":")
+        axis.scatter(*start, s=220, color=NOISE, marker="o", zorder=3)
+        axis.scatter(*end, s=220, color=DATA, marker="s", zorder=3)
+        axis.text(start[0] - 0.3, start[1], "noise", ha="right", va="center", color=TEXT)
+        axis.text(end[0] + 0.3, end[1], name, ha="left", va="center", color=TEXT)
+    tips = (((4.9, 2.45), ARROW, 2), ((4.9, 0.55), ARROW, 2), ((4.9, 1.5), MODEL, 5))
+    for tip, color, width in tips:
+        arrow = {"arrowstyle": "-|>", "color": color, "linewidth": width, "mutation_scale": 18}
+        axis.annotate("", xy=tip, xytext=(3, 1.5), arrowprops=arrow)
+    axis.scatter([3], [1.5], s=110, color=TEXT, marker="D", zorder=4)
+    axis.text(3, 1.95, "same place,\nsame time", ha="center", va="bottom", color=TEXT)
+    axis.text(5.05, 1.5, "the model's answer:\nthe average", ha="left", va="center", color=TEXT)
+    axis.set(xlim=(-1, 7.4), ylim=(-0.4, 3.4))
+    axis.axis("off")
+    figure.savefig(MEDIA / "crossing.png", dpi=110, bbox_inches="tight")
+    plt.close(figure)
+
+
 def field_movie(model, sample, steps=20):
     """The model's arrows on a grid, and dots that follow them."""
     line = torch.linspace(-2.6, 2.6, 14)
@@ -65,12 +87,14 @@ def field_movie(model, sample, steps=20):
 
 
 def main():
-    shutil.copy(sys.argv[1], MEDIA / "preview.gif")
+    if len(sys.argv) > 1:
+        shutil.copy(sys.argv[1], MEDIA / "preview.gif")
     names = iter(("data", "steps", "backwards"))  # in the order of the page
     _, page = run_page(
         MEDIA.parent / "main.py", lambda figure: figure.savefig(MEDIA / f"{next(names)}.png")
     )
     path_diagram()
+    crossing_diagram()
     field_movie(page["model"], page["sample"])
 
 

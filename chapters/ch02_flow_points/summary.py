@@ -114,9 +114,10 @@ def score_points(dots, near=0.1):
 
 
 def from_diffusion(mixed, noise, keep, add):
-    """Turn a diffusion model's answer (the noise) into our velocity and flow time."""
+    """Turn a diffusion model's answer (the noise) into our point, velocity, and flow time."""
     data = (mixed - add * noise) / keep
-    return data - noise, keep / (keep + add)
+    total = keep + add
+    return mixed / total, data - noise, keep / total
 
 
 import torch
