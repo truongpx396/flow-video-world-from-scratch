@@ -1,0 +1,64 @@
+# The five commands under "Every change" in specs/001-video-world-curriculum/quickstart.md.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # Actions are pinned to exact commits, so a moved tag cannot change what runs here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+
+      - name: Install exactly what uv.lock lists
+        run: uv sync --locked
+
+      - name: Code style
+        run: uv run ruff check .
+
+      # These tools arrive in Phase 2. Until then, each step says that it was skipped.
+      - name: Generated files match their sources
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -f tools/build_chapters.py ]; then uv run python tools/build_chapters.py --check
+          else echo "::notice::Skipped: tools/build_chapters.py does not exist yet"; fi
+
+      - name: Targets, gallery, and ledger match results
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -f tools/build_reference.py ]; then uv run python tools/build_reference.py --check
+          else echo "::notice::Skipped: tools/build_reference.py does not exist yet"; fi
+
+      - name: Chapter parts, readability, links, licenses
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -f tools/check_chapters.py ]; then uv run python tools/check_chapters.py
+          else echo "::notice::Skipped: tools/check_chapters.py does not exist yet"; fi
+
+      - name: Tests
+        if: ${{ !cancelled() }}
+        run: uv run pytest -m "not gpu and not network"

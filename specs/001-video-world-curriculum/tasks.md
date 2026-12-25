@@ -43,11 +43,11 @@ Every release task also confirms SC-010 to SC-014: all chapter parts, quick runs
 
 **Purpose**: an installable, empty project that passes its own checks.
 
-- [ ] T001 Install `uv` if missing (it was not on the reference laptop on 2026-12-24), then create `pyproject.toml` (Python 3.12, package and command `flowworld`, core packages from plan.md Technical Context, a `dev` group with pytest, Ruff, and Jupytext) and commit `uv.lock`
-- [ ] T002 [P] Create the slice 1 folders from plan.md Project Structure with short `__init__.py` files in `flowworld/core/`, `flowworld/world/`, `flowworld/cli/`, `flowworld/flow/`, `flowworld/models/`, and `flowworld/train/`
-- [ ] T003 [P] Configure Ruff and the pytest markers `gpu`, `network`, and `slow` in `pyproject.toml` and `tests/conftest.py`. Fix all random seeds in `tests/conftest.py`. Use pytest's `importlib` mode, because chapters share test file names
-- [ ] T004 [P] Add `LICENSE-text` (CC BY 4.0 for text and images), `NOTICE` (credit for tools adapted from Omni-from-Scratch, Apache-2.0), and `CHANGELOG.md` (FR-061, FR-063)
-- [ ] T005 Add `.github/workflows/checks.yml`: run the five commands under "Every change" in quickstart.md on Linux, macOS, and Windows for each change. Skip a command whose tool does not exist yet, and say so in the log (FR-055, SC-011)
+- [X] T001 Install `uv` if missing (it was not on the reference laptop on 2026-12-24), then create `pyproject.toml` (Python 3.12, package and command `flowworld`, core packages from plan.md Technical Context, a `dev` group with pytest, Ruff, and Jupytext) and commit `uv.lock`
+- [X] T002 [P] Create the slice 1 folders from plan.md Project Structure with short `__init__.py` files in `flowworld/core/`, `flowworld/world/`, `flowworld/cli/`, `flowworld/flow/`, `flowworld/models/`, and `flowworld/train/`
+- [X] T003 [P] Configure Ruff and the pytest markers `gpu`, `network`, and `slow` in `pyproject.toml` and `tests/conftest.py`. Fix all random seeds in `tests/conftest.py`. Use pytest's `importlib` mode, because chapters share test file names
+- [X] T004 [P] Add `LICENSE-text` (CC BY 4.0 for text and images), `NOTICE` (credit for tools adapted from Omni-from-Scratch, Apache-2.0), and `CHANGELOG.md` (FR-061, FR-063)
+- [X] T005 Add `.github/workflows/checks.yml`: run the five commands under "Every change" in quickstart.md on Linux, macOS, and Windows for each change. Skip a command whose tool does not exist yet, and say so in the log (FR-055, SC-011)
 
 **Checkpoint**: `uv sync` and `uv run pytest` work on a clean copy.
 
