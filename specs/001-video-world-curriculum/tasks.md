@@ -227,24 +227,24 @@ Trial code stays in `trials/` and never moves into chapters unchanged. Run these
 **Independent test**: starting from a provided model, quickstart.md checks 10 and 11 pass, and the `action` and `memory` scores are reported.
 
 - [ ] T115 [US3] OWNER: review the slice 2 feedback in `docs/feedback_log.md`, and fix earlier chapters first (FR-057)
-- [ ] T116 [P] [US3] Write failing tests in `tests/world/test_hiding.py` and `tests/world/test_actions.py`: true hidden fractions, and exact response to each action
-- [ ] T117 [US3] Add the `hiding` and `actions` features (levels 3 and 4) to `flowworld/world/clip.py`, and the `action`, `memory`, and `drift` scores to `flowworld/world/scores.py`, each tested on real and broken clips (FR-023, FR-025)
+- [X] T116 [P] [US3] Write failing tests in `tests/world/test_hiding.py` and `tests/world/test_actions.py`: true hidden fractions, and exact response to each action
+- [X] T117 [US3] Add the `hiding` and `actions` features (levels 3 and 4) to `flowworld/world/clip.py`, and the `action`, `memory`, and `drift` scores to `flowworld/world/scores.py`, each tested on real and broken clips (FR-023, FR-025)
 - [ ] T118 [US3] Run the full pass of trial T4 in `trials/t04_actions/`, including the bar for `memory`
 - [ ] T119 [US3] Run the full pass of trial T5 in `trials/t05_few_steps/`, and choose the default few-step method
 - [ ] T120 [US3] OWNER: review T4 and T5, and correct `specs/001-video-world-curriculum/spec.md` openly if a target was missed. Record the default method in `research.md` D7 (FR-060)
-- [ ] T121 [P] [US3] Write failing tests in `chapters/ch11_causal/tests/`: changing a later frame never changes an earlier one, cached and uncached outputs agree, and one batch can be memorized
-- [ ] T122 [US3] Build `chapters/ch11_causal/main.py` and `configs/`: masking the time layers, step-by-step generation, and a cache of past work. Export `flowworld/models/causal_dit.py` and `flowworld/flow/rollout.py` (FR-040)
-- [ ] T123 [US3] Write the remaining parts of `chapters/ch11_causal/`. Planned bug: a mask shifted by one frame, which gives a great loss and a broken world
+- [X] T121 [P] [US3] Write failing tests in `chapters/ch11_causal/tests/`: changing a later frame never changes an earlier one, cached and uncached outputs agree, and one batch can be memorized
+- [X] T122 [US3] Build `chapters/ch11_causal/main.py` and `configs/`: masking the time layers, step-by-step generation, and a cache of past work. Export `flowworld/models/causal_dit.py` and `flowworld/flow/rollout.py` (FR-040)
+- [X] T123 [US3] Write the remaining parts of `chapters/ch11_causal/`. Planned bug: a mask shifted by one frame, which gives a great loss and a broken world
 - [ ] T124 [US3] Run `chapters/ch11_causal/configs/laptop.toml` with 3 seeds, save `results/ch11-laptop.json` and the model, and set the chapter to `ready`
-- [ ] T125 [P] [US3] Write failing tests in `chapters/ch12_actions/tests/`: no future leak from actions or noise levels, each frame can have its own noise level, and one batch can be memorized
-- [ ] T126 [US3] Build `chapters/ch12_actions/main.py` and `configs/`: action inputs and a separate noise level per frame. Export `flowworld/models/actions.py` and `flowworld/train/diffusion_forcing.py` (FR-039, FR-040)
-- [ ] T127 [US3] Write the remaining parts of `chapters/ch12_actions/`, milestone 3. Planned bug: actions shifted by one frame
+- [X] T125 [P] [US3] Write failing tests in `chapters/ch12_actions/tests/`: no future leak from actions or noise levels, each frame can have its own noise level, and one batch can be memorized
+- [X] T126 [US3] Build `chapters/ch12_actions/main.py` and `configs/`: action inputs and a separate noise level per frame. Export `flowworld/models/actions.py` and `flowworld/train/diffusion_forcing.py` (FR-039, FR-040)
+- [X] T127 [US3] Write the remaining parts of `chapters/ch12_actions/`, milestone 3. Planned bug: actions shifted by one frame
 - [ ] T128 [US3] Run `chapters/ch12_actions/configs/laptop.toml` with 3 seeds, up to 10 hours each. Save `results/ch12-laptop.json` and the model, and set the chapter to `ready`
-- [ ] T129 [P] [US3] Write failing tests in `chapters/ch13_long_worlds/tests/`: no future leak during self-rollout, the memory window has a fixed size, and one batch can be memorized
-- [ ] T130 [US3] Build `chapters/ch13_long_worlds/main.py` and `configs/`: why errors build up, training on the model's own outputs, and memory for hidden objects. Export `flowworld/train/self_rollout.py` and `flowworld/models/memory.py` (FR-040)
-- [ ] T131 [US3] Write the remaining parts of `chapters/ch13_long_worlds/`, with a chart of quality over time for each method. Planned bug: training only on true past frames
+- [X] T129 [P] [US3] Write failing tests in `chapters/ch13_long_worlds/tests/`: no future leak during self-rollout, the memory window has a fixed size, and one batch can be memorized
+- [X] T130 [US3] Build `chapters/ch13_long_worlds/main.py` and `configs/`: why errors build up, training on the model's own outputs, and memory for hidden objects. Export `flowworld/train/self_rollout.py` and `flowworld/models/memory.py` (FR-040)
+- [X] T131 [US3] Write the remaining parts of `chapters/ch13_long_worlds/`, with a chart of quality over time for each method. Planned bug: training only on true past frames
 - [ ] T132 [US3] Run `chapters/ch13_long_worlds/configs/laptop.toml` with 3 seeds, save `results/ch13-laptop.json` and the model, and set the chapter to `ready`
-- [ ] T133 [P] [US3] Add the whole-clip or step-by-step guide to `docs/decisions.md`, and "prove that nothing leaks from the future" to `docs/patterns.md` (FR-048, FR-050)
+- [X] T133 [P] [US3] Add the whole-clip or step-by-step guide to `docs/decisions.md`, and "prove that nothing leaks from the future" to `docs/patterns.md` (FR-048, FR-050)
 
 **Checkpoint**: a learner can steer a world and explain why it drifts.
 

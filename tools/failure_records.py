@@ -13,7 +13,7 @@ FAILURE_FIELDS = {
     "caught_by": str,
     "fix": str,
 }
-LOSS_LOOKS = ("normal", "high", "explodes")
+LOSS_LOOKS = ("normal", "high", "explodes", "too good")
 
 
 def check_failures(record: dict, folder: Path) -> list[str]:

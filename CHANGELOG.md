@@ -36,3 +36,6 @@ All notable changes to the course and its library are listed here. The newest ar
 - Decision guides, six more patterns, appendix E (hardware and cost), and appendix H (license guide). Both appendices are drafts.
 - Code for trials T2 and T3. The trials have not been run yet.
 - Fix: the fast attention of chapter 04 was not fast for videos. With 5 dimensions, PyTorch silently uses its slow way. A test now fails if this happens again.
+- Chapters 11 (one frame after the other), 12 (press a button), and 13 (worlds that last), as drafts. They are not measured yet. After a training run, chapter 12 lets you play in the terminal.
+- The Practice World, levels 3 and 4: a wall that hides objects, and a white ball that follows your buttons. New scores: `action`, `memory`, and `drift`.
+- A decision guide (whole clip or step by step?) and a pattern (prove that nothing leaks from the future).

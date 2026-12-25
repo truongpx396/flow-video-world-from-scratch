@@ -146,3 +146,36 @@ Does your result look wrong? Find the picture that looks most like it. Every bug
 - **Caught by:** clips made with an empty prompt: they show garbage instead of random objects
 - **Fix:** Replace about one prompt out of ten with an empty one during training.
 - **Chapter:** 10
+
+## The future leaks into the past
+
+![The given frames are fine, then everything turns into colored noise](../chapters/ch11_causal/media/leaky.png)
+
+- **Looks like:** The given frames are fine, then everything turns into colored noise
+- **Loss:** too good
+- **The bug:** `return self.rule(now, then) & (then <= now)  # the mask is shifted by one frame`
+- **Caught by:** changing one real frame: the noisy frame with the same number must not care
+- **Fix:** Let a noisy frame look only at notes of earlier frames: then < now.
+- **Chapter:** 11
+
+## The buttons are shifted by one frame
+
+![Good videos, but every answer to a button comes one frame late](../chapters/ch12_actions/media/late.png)
+
+- **Looks like:** Good videos, but every answer to a button comes one frame late
+- **Loss:** normal
+- **The bug:** `loss = noisy_past_loss(model, clips, actions)  # led_by(actions) is missing`
+- **Caught by:** comparing the steps with the buttons of one frame earlier: they must not fit better
+- **Fix:** Give each frame the button that was pressed before it: led_by(actions).
+- **Chapter:** 12
+
+## The model has only practiced with perfect pasts
+
+![The first seconds are good, then the world melts or fades away](../chapters/ch13_long_worlds/media/melting.png)
+
+- **Looks like:** The first seconds are good, then the world melts or fades away
+- **Loss:** too good
+- **The bug:** `loss = loss_after(model, clips, clips)  # redraw(model, clips) is missing`
+- **Caught by:** a chart of the quality over time in videos that are much longer than the training clips
+- **Fix:** Train the last part on the model's own past: own_past_loss(model, clips).
+- **Chapter:** 13

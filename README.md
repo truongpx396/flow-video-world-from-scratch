@@ -82,6 +82,9 @@ Laptops without a fast graphics chip can do every quick run. For the longer ones
 | 08 | Train faster | Measure what really helps on your computer | coming |
 | 09 | Clean your data | Turn messy video files into good clips | coming |
 | 10 | Tell the model what to show | Follow a prompt or a starting picture | coming |
+| 11 | One frame after the other | Hide the future, and make videos without an end | coming |
+| 12 | Press a button | Steer a world that your own model draws | coming |
+| 13 | Worlds that last | Slow down the drift, and remember hidden things | coming |
 | 11–14 | World models | Play your generated world live | later |
 | 15–16 | Sound | Make sound that fits the picture | later |
 | 17–20 | Pro | Plan, scale, tune, and ship | later |

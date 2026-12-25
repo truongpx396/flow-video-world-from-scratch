@@ -52,8 +52,8 @@ def test_features_that_are_off_have_empty_values():
 def test_unknown_features_are_errors_and_later_ones_say_so():
     with pytest.raises(ValueError, match="flying"):
         make_clip(0, ["flying"])
-    with pytest.raises(NotImplementedError, match="hiding"):
-        make_clip(0, ["hiding"])
+    with pytest.raises(NotImplementedError, match="sound"):
+        make_clip(0, ["sound"])
 
 
 @pytest.mark.parametrize("size", [32, 64])

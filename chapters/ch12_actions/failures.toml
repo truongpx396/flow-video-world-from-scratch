@@ -1,0 +1,8 @@
+[[failures]]
+id = "ch12-late-buttons"
+title = "The buttons are shifted by one frame"
+bug = "loss = noisy_past_loss(model, clips, actions)  # led_by(actions) is missing"
+looks_like = { text = "Good videos, but every answer to a button comes one frame late", preview = "media/late.png" }
+loss_looks = "normal"
+caught_by = "comparing the steps with the buttons of one frame earlier: they must not fit better"
+fix = "Give each frame the button that was pressed before it: led_by(actions)."

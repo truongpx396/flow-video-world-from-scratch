@@ -1,0 +1,36 @@
+id = "ch12"
+slug = "actions"
+title = "Press a button"
+part = "III"
+slice = 3
+status = "draft"
+milestone = 3
+goals = [
+    "Give each button to the frame that it changes",
+    "Train on noisy pasts, with one flow time for each frame",
+    "Explain why buttons only matter in the early moments",
+    "Play in a world that your own model draws",
+    "Prove that a world follows its buttons",
+]
+ideas = ["action", "early moments", "diffusion forcing"]
+needs = ["ch11"]
+tracks = { laptop = "required", single_gpu = "required", scale_up = "required", practitioner = "required" }
+exports = ["flowworld/models/actions.py", "flowworld/train/diffusion_forcing.py"]
+starts_from = []
+real_model_links = [
+    "https://github.com/kwsong0113/diffusion-forcing-transformer/blob/main/algorithms/dfot/backbones/dit/dit3d.py",
+    "https://github.com/kwsong0113/diffusion-forcing-transformer/blob/main/algorithms/dfot/dfot_video.py",
+    "https://github.com/guandeh17/Self-Forcing/blob/main/utils/scheduler.py",
+]
+references = ["8. Autoregressive video and world models", "5. Flow matching", "12. Data"]
+last_checked = 2026-12-25
+
+[[runs]]
+config = "smoke.toml"
+hardware = "any laptop"
+result = "ch12-smoke"
+
+[[runs]]
+config = "laptop.toml"
+hardware = "reference laptop"
+result = "ch12-laptop"

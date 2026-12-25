@@ -81,3 +81,11 @@ Good habits that save time, money, and frustration. Each one says when **not** t
 - **Where it is used**: the decoder in chapter 07 and `first_guess` in chapter 10.
 - **Measured benefit**: not measured in a full run. In a small test on four pictures, the loss was 0.26 after 40 steps instead of 1.05.
 - **When not to use it**: when you do not know the average of your data. Measure it first, or bring the data to a normal range.
+
+## Prove that nothing leaks from the future
+
+- **Problem**: a model that makes frame after frame can see its own answer in the training, through a mistake in the mask. The loss looks great, and the videos are useless.
+- **Pattern**: change one frame, one button, or the noise of one frame. Compare all answers before and after. No answer for an earlier frame may change, not even in the last digit. Do this without training, for each frame number, and for reading and drawing.
+- **Where it is used**: `test_no_future_leak.py` in the chapters 11, 12, and 13.
+- **Measured benefit**: not measured. But this test found a mistake in our own chapter 11 while we wrote it. The notes of the first frame were thrown away too early.
+- **When not to use it**: for models that draw the whole clip at once. There, looking at later frames is allowed.

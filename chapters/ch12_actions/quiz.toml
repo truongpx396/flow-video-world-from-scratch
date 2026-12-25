@@ -1,0 +1,39 @@
+[[questions]]
+question = "You see frame 7 and press \"left\". Which frame gets this button?"
+options = [
+    "Frame 7",
+    "Frame 8",
+    "All frames from 7 on",
+]
+answer = 2
+explanation = "Frame 7 is finished. Your button changes what comes next."
+
+[[questions]]
+question = "Your world makes beautiful videos, but it ignores the buttons. The loss is good. What is a likely reason?"
+options = [
+    "The model practices the moments close to pure noise too rarely",
+    "The model has too many layers",
+    "The videos are too short",
+]
+answer = 1
+explanation = "The place of the ball is decided early. Later, the model can already see it, and does not need the button."
+
+[[questions]]
+question = "What is special about Diffusion Forcing?"
+options = [
+    "It uses less noise than other methods",
+    "It trains only on finished frames",
+    "Each frame of a clip gets its own flow time",
+]
+answer = 3
+explanation = "So the model sees pasts of every quality, and all frames can be trained at once."
+
+[[questions]]
+question = "A model gets an `action` score of 0.5. Against the buttons of another video, it also gets 0.5. What do you know?"
+options = [
+    "It follows half of the buttons",
+    "It does not follow the buttons at all",
+    "It answers one frame late",
+]
+answer = 2
+explanation = "The right buttons give no better score than wrong ones. So the buttons change nothing."

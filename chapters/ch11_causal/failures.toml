@@ -1,0 +1,8 @@
+[[failures]]
+id = "ch11-future-leaks"
+title = "The future leaks into the past"
+bug = "return self.rule(now, then) & (then <= now)  # the mask is shifted by one frame"
+looks_like = { text = "The given frames are fine, then everything turns into colored noise", preview = "media/leaky.png" }
+loss_looks = "too good"
+caught_by = "changing one real frame: the noisy frame with the same number must not care"
+fix = "Let a noisy frame look only at notes of earlier frames: then < now."

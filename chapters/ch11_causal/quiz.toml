@@ -1,0 +1,39 @@
+[[questions]]
+question = "Why can the model of chapter 05 not run a game?"
+options = [
+    "It is too slow",
+    "It draws all frames at once, but the later ones depend on buttons that nobody has pressed yet",
+    "It cannot draw more than one object",
+]
+answer = 2
+explanation = "Speed can be improved. But frames from the future cannot be used before they exist."
+
+[[questions]]
+question = "The window is 3 frames. At which frames may frame 7 look?"
+options = [
+    "5, 6, and 7",
+    "7, 8, and 9",
+    "All frames from 0 to 7",
+]
+answer = 1
+explanation = "Only at itself and at earlier frames, and not further back than the window."
+
+[[questions]]
+question = "Your new world model has a loss that is ten times lower than usual. What do you do first?"
+options = [
+    "Celebrate, and train longer",
+    "Make the learning rate smaller",
+    "Change one real frame, and check that no answer about this frame or an earlier one changes",
+]
+answer = 3
+explanation = "A loss that is too good often means that the model can see its own answer."
+
+[[questions]]
+question = "Why do we never write notes about a noisy frame?"
+options = [
+    "Noisy frames need more memory",
+    "The notes must describe the finished frame. Later frames will build on them",
+    "Noise has no keys and values",
+]
+answer = 2
+explanation = "Notes from a half-finished frame would tell all later frames something wrong."
