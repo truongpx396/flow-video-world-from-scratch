@@ -24,5 +24,6 @@ All notable changes to the course and its library are listed here. The newest ar
 - Fix: the model of the trials starts with small label and action numbers. Before, it learned almost nothing in its first steps.
 - Trials can pause and continue in another session, with the same result as without a pause.
 - Chapters 01 (just enough deep learning), 03 (from points to pictures), 04 (the transformer), 05 (from pictures to video), and 06 (measuring), as drafts. They are not measured yet.
+- Fix: the page of chapter 06 promised exact numbers that differ between computers. It now checks statements that hold everywhere.
 - `flowworld/world/batches.py`: labeled batches of pictures and clips, and a way to save them as an animation. New scores in `flowworld/world/scores.py`: does a picture or clip show what was asked for?
 - `notebooks/cloud_start.ipynb` and `tools/cloud.py`: run the trials, chapter 02, or the tests on a free cloud GPU, and keep the results.

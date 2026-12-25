@@ -275,7 +275,8 @@ from flowworld.train.evaluate import ClipReader, feature_distance
 torch.manual_seed(0)
 reader = ClipReader()
 optimizer = torch.optim.AdamW(reader.parameters(), lr=5e-3)
-for _ in range(400):
+for step in range(400):
+    optimizer.param_groups[0]["lr"] = 5e-3 * min(1, 3 * (1 - step / 400))  # calm end
     loss = reader_loss(reader, batch=16)
     optimizer.zero_grad()
     loss.backward()
@@ -284,14 +285,12 @@ for _ in range(400):
 test_clips, test_labels = known_clips(each=40, first_seed=10_000)
 with torch.no_grad():
     right = (reader(test_clips).argmax(dim=1) == test_labels).float().mean().item()
-print(f"right names: {right:.1f}")
+print("much better than guessing:", right > 0.4)
 ```
 
-**Expected output:** your number may differ a little.
+**Expected output:** `much better than guessing: True`
 
-```text
-right names: 0.8
-```
+Print `right` to see your own share of right names. It changes a lot from computer to computer, because the training is so short.
 
 **Two blind spots.** Now we use the score, and find two problems that also exist in the large version.
 
@@ -323,20 +322,20 @@ A distance has no natural unit. So we compare it with something that is clearly 
 
 ```python
 spots = blind_spots(reader, test_clips)
-print("fading clips:                  1.00")
-print(f"real clips, 240 in each crowd: {spots['real']:.2f}")
-print(f"real clips, 24 in each crowd:  {spots['real_few']:.2f}")
-print(f"frozen clips:                  {spots['frozen']:.2f}")
+print("240 real clips get a small distance:  ", spots["real"] < 0.1)
+print("24 real clips look worse than 240:    ", spots["real_few"] > spots["real"])
+print("frozen clips look better than 24 real:", spots["frozen"] < spots["real_few"])
 ```
 
-**Expected output:** your numbers may differ a little.
+**Expected output:**
 
 ```text
-fading clips:                  1.00
-real clips, 240 in each crowd: 0.04
-real clips, 24 in each crowd:  0.20
-frozen clips:                  0.11
+240 real clips get a small distance:   True
+24 real clips look worse than 240:     True
+frozen clips look better than 24 real: True
 ```
+
+The numbers themselves depend on your computer. Print `spots` to see yours.
 
 1. **Few clips make every model look worse.** Even real clips do not get 0, and with fewer clips the distance is larger. So never compare two distances that were measured with a different number of clips.
 2. **It sees only what its network has learned.** Our network names objects, and a frozen red ball is still a red ball. So the frozen clips get a small distance. It is even smaller than the one of 24 real clips! Large networks have the same kind of weakness: they often care more about how single frames look than about motion.
