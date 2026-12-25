@@ -14,6 +14,28 @@ uv run python trials/t06_sound/run.py --minutes 15
 
 Run them one at a time, plugged in, with other programs closed. Each one stops early when it meets its bar, and stops when the battery falls below 50%. `--minutes 0.3` is a quick test that everything works.
 
+## Pause and continue
+
+Add `--resume` to continue a run. The same command also starts it when nothing is saved yet:
+
+```bash
+uv run python trials/t01_base_video/run.py --attention split --minutes 600 --resume
+```
+
+- A run is saved about every 5 minutes. After a pause it continues as if it had never stopped.
+- `--session-minutes 120` pauses after two hours. `--minutes` stays the total over all sessions.
+- Without `--resume`, the earlier run is kept under another name, such as `t04-early-old-1`.
+- `summary.json` in the run's folder holds the scores, steps, minutes, and the name of the chip.
+
+## On a free cloud GPU
+
+[cloud_start.ipynb](../notebooks/cloud_start.ipynb) runs the trials on Google Colab or Kaggle and saves the results:
+
+- [Open it in Colab](https://colab.research.google.com/github/truongpx396/flow-video-world-from-scratch/blob/001-cloud-trials/notebooks/cloud_start.ipynb)
+- [Open it in Kaggle](https://www.kaggle.com/kernels/welcome?src=https://github.com/truongpx396/flow-video-world-from-scratch/blob/001-cloud-trials/notebooks/cloud_start.ipynb)
+
+**What a cloud run can answer:** the scores of T1 and of the early passes of T4, T5, and T6. **What it cannot answer:** whether T1 fits into 10 hours and 16 GB on the laptop. For the time, multiply the steps that the cloud run needed by the seconds per step on the laptop. Use the same batch size for both. The memory must be measured on the laptop.
+
 ## Status
 
 All outcomes are still **open**. No bar has been met yet.

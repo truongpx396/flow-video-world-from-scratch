@@ -17,7 +17,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "t01_base_video"))
 import importlib.util  # noqa: E402
 
-from shared import RUNS, VideoModel, flow_times, mix, to_frames, to_model, train  # noqa: E402
+from shared import (  # noqa: E402
+    RUNS,
+    VideoModel,
+    add_run_options,
+    flow_times,
+    mix,
+    to_frames,
+    to_model,
+    train,
+)
 
 from flowworld.core.device import pick_device  # noqa: E402
 
@@ -151,7 +160,8 @@ def whole_clip(args, device):
         return {**scores, "quality_kept": round(kept, 3)}
 
     loss = {"dmd": dmd, "shortcut": shortcut}[args.method]
-    return student, loss, evaluate, slow["motion"] >= TEACHER_BAR
+    also = [critic.model, critic.optimizer] if critic else []
+    return student, loss, evaluate, also, slow["motion"] >= TEACHER_BAR
 
 
 def self_rollout(args, device):
@@ -160,7 +170,6 @@ def self_rollout(args, device):
     teacher.load_state_dict(torch.load(RUNS / "t04-early" / "model.pt", weights_only=True))
     teacher.requires_grad_(False)
     student, critic = copy.deepcopy(teacher).requires_grad_(True), Critic(teacher)
-    rng = np.random.default_rng(args.seed)
     real, held = t04.play(np.random.default_rng(999), 24, frames=24)
     first, held_t = to_model(real[:, :1], device), torch.tensor(held, device=device)
 
@@ -187,6 +196,7 @@ def self_rollout(args, device):
         return video
 
     def loss(model, average, step):
+        rng = np.random.default_rng([args.seed, step])  # the same clips after a pause
         frames, moves = t04.play(rng, args.batch, frames=8)
         action = torch.tensor(moves, device=device)
         fake = rollout(model, to_model(frames[:, :1], device), action, grad=True)
@@ -199,7 +209,8 @@ def self_rollout(args, device):
         value = score(average, STEPS)
         return {"action": value, "quality_kept": round(value / max(slow, 1e-3), 3)}
 
-    return student, loss, evaluate, slow >= TEACHER_BAR
+    also = [critic.model, critic.optimizer]
+    return student, loss, evaluate, also, slow >= TEACHER_BAR
 
 
 def main():
@@ -208,11 +219,12 @@ def main():
     parser.add_argument("--minutes", type=float, default=15)
     parser.add_argument("--batch", type=int, default=8)
     parser.add_argument("--seed", type=int, default=0)
+    add_run_options(parser)
     args = parser.parse_args()
     device = pick_device()
     torch.manual_seed(args.seed)
     make = self_rollout if args.method == "self-rollout" else whole_clip
-    student, loss, evaluate, teacher_works = make(args, device)
+    student, loss, evaluate, also, teacher_works = make(args, device)
     if not teacher_works:
         print(f"The teacher is below {TEACHER_BAR}: this run cannot pass", flush=True)
 
@@ -222,12 +234,13 @@ def main():
     _, scores, minutes = train(
         student,
         loss,
-        args.minutes,
+        args,
         evaluate,
         min(2.5, args.minutes),
         passed,
         lr=5e-5 if args.method != "shortcut" else 2e-4,
         name=f"t05-{args.method}",
+        also=also,
     )
     print(f"passed={passed(scores)} minutes={minutes:.1f}")
 

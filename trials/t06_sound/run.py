@@ -12,7 +12,16 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from shared import RUNS, VideoModel, flow_times, mix, to_frames, to_model, train  # noqa: E402
+from shared import (  # noqa: E402
+    RUNS,
+    VideoModel,
+    add_run_options,
+    flow_times,
+    mix,
+    to_frames,
+    to_model,
+    train,
+)
 
 from flowworld.core.device import pick_device  # noqa: E402
 from flowworld.world.clip import make_clip  # noqa: E402
@@ -132,6 +141,7 @@ def main():
     parser.add_argument("--minutes", type=float, default=15)
     parser.add_argument("--batch", type=int, default=16)
     parser.add_argument("--seed", type=int, default=0)
+    add_run_options(parser)
     args = parser.parse_args()
     device = pick_device()
     torch.manual_seed(args.seed)
@@ -171,7 +181,7 @@ def main():
         return s["sync_ms"] <= LIMIT and s["impacts_seen"] >= 15
 
     every = min(3, args.minutes)
-    _, scores, minutes = train(model, loss, args.minutes, evaluate, every, passed, name=name)
+    _, scores, minutes = train(model, loss, args, evaluate, every, passed, name=name)
     print(f"passed={passed(scores)} minutes={minutes:.1f}")
 
 

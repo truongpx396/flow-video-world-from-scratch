@@ -20,3 +20,5 @@ All notable changes to the course and its library are listed here. The newest ar
 - Chapter pages show their reading time, the date of the last check, and a quiz with folded answers.
 - A test that runs every code cell of every chapter and compares it with its expected output.
 - `tools/measure.py`: measures a chapter with several seeds and saves the ranges.
+- Trials can pause and continue in another session, with the same result as without a pause.
+- `notebooks/cloud_start.ipynb` and `tools/cloud.py`: run the trials, chapter 02, or the tests on a free cloud GPU, and keep the results.
