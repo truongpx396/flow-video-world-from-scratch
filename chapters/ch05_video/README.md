@@ -263,11 +263,11 @@ Now the model. It is a `DiT` from chapter 04 with more abilities. `class VideoDi
 
 ```python
 class VideoDiT(DiT):
-    """A diffusion transformer that predicts the velocity of clips [B, T, 3, H, W]."""
+    """A diffusion transformer that predicts the velocity of clips [B, T, C, H, W]."""
 
     def __init__(self, width=192, depth=6, heads=6, patch=4, frames=16, size=32, labels=12,
-                 attention="split", time_positions=True):  # fmt: skip
-        super().__init__(width, depth, heads, patch, size, labels)  # all parts of chapter 04
+                 attention="split", time_positions=True, channels=3):  # fmt: skip
+        super().__init__(width, depth, heads, patch, size, labels, channels=channels)
         self.attention = attention
         side = torch.arange(size // patch)
         frame = torch.arange(frames) * time_positions  # all 0 without time positions
@@ -279,18 +279,18 @@ class VideoDiT(DiT):
 
     def forward(self, x_t, t, label=None):
         clips, frames, _, height, width = x_t.shape
-        if label is None:
-            label = torch.full((clips,), self.labels, device=x_t.device)
-        if t.dim() == 1:  # the same flow time for all frames
-            t = t[:, None].expand(clips, frames)
-        condition = self.clock(waves(t)) + self.name(label)[:, None]  # [B, T, D]
-
+        t = t.view(clips, -1).expand(clips, frames)  # one flow time for all frames, or one each
+        condition = self.describe(t, label)  # [B, T, D]
         tokens = to_patches(x_t.flatten(0, 1), self.patch).unflatten(0, (clips, frames))
         x = self.enter(tokens) + self.places + self.moments[:frames]  # [B, T, N, D]
         for number, block in enumerate(self.blocks):
             x = self.one_block(number, block, x, condition)
         pictures = self.leave(self.norm(x)).flatten(0, 1)
         return from_patches(pictures, self.patch, height, width).unflatten(0, (clips, frames))
+
+    def describe(self, t, label=None):
+        """One condition for each frame. `t` is [B, T], and `label` is [B]."""
+        return super().describe(t, None if label is None else label[:, None])
 
     def one_block(self, number, block, x, condition):
         """Decide which tokens sit in one row, and let them look at each other."""

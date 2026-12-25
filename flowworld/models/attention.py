@@ -15,6 +15,13 @@ def simple_attention(query, key, value, mask=None):
     return fit.softmax(dim=-1) @ value
 
 
+def fast_attention(query, key, value, mask=None):
+    """The same answer from PyTorch. Its fast programs want exactly 4 dimensions."""
+    parts = (x.flatten(0, -4) for x in (query, key, value))  # [rows, heads, N, D / heads]
+    answer = F.scaled_dot_product_attention(*parts, mask)
+    return answer.unflatten(0, query.shape[:-3])
+
+
 class Attention(nn.Module):
     """All tokens [.., N, D] ask each other, with several heads."""
 
@@ -23,7 +30,7 @@ class Attention(nn.Module):
         self.heads = heads
         self.ask = nn.Linear(width, 3 * width)  # query, key, and value in one go
         self.out = nn.Linear(width, width)
-        self.look = simple_attention if simple else F.scaled_dot_product_attention
+        self.look = simple_attention if simple else fast_attention
 
     def forward(self, x, turn=None, mask=None):
         parts = self.ask(x).unflatten(-1, (3, self.heads, -1))  # [.., N, 3, heads, D / heads]
