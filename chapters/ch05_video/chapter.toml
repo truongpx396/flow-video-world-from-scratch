@@ -1,0 +1,32 @@
+id = "ch05"
+slug = "video"
+title = "From pictures to video"
+part = "I"
+slice = 1
+status = "draft"
+milestone = 1
+goals = [
+    "Cut clips into tokens",
+    "Mark positions in time, height, and width by turning arrows",
+    "Compare full attention with split attention",
+    "Train your own video model",
+    "Spot missing time positions from the clips",
+]
+ideas = ["space-time patch", "rotary position embedding", "full attention", "split attention", "video time"]
+needs = ["ch04"]
+tracks = { laptop = "required", single_gpu = "required", scale_up = "required", practitioner = "required" }
+exports = ["flowworld/models/rope.py", "flowworld/models/video_dit.py"]
+starts_from = []
+real_model_links = ["https://github.com/Wan-Video/Wan2.2/blob/main/wan/modules/model.py"]
+references = ["6. Diffusion transformers", "7. Video: VAEs, 3D tokens, and full models", "11. Efficiency: train and sample faster"]
+last_checked = 2026-12-25
+
+[[runs]]
+config = "smoke.toml"
+hardware = "any laptop"
+result = "ch05-smoke"
+
+[[runs]]
+config = "laptop.toml"
+hardware = "reference laptop"
+result = "ch05-laptop"

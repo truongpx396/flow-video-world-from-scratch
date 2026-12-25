@@ -72,6 +72,8 @@ Three lessons came out of it:
 - **Decision**: a DiT with adaLN-Zero, three-axis rotary positions, and **split** attention (space, then time). Full attention is built first in chapter 05 as the simple version, then compared.
 - **Rationale**: *measured* 2.18 times faster per training step. It also makes causality easy to teach, because only the time layers need a mask, and only they need a cache.
 - **Limits**: speed was measured, quality was not. T1 compares both.
+- **Addition from chapter 05**: the model also adds fixed patterns for the place and the frame. On one clip, *measured* after 300 steps with one seed: loss 0.03 with both kinds of position, and 0.07 with rotary positions alone.
+- **Addition from chapter 05**: the numbers of the labels start small (`std=0.02`), as in the original DiT code. *Measured* on one clip after 300 steps with one seed: loss 0.02 instead of 1.0.
 - **Risk for SC-008**: this gain already arrives in chapter 05. Trial T2 must show what chapters 07 and 08 add beyond it toward the 3 times target. Its baseline is the split-attention model on 64×64 pixels without speed-ups.
 - **Alternatives**: full attention everywhere (slower here; it is what Wan uses, so it goes in the "In real models" box); window or linear attention (chapter 17).
 

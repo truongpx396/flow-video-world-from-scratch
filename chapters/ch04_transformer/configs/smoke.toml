@@ -1,0 +1,22 @@
+# A very short run that only shows that everything works.
+[run]
+seed = 0
+max_hours = 0.15               # stop cleanly after 9 minutes, whatever happens
+
+[model]
+width = 64                     # numbers per token
+depth = 2                      # blocks
+heads = 4                      # questions that each token asks at once
+patch = 4                      # pixels per side of a patch
+
+[flow]
+time_sampling = "logit-normal" # which flow times to practice: uniform | logit-normal
+steps = 10                     # Heun steps when we make new pictures
+
+[train]
+steps = 200                    # training steps
+batch = 32                     # pictures per training step
+lr = 1e-3                      # learning rate: how far each step changes the model
+
+[log]
+sample_every_minutes = 1

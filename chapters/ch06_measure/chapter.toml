@@ -1,0 +1,31 @@
+id = "ch06"
+slug = "measure"
+title = "Is it any good? Measuring and debugging"
+part = "I"
+slice = 1
+status = "draft"
+goals = [
+    "Score clips with known answers",
+    "Explain the standard video score and its blind spots",
+    "Compare two models by eye without cheating",
+    "Report honest ranges over several seeds",
+    "Name the bug of a broken model from its clips",
+]
+ideas = ["known-answer score", "features", "feature distance", "blind comparison", "range over seeds"]
+needs = ["ch05"]
+tracks = { laptop = "required", single_gpu = "required", scale_up = "required", practitioner = "required" }
+exports = ["flowworld/train/evaluate.py"]
+starts_from = []
+real_model_links = ["https://github.com/google-research/google-research/blob/master/frechet_video_distance/frechet_video_distance.py"]
+references = ["7. Video: VAEs, 3D tokens, and full models", "8. Autoregressive video and world models", "13. Evaluation"]
+last_checked = 2026-12-25
+
+[[runs]]
+config = "smoke.toml"
+hardware = "any laptop"
+result = "ch06-smoke"
+
+[[runs]]
+config = "laptop.toml"
+hardware = "reference laptop"
+result = "ch06-laptop"

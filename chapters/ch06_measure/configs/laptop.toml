@@ -1,0 +1,13 @@
+# A better feature network, and the numbers for the tables of the chapter.
+[run]
+seed = 0
+max_hours = 0.5            # stop cleanly after 30 minutes, whatever happens
+
+[model]
+width = 32                 # channels in the first layer of the feature network
+
+[train]
+steps = 4000               # training steps
+batch = 32                 # clips per training step
+lr = 3e-3                  # learning rate: how far each step changes the model
+start_from = ""            # the folder of your own model, such as runs/ch05

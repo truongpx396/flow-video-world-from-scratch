@@ -1,0 +1,19 @@
+# A very short run that only shows that everything works.
+[run]
+seed = 0
+max_hours = 0.15               # stop cleanly after 9 minutes, whatever happens
+
+[model]
+width = 16                     # channels at full size. Smaller pictures get 2 and 4 times more
+
+[flow]
+time_sampling = "logit-normal" # which flow times to practice: uniform | logit-normal
+steps = 10                     # Heun steps when we make new pictures
+
+[train]
+steps = 100                    # training steps
+batch = 32                     # pictures per training step
+lr = 2e-3                      # learning rate: how far each step changes the model
+
+[log]
+sample_every_minutes = 1

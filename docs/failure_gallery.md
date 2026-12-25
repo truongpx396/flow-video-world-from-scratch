@@ -4,6 +4,17 @@
 
 Does your result look wrong? Find the picture that looks most like it. Every bug here was made on purpose in a chapter.
 
+## The learning rate is far too high
+
+![The whole picture has a single flat color instead of a face](../chapters/ch01_just_enough/media/too_fast.png)
+
+- **Looks like:** The whole picture has a single flat color instead of a face
+- **Loss:** high
+- **The bug:** `optimizer = torch.optim.AdamW(network.parameters(), lr=1.0)`
+- **Caught by:** the loss jumps or stays high from the first steps, and the test with 8 examples fails
+- **Fix:** Divide the learning rate by 10 until the loss falls calmly.
+- **Chapter:** 01
+
 ## The sign of the velocity is flipped
 
 ![The dots fly apart instead of forming the face](../chapters/ch02_flow_points/media/backwards.png)
@@ -14,3 +25,80 @@ Does your result look wrong? Find the picture that looks most like it. Every bug
 - **Caught by:** test_target_is_data_minus_noise_and_the_ends_are_right, and a low `on_shape` score
 - **Fix:** Use `data - noise`. When you reuse a model that runs time backwards, flip the sign of its answer.
 - **Chapter:** 02
+
+## Guidance is far too strong
+
+![Harsh colors, objects that are too large, and spots in the background](../chapters/ch03_points_to_pictures/media/too_strong.png)
+
+- **Looks like:** Harsh colors, objects that are too large, and spots in the background
+- **Loss:** normal
+- **The bug:** `generate(guided(model, wishes, guidance=12), noise)`
+- **Caught by:** many numbers outside the range from -1 to 1, and a low `right_shape` score
+- **Fix:** Lower the guidance. Compare 1, 2, and 4 with the same noise, and keep the lowest one that follows the wish.
+- **Chapter:** 03
+
+## The tokens do not know their places
+
+![Small pieces in the right colors are scattered over the whole picture](../chapters/ch04_transformer/media/no_places.png)
+
+- **Looks like:** Small pieces in the right colors are scattered over the whole picture
+- **Loss:** high
+- **The bug:** `x = self.enter(to_patches(x_t, self.patch))  # without + self.places`
+- **Caught by:** test_only_a_model_without_places_ignores_the_order, and a failed test with 4 examples
+- **Fix:** Add the places once, right after the patches become tokens.
+- **Chapter:** 04
+
+## The frames do not know their order
+
+![Nearly every frame shows the object, but it jumps back and forth](../chapters/ch05_video/media/no_time.png)
+
+- **Looks like:** Nearly every frame shows the object, but it jumps back and forth
+- **Loss:** high
+- **The bug:** `frame = torch.arange(frames) * 0`
+- **Caught by:** test_only_a_model_without_time_positions_ignores_the_order, and a low `motion` score
+- **Fix:** Give each frame its own pattern, and turn the arrows of the time blocks by the frame number.
+- **Chapter:** 05
+
+## Nothing moves
+
+![Second row: a perfect object that stands still](../chapters/ch06_measure/media/patients.png)
+
+- **Looks like:** Second row: a perfect object that stands still
+- **Loss:** normal
+- **The bug:** `clips = clips[:, :1].expand_as(clips)  # the loader always reads frame 0`
+- **Caught by:** a `speed_ratio` near 0, while all other scores are perfect
+- **Fix:** Look at the training clips. Let the data loader read all frames, and test that they differ.
+- **Chapter:** 06
+
+## Red and blue are swapped
+
+![Third row: good motion, but a blue ball is orange](../chapters/ch06_measure/media/patients.png)
+
+- **Looks like:** Third row: good motion, but a blue ball is orange
+- **Loss:** normal
+- **The bug:** `frames = frames[..., ::-1]  # saved as blue, green, red`
+- **Caught by:** a low `shape` score, because it also checks the color. `motion` stays perfect
+- **Fix:** Agree on one order of colors for the whole project, and test it with a red picture.
+- **Chapter:** 06
+
+## The steps end before the data
+
+![Fourth row: the right object is covered with noise](../chapters/ch06_measure/media/patients.png)
+
+- **Looks like:** Fourth row: the right object is covered with noise
+- **Loss:** normal
+- **The bug:** `for i in range(int(0.75 * steps)):`
+- **Caught by:** low values for all scores, although the object can be seen
+- **Fix:** Take steps until `t = 1`. Test the sampler with an arrow that is always 4: it must walk from 2 to 6.
+- **Chapter:** 06
+
+## The frames do not see each other
+
+![Last row: the object jumps and changes its size in every frame](../chapters/ch06_measure/media/patients.png)
+
+- **Looks like:** Last row: the object jumps and changes its size in every frame
+- **Loss:** high
+- **The bug:** `a model without time layers, or with time layers that are never used`
+- **Caught by:** a low `motion` score, while `shape` stays perfect
+- **Fix:** Check that a change in the first frame reaches the last frame.
+- **Chapter:** 06

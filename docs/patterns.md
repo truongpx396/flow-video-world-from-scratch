@@ -30,6 +30,6 @@ Good habits that save time, money, and frustration. Each one says when **not** t
 
 - **Problem**: the loss falls nicely, but the clips are wrong. In flow matching, the loss stays above 0 even for a perfect model, so its value says little.
 - **Pattern**: save a few samples at regular times during training. Always use the same seeds, so that you compare like with like. Then add scores with known answers.
-- **Where it is used**: every training run saves into `samples/`. Chapter 06 adds the scores.
+- **Where it is used**: every training run saves into `samples/`. Chapter 06 explains the scores.
 - **Measured benefit**: not measured.
 - **When not to use it**: as your only evidence. Eight nice clips can be luck, so confirm with scores over many clips.

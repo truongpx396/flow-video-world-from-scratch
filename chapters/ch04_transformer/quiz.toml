@@ -1,0 +1,31 @@
+[[questions]]
+question = "A picture has 16 × 16 pixels, and a patch has 4 × 4 pixels. How many tokens are there?"
+options = ["4", "16", "64"]
+answer = 2
+explanation = "There are 16 / 4 = 4 patches in each row, and 4 rows. 4 × 4 = 16."
+
+[[questions]]
+question = "What does a token compare to decide whom it listens to?"
+options = [
+    "Its query with the keys of all tokens",
+    "Its value with the values of all tokens",
+    "Its place with the places of all tokens",
+]
+answer = 1
+explanation = "The query says what a token looks for, and a key says what a token has. The values are what is then averaged."
+
+[[questions]]
+question = "Your samples show right colors, but small pieces are scattered over the whole picture. What is missing?"
+options = ["The label", "The places of the tokens", "More training steps"]
+answer = 2
+explanation = "Without places, attention sees a bag of pieces. It knows which pieces belong to the picture, but not where they go."
+
+[[questions]]
+question = "Why does each block start as \"do nothing\"?"
+options = [
+    "To save memory",
+    "Because the learning rate is 0 at the start",
+    "So that a deep model stays calm, and the training turns on each block carefully",
+]
+answer = 3
+explanation = "The gates are 0 at the start, so each token passes through unchanged. The training then opens the gates little by little."

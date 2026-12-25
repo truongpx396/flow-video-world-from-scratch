@@ -1,0 +1,31 @@
+[[questions]]
+question = "What is the difference between flow time and video time?"
+options = [
+    "Flow time counts frames, and video time counts training steps",
+    "Flow time goes from noise to data, and video time counts the frames of a clip",
+    "They are two names for the same thing",
+]
+answer = 2
+explanation = "A clip at flow time 0 is pure noise in all of its frames. Video time says which frame of the clip you look at."
+
+[[questions]]
+question = "Two arrows are turned for the frames 1 and 4. Which pair has the same fit?"
+options = ["Frames 4 and 9", "Frames 1 and 5", "Frames 10 and 13"]
+answer = 3
+explanation = "Only the distance counts. From 1 to 4 it is 3 frames, and from 10 to 13 it is also 3 frames."
+
+[[questions]]
+question = "Why is split attention cheaper than full attention?"
+options = [
+    "Each token looks only at its own frame, and then only at its own place",
+    "It uses fewer tokens",
+    "It leaves out every second frame",
+]
+answer = 1
+explanation = "The number of tokens stays the same. But each one is compared with 64 + 16 others instead of 1,024."
+
+[[questions]]
+question = "Each single frame of your clip looks good, but the object jumps around. What do you check first?"
+options = ["The positions in time", "The colors", "The number of Euler steps"]
+answer = 1
+explanation = "Without positions in time, a clip is a bag of frames. The frames are fine, but their order is lost."

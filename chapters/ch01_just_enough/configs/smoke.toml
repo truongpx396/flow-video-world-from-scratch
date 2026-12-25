@@ -1,0 +1,12 @@
+# The run behind the painted face at the top of the chapter.
+[run]
+seed = 0
+max_hours = 0.15           # stop cleanly after 9 minutes, whatever happens
+
+[model]
+width = 64                 # numbers per layer
+
+[train]
+steps = 2500               # training steps
+batch = 512                # pixels per training step
+lr = 5e-3                  # learning rate: how far each step changes the model

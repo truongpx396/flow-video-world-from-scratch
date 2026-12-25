@@ -1,0 +1,31 @@
+[[questions]]
+question = "Why do we not use the small network of chapter 02 for pictures?"
+options = [
+    "It does not know which pixels are neighbors",
+    "It cannot calculate with more than 2 numbers",
+    "It does not work with flow matching",
+]
+answer = 1
+explanation = "It could take 3,072 numbers, but it would have to learn every place of the picture separately. A convolution uses the same small window everywhere."
+
+[[questions]]
+question = "Without a label the arrow is 2, and with the label it is 5. What is the arrow with a guidance of 2?"
+options = ["7", "8", "10"]
+answer = 2
+explanation = "The wish is 5 − 2 = 3. Two times the wish is 6, and 2 + 6 = 8."
+
+[[questions]]
+question = "You compare 10 Euler steps with 10 Heun steps. Why is that not fair?"
+options = [
+    "Heun asks the model about twice as often",
+    "Euler only works for dots",
+    "Heun needs another model",
+]
+answer = 1
+explanation = "The time goes into the questions to the model. So give both methods the same number of questions."
+
+[[questions]]
+question = "The colors of your pictures are far too harsh, and spots appear in the background. What do you check first?"
+options = ["The learning rate", "The guidance", "The number of training pictures"]
+answer = 2
+explanation = "Guidance that is too strong pushes the numbers beyond the range that the model knows. Try a lower value with the same noise."

@@ -125,26 +125,26 @@ Trial code stays in `trials/` and never moves into chapters unchanged. Run these
 
 ### Chapters 01 and 03 to 06
 
-- [ ] T042 [P] [US1] Write failing tests in `chapters/ch01_just_enough/tests/`: hand-made gradients match PyTorch, and a tiny network memorizes one batch
-- [ ] T043 [US1] Build `chapters/ch01_just_enough/main.py` and `configs/`: tensors, gradients, the training loop, and only the math needed (FR-034). No library export
-- [ ] T044 [US1] Write the remaining parts of `chapters/ch01_just_enough/`. Planned bug: a learning rate that is far too high
+- [X] T042 [P] [US1] Write failing tests in `chapters/ch01_just_enough/tests/`: hand-made gradients match PyTorch, and a tiny network memorizes one batch
+- [X] T043 [US1] Build `chapters/ch01_just_enough/main.py` and `configs/`: tensors, gradients, the training loop, and only the math needed (FR-034). No library export
+- [X] T044 [US1] Write the remaining parts of `chapters/ch01_just_enough/`. Planned bug: a learning rate that is far too high
 - [ ] T045 [US1] Time the runs in `chapters/ch01_just_enough/configs/`, save `results/ch01-smoke.json`, and set the chapter to `ready`
-- [ ] T046 [P] [US1] Write failing tests in `chapters/ch03_points_to_pictures/tests/`: samplers agree with a known solution, guidance of 1 changes nothing, and one batch can be memorized
-- [ ] T047 [US1] Build `chapters/ch03_points_to_pictures/main.py` and `configs/` on single Practice World frames: a small convolution network, Euler and Heun samplers, and guidance. Export `flowworld/models/conv_net.py`, `flowworld/flow/samplers.py`, and `flowworld/flow/guidance.py` (FR-035)
-- [ ] T048 [US1] Write the remaining parts of `chapters/ch03_points_to_pictures/`. Planned bug: guidance set far too high
+- [X] T046 [P] [US1] Write failing tests in `chapters/ch03_points_to_pictures/tests/`: samplers agree with a known solution, guidance of 1 changes nothing, and one batch can be memorized
+- [X] T047 [US1] Build `chapters/ch03_points_to_pictures/main.py` and `configs/` on single Practice World frames: a small convolution network, Euler and Heun samplers, and guidance. Export `flowworld/models/conv_net.py`, `flowworld/flow/samplers.py`, and `flowworld/flow/guidance.py` (FR-035)
+- [X] T048 [US1] Write the remaining parts of `chapters/ch03_points_to_pictures/`. Planned bug: guidance set far too high
 - [ ] T049 [US1] Run `chapters/ch03_points_to_pictures/configs/laptop.toml` with 3 seeds, save `results/ch03-laptop.json`, and set the chapter to `ready`
-- [ ] T050 [P] [US1] Write failing tests in `chapters/ch04_transformer/tests/`: attention matches PyTorch, a block starts as "do nothing", the fast version agrees with the simple one, and one batch can be memorized
-- [ ] T051 [US1] Build `chapters/ch04_transformer/main.py` and `configs/`: attention, picture patches, positions, and time conditioning. Export `flowworld/models/attention.py` and `flowworld/models/dit.py` (FR-034, FR-036)
-- [ ] T052 [US1] Write the remaining parts of `chapters/ch04_transformer/`. Planned bug: remove the positions, so the pieces land in the wrong places
+- [X] T050 [P] [US1] Write failing tests in `chapters/ch04_transformer/tests/`: attention matches PyTorch, a block starts as "do nothing", the fast version agrees with the simple one, and one batch can be memorized
+- [X] T051 [US1] Build `chapters/ch04_transformer/main.py` and `configs/`: attention, picture patches, positions, and time conditioning. Export `flowworld/models/attention.py` and `flowworld/models/dit.py` (FR-034, FR-036)
+- [X] T052 [US1] Write the remaining parts of `chapters/ch04_transformer/`. Planned bug: remove the positions, so the pieces land in the wrong places
 - [ ] T053 [US1] Run `chapters/ch04_transformer/configs/laptop.toml` with 3 seeds, save `results/ch04-laptop.json`, and set the chapter to `ready`
-- [ ] T054 [P] [US1] Write failing tests in `chapters/ch05_video/tests/`: split attention matches a masked full version, positions shift correctly in time, height, and width, and one clip can be memorized
-- [ ] T055 [US1] Build `chapters/ch05_video/main.py` and `configs/`: space-time patches, three-axis positions, and full against split attention. Export `flowworld/models/rope.py` and `flowworld/models/video_dit.py` (FR-036)
-- [ ] T056 [US1] Write the remaining parts of `chapters/ch05_video/`, milestone 1 (FR-006). Planned bug: remove the positions in time
+- [X] T054 [P] [US1] Write failing tests in `chapters/ch05_video/tests/`: split attention matches a masked full version, positions shift correctly in time, height, and width, and one clip can be memorized
+- [X] T055 [US1] Build `chapters/ch05_video/main.py` and `configs/`: space-time patches, three-axis positions, and full against split attention. Export `flowworld/models/rope.py` and `flowworld/models/video_dit.py` (FR-036)
+- [X] T056 [US1] Write the remaining parts of `chapters/ch05_video/`, milestone 1 (FR-006). Planned bug: remove the positions in time
 - [ ] T057 [US1] Run `chapters/ch05_video/configs/laptop.toml` with 3 seeds, up to 10 hours each. Save `results/ch05-laptop.json` and the model, and set the chapter to `ready` (FR-028)
 - [ ] T058 [US1] Bundle a small copy of the chapter 05 model in `flowworld/assets/first_clip/`, and list it in `artifacts/manifest.toml` with its result, license, and checksum. Chapter 06 starts from it (FR-007). Depends on T057
-- [ ] T059 [P] [US1] Write failing tests in `chapters/ch06_measure/tests/`: the feature distance is zero for equal sets, the small feature network memorizes one batch, and each broken model is caught by its planned score
-- [ ] T060 [US1] Build `chapters/ch06_measure/main.py` and `configs/`: known-answer scores, the standard video score and its weaknesses, using a small feature network trained in the chapter (research.md D18), side-by-side comparison, and honest ranges. Export `flowworld/train/evaluate.py` (FR-045)
-- [ ] T061 [US1] Write the remaining parts of `chapters/ch06_measure/` with at least four small broken models, including one that is frozen, and their entries in `failures.toml` (FR-012)
+- [X] T059 [P] [US1] Write failing tests in `chapters/ch06_measure/tests/`: the feature distance is zero for equal sets, the small feature network memorizes one batch, and each broken model is caught by its planned score
+- [X] T060 [US1] Build `chapters/ch06_measure/main.py` and `configs/`: known-answer scores, the standard video score and its weaknesses, using a small feature network trained in the chapter (research.md D18), side-by-side comparison, and honest ranges. Export `flowworld/train/evaluate.py` (FR-045)
+- [X] T061 [US1] Write the remaining parts of `chapters/ch06_measure/` with at least four small broken models, including one that is frozen, and their entries in `failures.toml` (FR-012)
 - [ ] T062 [US1] Run `chapters/ch06_measure/configs/laptop.toml` with 3 seeds, save `results/ch06-laptop.json`, and set the chapter to `ready`
 
 ### Commands and chapter 00
@@ -415,7 +415,7 @@ Phase 1 ─▶ Phase 2 (trials) ─▶ US1 ─▶ US2 ─┬─▶ US3 ─▶ US
 - **US5** needs only US1 and US2 for learners. To release slices in order, build it after US4.
 - **US6** needs US4 and US5. It does not need US7.
 - **Every slice after the first** starts with a feedback review, then any trials it needs. Every slice ends with an owner release.
-- **Hard stops**: T025 (trial review) blocks every chapter except 02, which has a recorded exception in plan.md. T040 (pilot approval) blocks every chapter except 02. Later slices have the same kind of stop before their chapters: T085, T120, T152, and T181.
+- **Hard stops**: T025 (trial review) blocks every chapter except 01 to 06, which have recorded exceptions in plan.md and stay drafts until then. T040 (pilot approval) blocks every chapter except 02. Later slices have the same kind of stop before their chapters: T085, T120, T152, and T181.
 - **Chapters 00 and 06** wait for the published chapter 05 model (T058).
 - **Chapter 21** starts with the combined model (T166), because the capstone stages use it.
 - **Inside a chapter**: tests → build → remaining parts → measure.

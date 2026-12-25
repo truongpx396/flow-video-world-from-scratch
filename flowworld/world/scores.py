@@ -4,6 +4,8 @@ Every scorer passes real clips and catches broken ones (tests/world/test_scores.
 So far, clips have one object. Scores for more objects arrive with the `collisions` feature.
 """
 
+from types import SimpleNamespace
+
 import numpy as np
 
 from flowworld.world.clip import FASTEST, SLOWEST, Clip
@@ -57,6 +59,34 @@ def score_many(clips: np.ndarray, expected: list[Clip] | None = None) -> dict[st
     """Average scores of many clips with shape [N, T, H, W, 3]."""
     answers = expected or [None] * len(clips)
     rows = [score(clip, answer) for clip, answer in zip(clips, answers, strict=True)]
+    return {name: float(np.mean([row[name] for row in rows])) for name in rows[0]}
+
+
+def score_pictures(pictures: np.ndarray, labels) -> dict[str, float]:
+    """Share of pictures [N, H, W, 3] that show what their label asks for."""
+    seen, numbers = look_at(pictures), np.arange(len(pictures))
+    shape, color = np.divmod(np.asarray(labels), len(COLORS))  # the order of LABELS
+    fit = seen["fit"][shape, numbers]
+    right_shape = (fit >= GOOD_FIT) & (fit >= seen["fit"].max(0) - 0.02)
+    right_color = seen["color"] == color
+    return {
+        "right_color": float(right_color.mean()),
+        "right_shape": float(right_shape.mean()),
+        "right_object": float((right_shape & right_color).mean()),
+    }
+
+
+def score_asked(clips: np.ndarray, labels) -> dict[str, float]:
+    """Average scores of clips [N, T, H, W, 3] that should show the objects of their labels.
+
+    A label says nothing about the speed, so it is compared with the average of all real clips.
+    """
+    rows, colors = [], list(COLORS)
+    speed = (SLOWEST + FASTEST) / 2 * clips.shape[2] / 32
+    for clip, label in zip(clips, np.asarray(labels).tolist(), strict=True):
+        thing = {"shape": SHAPES[label // len(colors)], "color": colors[label % len(colors)]}
+        asked = SimpleNamespace(objects=[thing], velocities=np.array([[[speed, 0.0]]]))
+        rows.append(score(clip, asked))
     return {name: float(np.mean([row[name] for row in rows])) for name in rows[0]}
 
 

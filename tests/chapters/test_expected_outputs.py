@@ -29,6 +29,7 @@ def test_promised_text_is_found_in_a_block_or_in_the_line():
 
 def test_only_decimal_numbers_may_differ_a_little():
     assert same_output("loss 1.31", "loss 1.28")
+    assert same_output("loss 1.1", "loss 1.0")
     assert not same_output("loss 1.31", "loss 1.52")
     assert not same_output("steps 4", "steps 5")
     assert not same_output("lose 1.31", "loss 1.31")

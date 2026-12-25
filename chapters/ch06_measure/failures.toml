@@ -1,0 +1,35 @@
+[[failures]]
+id = "ch06-frozen"
+title = "Nothing moves"
+bug = "clips = clips[:, :1].expand_as(clips)  # the loader always reads frame 0"
+looks_like = { text = "Second row: a perfect object that stands still", preview = "media/patients.png" }
+loss_looks = "normal"
+caught_by = "a `speed_ratio` near 0, while all other scores are perfect"
+fix = "Look at the training clips. Let the data loader read all frames, and test that they differ."
+
+[[failures]]
+id = "ch06-swapped-colors"
+title = "Red and blue are swapped"
+bug = "frames = frames[..., ::-1]  # saved as blue, green, red"
+looks_like = { text = "Third row: good motion, but a blue ball is orange", preview = "media/patients.png" }
+loss_looks = "normal"
+caught_by = "a low `shape` score, because it also checks the color. `motion` stays perfect"
+fix = "Agree on one order of colors for the whole project, and test it with a red picture."
+
+[[failures]]
+id = "ch06-stops-too-early"
+title = "The steps end before the data"
+bug = "for i in range(int(0.75 * steps)):"
+looks_like = { text = "Fourth row: the right object is covered with noise", preview = "media/patients.png" }
+loss_looks = "normal"
+caught_by = "low values for all scores, although the object can be seen"
+fix = "Take steps until `t = 1`. Test the sampler with an arrow that is always 4: it must walk from 2 to 6."
+
+[[failures]]
+id = "ch06-frames-do-not-talk"
+title = "The frames do not see each other"
+bug = "a model without time layers, or with time layers that are never used"
+looks_like = { text = "Last row: the object jumps and changes its size in every frame", preview = "media/patients.png" }
+loss_looks = "high"
+caught_by = "a low `motion` score, while `shape` stays perfect"
+fix = "Check that a change in the first frame reaches the last frame."

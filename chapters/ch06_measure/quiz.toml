@@ -1,0 +1,31 @@
+[[questions]]
+question = "A clip has perfect values for `shape`, `steady`, and `motion`. Can it still be bad?"
+options = [
+    "No, three perfect scores are enough",
+    "Yes, for example if nothing moves at all",
+    "Only if the loss was high",
+]
+answer = 2
+explanation = "A frozen clip breaks none of these three rules. Only `speed_ratio` shows that the object does not move."
+
+[[questions]]
+question = "You measure the feature distance with 50 clips. A paper reports a smaller distance with 2,000 clips. What can you say?"
+options = ["The model of the paper is better", "Your model is better", "Nothing, because the numbers cannot be compared"]
+answer = 3
+explanation = "Fewer clips make the distance larger, even for real clips. The feature network must also be the same."
+
+[[questions]]
+question = "Your model wins 6 of 10 blind comparisons. What is an honest sentence?"
+options = [
+    "Our model is better",
+    "Our model is 60% better",
+    "The test shows no clear difference",
+]
+answer = 3
+explanation = "With two equally good models, this happens by luck in about 38% of all tests."
+
+[[questions]]
+question = "Model A has scores from 0.80 to 0.86 over 3 seeds, and model B from 0.84 to 0.90. Which one is better?"
+options = ["Model A", "Model B", "The ranges overlap, so there is no clear winner"]
+answer = 3
+explanation = "Both models can reach 0.84 to 0.86. More seeds may show a difference, but these three do not."

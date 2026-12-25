@@ -1,0 +1,71 @@
+"""Batches of Practice World pictures and clips for training, and the way back to files."""
+
+from pathlib import Path
+
+import numpy as np
+import torch
+from PIL import Image
+
+from flowworld.core.config import WorldSettings
+from flowworld.world.clip import Clip, make_clip
+from flowworld.world.colors import COLORS
+from flowworld.world.render import SHAPES
+
+LABELS = [f"{color} {shape}" for shape in SHAPES for color in COLORS]
+TRAIN_SEEDS = 1_000_000  # training uses seeds from here on, so smaller seeds are always new
+
+
+def label_of(clip: Clip) -> int:
+    """The number of the clip's object in LABELS."""
+    return LABELS.index(f"{clip.objects[0]['color']} {clip.objects[0]['shape']}")
+
+
+def clip_batch(
+    count: int, settings: WorldSettings | None = None, device="cpu"
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Random training clips [B, T, C, H, W] from -1 to 1, and their labels [B].
+
+    The random numbers come from PyTorch, so a resumed run continues with the same clips.
+    """
+    seeds = torch.randint(TRAIN_SEEDS, 2**31, (count,)).tolist()
+    clips = [make_clip(seed, settings=settings) for seed in seeds]
+    labels = torch.tensor([label_of(clip) for clip in clips], device=device)
+    return to_model(np.stack([clip.frames for clip in clips]), device), labels
+
+
+def picture_batch(count: int, size: int = 32, device="cpu") -> tuple[torch.Tensor, torch.Tensor]:
+    """Random training pictures [B, C, H, W] from -1 to 1, and their labels [B]."""
+    clips, labels = clip_batch(count, WorldSettings(size=size, frames=1), device)
+    return clips[:, 0], labels
+
+
+def to_model(frames: np.ndarray, device="cpu") -> torch.Tensor:
+    """Turn frames [..., H, W, C] from 0 to 255 into numbers [..., C, H, W] from -1 to 1."""
+    x = torch.as_tensor(frames, device=device).float() / 127.5 - 1
+    return x.movedim(-1, -3)
+
+
+def to_frames(x: torch.Tensor) -> np.ndarray:
+    """The way back: whole numbers from 0 to 255, with the colors last."""
+    x = x.detach().float().cpu().movedim(-3, -1)
+    return ((x.clamp(-1, 1) + 1) * 127.5).round().byte().numpy()
+
+
+def grid(frames: np.ndarray, columns: int, scale: int = 3, gap: int = 1) -> np.ndarray:
+    """Put pictures [N, H, W, C] or clips [N, T, H, W, C] into one large picture or clip."""
+    frames = np.asarray(frames)
+    around = [(0, 0)] * (frames.ndim - 3) + [(gap, gap), (gap, gap), (0, 0)]
+    framed = np.pad(frames, around, constant_values=90)  # a thin gray frame around each one
+    rows = [
+        np.concatenate(list(framed[i : i + columns]), axis=-2)
+        for i in range(0, len(framed) // columns * columns, columns)
+    ]
+    return np.concatenate(rows, axis=-3).repeat(scale, -3).repeat(scale, -2)
+
+
+def save_gif(path: str | Path, clip: np.ndarray, fps: float = 10) -> None:
+    """Save one clip [T, H, W, C] as an endless animation."""
+    pictures = [Image.fromarray(frame) for frame in np.asarray(clip)]
+    pictures[0].save(
+        path, save_all=True, append_images=pictures[1:], duration=round(1000 / fps), loop=0
+    )
