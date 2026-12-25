@@ -120,6 +120,9 @@ class VideoModel(nn.Module):
         if self.jump:
             nn.init.zeros_(self.jump.weight)
             nn.init.zeros_(self.jump.bias)
+        for table in (self.label, self.action):  # small, or the gates open too fast (see README)
+            if table:
+                nn.init.normal_(table.weight, std=0.02)
 
         head = width // heads
         t, g = torch.arange(frames).float(), torch.arange(self.grid).float()

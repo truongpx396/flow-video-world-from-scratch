@@ -41,5 +41,6 @@ uv run python trials/t01_base_video/run.py --attention split --minutes 600 --res
 All outcomes are still **open**. No bar has been met yet.
 
 - **T1, split attention**: one try, on battery and with other programs open. It ended after 52 minutes at `shape` 0.77, `steady` 0.49, `motion` 0.14. (Earlier, this page said 0.15, 0.26, and 0.05. Those scores were wrong: they counted a haze of 1 out of 255 on the black background, which nobody can see. The scores now ignore light below 12 out of 255. The saved clips were scored again. The pass bars did not change.) The first 8 minutes gave 2,804 steps, but the next 44 only 950, so the run was disturbed. It says nothing about the 10-hour question. It must be repeated under the conditions above.
+- **The model of all trials now starts with small label and action numbers** (`std=0.02`, as in the original DiT code). Before, they were 50 times larger. The gates of the blocks then opened too fast, and the model learned almost nothing at first. In a small test on one clip, the loss after 200 steps was 0.70 instead of 1.04. The T1 try above used the old start, so start T1 again without `--resume`.
 - **T1, full attention, T4, T5, T6**: only quick tests that the code runs.
 - T5 needs a finished T1 model and a finished T4 model as teachers, so run those first.
