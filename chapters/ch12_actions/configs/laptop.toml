@@ -1,0 +1,30 @@
+# The long run: a world that you can steer.
+[run]
+seed = 0
+max_hours = 4.0                # stop cleanly after 4 hours, whatever happens
+
+[world]
+features = ["actions"]         # a free object, and a white ball that you control
+frames = 16                    # frames per training clip, and the window of the model
+
+[model]
+width = 192                    # numbers per token
+depth = 6                      # blocks: three for space, three for time
+heads = 6                      # questions that each token asks at once
+patch = 4                      # pixels per side of a patch
+causal = true                  # no frame looks at a later one
+conditions = ["image", "action"] # a starting picture, and a button for each frame
+
+[flow]
+time_sampling = "logit-normal" # which flow times to practice: uniform | logit-normal
+frame_noise = "per-frame"      # each frame has its own flow time
+steps = 5                      # Heun steps for each new frame
+
+[train]
+steps = 40000                  # training steps
+batch = 16                     # clips per training step
+optimizer = "muon+adamw"       # adamw | muon+adamw (chapter 08)
+lr = 1e-3                      # learning rate: how far each step changes the model
+
+[log]
+sample_every_minutes = 10
