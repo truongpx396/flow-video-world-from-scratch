@@ -78,7 +78,10 @@ Laptops without a fast graphics chip can do every quick run. For the longer ones
 | 04 | Attention and the diffusion transformer | Build the main model | coming |
 | 05 | From pictures to video | Train your own video model | coming |
 | 06 | Is it any good? | Score clips, and find bugs from their look | coming |
-| 07–10 | Efficient and controllable | Train faster, and follow prompts | later |
+| 07 | Compress the video first | Work with far fewer numbers | coming |
+| 08 | Train faster | Measure what really helps on your computer | coming |
+| 09 | Clean your data | Turn messy video files into good clips | coming |
+| 10 | Tell the model what to show | Follow a prompt or a starting picture | coming |
 | 11–14 | World models | Play your generated world live | later |
 | 15–16 | Sound | Make sound that fits the picture | later |
 | 17–20 | Pro | Plan, scale, tune, and ship | later |
@@ -100,7 +103,8 @@ uv run flowworld --version
 - [Conventions](docs/conventions.md): names, colors, and which end of the path is noise
 - [Glossary](docs/glossary.md): every technical word in one sentence
 - [Patterns Handbook](docs/patterns.md): good habits, and when not to use them
-- [Failure gallery](docs/failure_gallery.md) and [expected results](docs/targets.md): they fill up as chapters are released
+- [Decision guides](docs/decisions.md): which way to take, and why
+- [Failure gallery](docs/failure_gallery.md), [expected results](docs/targets.md), and the [efficiency ledger](docs/ledger.md): they fill up as chapters are released
 - [Resources](docs/resources.md): the best papers, courses, and code we found
 - [Responsible use](docs/responsible_use.md): please read it before you share clips or models
 - [Feedback](docs/feedback.md): tell us what was unclear

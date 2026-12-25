@@ -55,7 +55,7 @@ An unknown feature name is an error. Without `collisions`, objects pass in front
 | `steady` | Does its size stay the same over time? | ch06 |
 | `motion` | Away from contacts, does it move in a straight line at constant speed? | ch06 |
 | `speed_ratio` | Average speed divided by the real average (1 is ideal, near 0 means frozen) | ch06 |
-| `prompt` | Do count, color, shape, and speed match the caption? | ch10 |
+| `prompt` | Do count, color, shape, and speed match the caption? `score_prompt(frames, caption)` gives it, because it needs no other facts about the clip | ch10 |
 | `action` | Does the controlled object move as commanded? | ch12 |
 | `memory` | After hiding, does the object return with the right look and place? | ch13 |
 | `drift` | How do the other scores change per 10 seconds of video? | ch13 |
