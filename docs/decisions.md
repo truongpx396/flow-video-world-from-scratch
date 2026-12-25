@@ -40,3 +40,25 @@ A video model can work on pixels, or on the small latents of an autoencoder. Cha
 3. Score the clips also against a **wrong** condition. If the score stays high, the model does not listen.
 
 **What would change our mind:** your own measurements. Exercise 2 of chapter 10 compares the first three ways on your computer.
+
+## Whole clip or step by step?
+
+A video model can draw all frames at once (chapter 05), or one after the other (chapter 11). Both can use nearly the same network. The question is who may look at whom.
+
+| Your situation | Take | Why |
+|---|---|---|
+| A finished film, made from a prompt | whole clip | Each frame can fit to the frames before **and** after it |
+| Somebody presses buttons while the video runs | step by step | Later buttons do not exist yet |
+| The video has no fixed end | step by step | It can always make one more frame |
+| All buttons or camera moves are known before | whole clip | It has less drift, and the control works the same way |
+| The first picture must appear quickly, but nobody plays | step by step, in groups of frames | Viewers can start to watch while the rest is made |
+
+**What step by step costs you:**
+
+1. **Drift.** Each frame builds on the model's own frames. Plan time for training on its own past (chapter 13).
+2. **Memory.** You must decide which old frames the model keeps. A whole clip is always there.
+3. **Leaks.** One wrong sign in the mask, and the training looks great while the model is useless. Test this first (see [the pattern](patterns.md#prove-that-nothing-leaks-from-the-future)).
+
+**You can switch later.** Many teams first train a whole-clip model, because this is easier. Then they turn it into a model that works step by step. See [the resources](resources.md#8-autoregressive-video-and-world-models).
+
+**What would change our mind:** a whole-clip model that is fast enough to make its whole clip again after each button.

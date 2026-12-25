@@ -90,6 +90,21 @@ Short explanations of the words in this course. Each chapter also explains a wor
 - **video time**: the number of a frame in a clip. It has nothing to do with flow time.
 - **word table**: the list that gives each word a number. Its usual name is vocabulary.
 
+## World models
+
+- **action**: a button that a player presses, such as "up". It changes the next frame.
+- **causal mask**: a table that says who may look at whom. No frame may look at a later one.
+- **diffusion forcing**: a way to train in which each frame of a clip has its own flow time. The model learns to use a past that is not perfect.
+- **drift**: the slow loss of quality in a long video, because small mistakes add up.
+- **early moments**: the flow times close to pure noise. There, the model decides where things go.
+- **key frames**: a few old frames that stay in the notes, while the ones between them are thrown away.
+- **key-value cache**: the saved keys and values of finished frames. So the model never reads a frame twice. Many people call it Key-Value (KV) cache.
+- **rollout**: a video that the model makes frame by frame, each one after its own earlier frames.
+- **self-rollout**: training on a past that the model made itself, so that it learns to repair its mistakes.
+- **teacher forcing**: training each frame with the true frames before it.
+- **window**: how many frames back a frame may look.
+- **world model**: a model that continues a world step by step, and can react to actions.
+
 ## Data
 
 - **bucket**: an allowed shape of clips. Each batch takes clips from one bucket only.
