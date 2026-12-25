@@ -20,6 +20,8 @@ A small, deterministic world that produces video with known answers. Code: `flow
 
 **When the controlled object meets another one** (`collisions` with `actions`), the other one flies straight away from it, as fast as before. The controlled one is pushed back until the next frame. So nobody can press an object flat against a wall, and the free objects keep their energy.
 
+**With `sound`, every impact is one short tone.** The pitch depends on the shape: 880 Hz for a ball, 587 Hz for a triangle, and 392 Hz for a square. When two objects meet, both sound. Faster impacts are louder, and very soft touches (below 0.4 pixels per frame, in a 32-pixel world) are silent. Sound never changes the picture: the same seed gives the same frames with and without it.
+
 **With `hiding`, all objects are small enough to disappear behind the wall.** Every object starts in the open.
 
 An unknown feature name is an error. Without `collisions`, objects pass in front of each other, and `visible` records it. Chapters 02 to 04 use 2D points and single frames.
@@ -65,7 +67,7 @@ An unknown feature name is an error. Without `collisions`, objects pass in front
 | `memory` | After hiding, does the object return with the right look and place? Left out if nothing returns | ch13 |
 | `drift` | How do the other scores change per 10 seconds of video? The unit is points per 10 seconds, and below 0 means worse. `score_over_time` gives the curves, and `drift` their slope | ch13 |
 | `variety`, `travel` | How different are many videos from the same first picture, and how far does the free object go? 1 means as much as in the real world. `variety(videos, expected)` gives both, for worlds with one free object and no wall | ch14 |
-| `sync_ms` | Average gap between a visible impact and its sound, in milliseconds | ch16 |
+| `sync_ms` | Average gap between a visible impact and its sound, in milliseconds. `score_sound(clips, sounds, expected)` gives it, because it needs many clips. `impacts_seen` tells how many impacts it used | ch16 |
 
 ## Rules
 
@@ -73,7 +75,8 @@ An unknown feature name is an error. Without `collisions`, objects pass in front
 - **Scorers are tested on real clips first.** On true clips, every 0-to-1 score is at least 0.99 and `sync_ms` is at most 20.
 - **Scorers are tested on broken clips too.** Frozen, melting, wrong-color, teleporting, and late-sound clips must each fail the matching score.
 - **What we cannot see is not judged.** Frames in which an object touches the wall or is behind it count for no score except `memory`. An object that has been gone for more than 2 seconds counts as lost, unless the true object is hidden, too.
+- **A hidden contact excuses a turn, never a jump.** Next to the wall, an object may have hit something that we cannot see. But no contact makes an object faster than 4.5 pixels per frame, in a 32-pixel world, so a faster step always counts as wrong.
 - **`speed_ratio` is always shown with `motion`**, because a frozen object also moves "in a straight line".
 - **Scores work when features are combined.** `motion` and `speed_ratio` use only the objects the learner does not control. `sync_ms` counts only impacts that can be seen. Tests cover the world with every feature on.
 - **`sync_ms` finds impacts from fitted paths, not from the nearest frame.** One frame lasts 100 ms, which is as large as the whole target, so frame-level timing is too coarse.
-- **`sync_ms` is measured both ways:** from each visible impact to the nearest sound, and from each sound to the nearest visible impact. Otherwise, noise gets a good score, because it has a sound near every impact. A missing partner counts as 500 ms, and a clip without a clear object has no visible impacts. Sounds within 150 ms of the start or end are left out of the second way, because an impact there cannot be fitted.
+- **`sync_ms` is measured both ways:** from each visible impact to the nearest sound, and from each sound to the nearest visible impact. Otherwise, noise gets a good score, because it has a sound near every impact. A missing partner counts as 500 ms, and a clip without a clear object has no visible impacts. Sounds within 150 ms of the start or end are left out of the second way, because an impact there cannot be fitted. The same holds for sounds at a moment when an object is hidden, or when the path shows that something happened, but not exactly when.

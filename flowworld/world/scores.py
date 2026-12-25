@@ -13,6 +13,7 @@ from flowworld.world.clip import FAST_WORD, FASTEST, MOVES, SLOWEST, YOUR_SPEED,
 from flowworld.world.collide import contact_shape, gap_to, play
 from flowworld.world.colors import COLORS, WALL
 from flowworld.world.render import SHAPES, SQUARE_HALF, TRIANGLE_TIP, coverage, extents
+from flowworld.world.sound import sound_starts
 
 GOOD_FIT = 0.8  # overlap with a perfect drawing of the object
 SOME_OBJECT = 0.7  # below this overlap, the frame shows no object at all
@@ -181,7 +182,9 @@ def judge(looks: list[dict], expected: Clip, size: int) -> dict[str, list]:
         )
         good = follow_crowd(seen["centers"], seen["body"], around, size)
         good &= there[:-2] & there[1:-1] & there[2:]
-        doubt = doubt[:-2] | doubt[1:-1] | doubt[2:]  # a hidden contact could explain a turn
+        doubt = doubt[:-2] | doubt[1:-1] | doubt[2:]  # a hidden contact could explain a turn,
+        ways = np.linalg.norm(np.diff(seen["centers"], axis=0), axis=-1)
+        doubt &= np.maximum(ways[1:], ways[:-1]) <= HIGHEST * size / 32  # but never a jump
         rows["motion"].append((good, fair[:-2] & fair[1:-1] & fair[2:] & (good | ~doubt)))
     return rows
 
@@ -493,6 +496,97 @@ def real_ways(thing: list[dict], start, size: int, frames: int) -> np.ndarray:
             places, _, _ = play(thing, start.astype(float), velocity, size, frames)
             ways.append(places[-1, 0] - places[0, 0])
     return np.array(ways)
+
+
+def score_sound(clips, sounds, expected: list[Clip], fps: int = 10, rate: int = 16_000) -> dict:
+    """How far apart are the impacts that we see, and the sounds that we hear?
+
+    `sync_ms` is measured both ways: from each visible impact to the nearest sound, and from each
+    sound to the nearest visible impact. Otherwise, a sound that never stops would win. A missing
+    partner counts as 500 ms.
+    """
+    to_sound, to_impact = [], []
+    for video, sound, clip in zip(clips, sounds, expected, strict=True):
+        exact, vague = seen_impacts(video, clip)  # in frames
+        starts, last = sound_starts(np.asarray(sound), rate) * fps, len(video) - 1
+        to_sound += [min(abs(starts - hit), default=np.inf) for hit in exact]
+        # Near the ends, we cannot fit a path. So we do not ask for the impact of these sounds.
+        for start in starts[(starts > 1.5) & (starts < last - 1.5)]:
+            if not any(first <= start <= end for first, end in vague):
+                to_impact.append(min(abs(np.array(exact) - start), default=np.inf))
+    parts = [
+        np.minimum(np.array(way) * 1000 / fps, 500).mean() for way in (to_sound, to_impact) if way
+    ]
+    missing = not to_sound or not to_impact
+    return {"sync_ms": 500.0 if missing else float(np.mean(parts)), "impacts_seen": len(to_sound)}
+
+
+def seen_impacts(frames: np.ndarray, expected: Clip) -> tuple[list[float], list[tuple]]:
+    """When do objects hit something? Found from their paths, in frames, and finer than one frame.
+
+    Also returns the times (from, to) in which there may be an impact that we cannot place exactly,
+    for example behind the wall, or two impacts right after each other.
+    """
+    exact, vague, scale = [], [], frames.shape[1] / 32
+    for look, thing in zip(watch(frames, expected), expected.objects, strict=True):
+        seen = look["present"] & look["fair"]
+        vague += [(t - 1, t + 1) for t in np.flatnonzero(~look["fair"])]
+        find = your_impacts if thing.get("yours") else turns
+        found = find(look, seen, expected.actions, scale, frames.shape[1])
+        exact, vague = exact + found[0], vague + found[1]
+    hits = []
+    for hit in sorted(exact):  # two objects that meet turn at the same moment
+        if not hits or hit - hits[-1] > 0.3:
+            hits.append(hit)
+    clear = [(a, b) for a, b in vague if all(hit < a - 1.3 or hit > b + 1.3 for hit in hits)]
+    return hits, clear
+
+
+def turns(look: dict, seen: np.ndarray, actions, scale: float, size: int) -> tuple[list, list]:
+    """Where does a free object change its way? The lines before and after it cross there."""
+    found, vague, place = [], [], look["centers"] / scale
+    for t in range(1, len(place) - 2):
+        if not seen[t - 1 : t + 3].all():
+            continue
+        before, after = place[t] - place[t - 1], place[t + 2] - place[t + 1]
+        turn = before - after
+        if np.linalg.norm(turn) < 0.35:
+            continue
+        # At the time t + x, both lines are at the same place: place[t] + x * before, and
+        # place[t + 1] + (x - 1) * after.
+        apart = place[t + 1] - after - place[t]
+        x = float(apart @ turn / (turn @ turn))
+        miss = np.linalg.norm(x * turn - apart)
+        if np.linalg.norm(turn) >= 1 and -0.1 <= x <= 1.1 and miss < 0.4:
+            found.append((abs(x - 0.5), t, t + x))
+        else:
+            vague.append((t, t + 1))
+    exact = {}  # the steps before and after an impact also see a turn, but at their edge
+    for _, t, hit in sorted(found):
+        if t - 1 not in exact and t + 1 not in exact:
+            exact[t] = hit
+    return list(exact.values()), vague
+
+
+def your_impacts(look, seen, actions, scale: float, size: int) -> tuple[list, list]:
+    """When does your ball hit the edge? Then its step is shorter than the action asks for."""
+    exact, vague, place = [], [], look["centers"]
+    before, after, up, down = extents(look["body"]["shape"], look["body"]["radius"])
+    low, high = np.array([before, up]) - 0.5, size - 0.5 - np.array([after, down])
+    for t in range(1, len(place) - 1):
+        axis = int(actions[t] in (1, 2))
+        way = MOVES[actions[t]][axis]
+        if not way or not seen[t : t + 2].all():
+            continue
+        share = float((place[t + 1] - place[t])[axis] * way / (YOUR_SPEED * scale))
+        room = (high - place[t + 1])[axis] if way > 0 else (place[t + 1] - low)[axis]
+        if share > 0.9 and room > 0.3 * scale:
+            continue
+        if 0.15 <= share <= 0.9 and room < 0.7 * scale:
+            exact.append(t + share)
+        else:
+            vague.append((t, t + 1))
+    return exact, vague
 
 
 def score_pictures(pictures: np.ndarray, labels) -> dict[str, float]:
