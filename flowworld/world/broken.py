@@ -7,6 +7,7 @@ import numpy as np
 from flowworld.world.clip import Clip
 from flowworld.world.colors import COLORS
 from flowworld.world.render import coverage
+from flowworld.world.scores import only_color
 
 
 def frozen(clip: Clip) -> Clip:
@@ -40,6 +41,28 @@ def teleporting(clip: Clip) -> Clip:
         np.ones(len(centers)),
         centers=centers.clip(reach, size - 1 - reach),
     )
+
+
+def jumping_crowd(clip: Clip) -> Clip:
+    """Every fourth picture is replaced by one from another moment, so all objects jump."""
+    order = np.arange(len(clip.frames))
+    order[1::4] = (order[1::4] + len(order) // 2) % len(order)
+    return replace(clip, frames=clip.frames[order])
+
+
+def faded_crowd(clip: Clip) -> Clip:
+    """All objects slowly disappear."""
+    fade = np.linspace(1, 0.1, len(clip.frames))[:, None, None, None]
+    return replace(clip, frames=np.rint(clip.frames * fade).astype(np.uint8))
+
+
+def recolored_crowd(clip: Clip) -> Clip:
+    """The first object has a color that no other object uses."""
+    used = [thing["color"] for thing in clip.objects]
+    old, new = COLORS[used[0]], COLORS[next(name for name in COLORS if name not in used)]
+    mine = only_color(clip.frames, used[0])
+    bright = mine.max(-1, keepdims=True) / max(old)
+    return replace(clip, frames=np.rint(clip.frames - mine + bright * new).astype(np.uint8))
 
 
 def _draw(clip: Clip, color: str, growth: np.ndarray, fade=1.0, centers=None) -> Clip:

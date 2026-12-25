@@ -27,10 +27,25 @@ def clip_batch(
 
     The random numbers come from PyTorch, so a resumed run continues with the same clips.
     """
-    seeds = torch.randint(TRAIN_SEEDS, 2**31, (count,)).tolist()
-    clips = [make_clip(seed, settings=settings) for seed in seeds]
+    clips = random_clips(count, settings)
     labels = torch.tensor([label_of(clip) for clip in clips], device=device)
     return to_model(np.stack([clip.frames for clip in clips]), device), labels
+
+
+def random_clips(count: int, settings: WorldSettings | None = None) -> list[Clip]:
+    """Random training clips with everything that is true about them."""
+    settings = settings or WorldSettings()
+    seeds = torch.randint(TRAIN_SEEDS, 2**31, (count,)).tolist()
+    return [make_clip(seed, settings.features, settings) for seed in seeds]
+
+
+def caption_batch(
+    count: int, settings: WorldSettings | None = None, device="cpu"
+) -> tuple[torch.Tensor, list[str]]:
+    """Random training clips [B, T, C, H, W] from -1 to 1, and their captions."""
+    clips = random_clips(count, settings)
+    frames = np.stack([clip.frames for clip in clips])
+    return to_model(frames, device), [clip.caption for clip in clips]
 
 
 def picture_batch(count: int, size: int = 32, device="cpu") -> tuple[torch.Tensor, torch.Tensor]:
