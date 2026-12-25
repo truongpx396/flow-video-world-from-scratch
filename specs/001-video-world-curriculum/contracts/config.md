@@ -16,6 +16,7 @@ frames = 16
 [model]
 width = 192
 depth = 6
+heads = 6
 patch = 4
 attention = "split"        # full | split (space, then time)
 causal = true
@@ -39,6 +40,7 @@ start_from = "ch11/causal" # optional checkpoint id
 
 [log]
 sample_every_minutes = 5
+save_every_minutes = 5
 ```
 
 ## Rules

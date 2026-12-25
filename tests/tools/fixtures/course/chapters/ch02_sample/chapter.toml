@@ -1,0 +1,20 @@
+id = "ch02"
+slug = "sample"
+title = "A sample chapter"
+part = "I"
+slice = 1
+status = "ready"
+goals = ["Double a number", "Check the answer by hand", "Spot a wrong answer"]
+ideas = ["doubling"]
+needs = []
+tracks = { laptop = "required", single_gpu = "required", scale_up = "optional", practitioner = "skip" }
+exports = ["flowworld/flow/double.py"]
+starts_from = []
+real_model_links = ["https://example.org/model.py"]
+references = ["1. First topic", "2. Second topic", "3. Third topic"]
+last_checked = 2026-12-25
+
+[[runs]]
+config = "smoke.toml"
+hardware = "any laptop"
+result = "ch02-laptop"

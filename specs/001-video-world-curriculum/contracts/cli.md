@@ -25,6 +25,7 @@ python chapters/ch05_video/summary.py --config chapters/ch05_video/configs/lapto
 - Prints hardware, settings file, seed, and expected time, memory, download size, and cost **before** starting.
 - Settings can be changed with `section.key=value`. An unknown key stops the run and suggests the closest match.
 - `--device {auto,cpu,cuda,mps}`. `auto` picks CUDA, then Apple graphics, then CPU.
+- Never overwrites an earlier run: a second run with the same name goes to `<name>-2`.
 - Writes to `runs/<name>/`: `settings.json`, `log.jsonl`, `samples/`, `checkpoints/`, `result.json`.
 - Saves samples at regular intervals, and resumes with `--resume`.
 - Exit codes: `0` success, `1` failure, `2` bad settings, `3` a check failed, `4` out of memory (prints what to reduce, in order).
@@ -34,5 +35,5 @@ python chapters/ch05_video/summary.py --config chapters/ch05_video/configs/lapto
 | Command | Purpose | Slice |
 |---|---|---|
 | `python tools/build_chapters.py [--check]` | Build notebooks, pages, scripts, and library files. `--check` fails on any difference | 1 |
-| `python tools/check_chapters.py` | Check chapter parts, readability, links, and licenses. Also checks the text and links of appendices, `docs/`, and `README.md` | 1 |
+| `python tools/check_chapters.py [--strict]` | Check chapter parts, readability, links, and licenses. Also checks the text and links of appendices, `docs/`, and `README.md`. Gaps in drafts are listed, and fail only with `--strict` | 1 |
 | `python tools/build_reference.py [--check]` | Build the targets page, failure gallery, and ledger from result and failure files | 1 |

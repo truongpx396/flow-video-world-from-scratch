@@ -59,29 +59,29 @@ Every release task also confirms SC-010 to SC-014: all chapter parts, quick runs
 
 ### 2A. Runs and settings
 
-- [ ] T006 [P] Write failing tests in `tests/core/test_config.py`: unknown key stops with a suggestion, `extends` works one level only, `section.key=value` changes work, `run.seed` is required ([config.md](./contracts/config.md))
-- [ ] T007 Implement settings loading in `flowworld/core/config.py` until T006 passes (FR-033)
-- [ ] T008 [P] Write failing tests in `tests/core/test_run.py`: the run folder has every file listed in [cli.md](./contracts/cli.md), a stopped run resumes with identical results, and exit codes match
-- [ ] T009 [P] Write failing tests in `tests/core/test_device.py`, then implement device choice, fastest-precision lookup, and peak memory measurement in `flowworld/core/device.py`. Laptops count total memory in use, including the system. GPU machines count GPU memory
-- [ ] T010 [P] Write failing tests in `tests/core/test_estimate.py`, then implement the estimate printed before each run (time, memory, download, cost) in `flowworld/core/estimate.py` (FR-030)
-- [ ] T011 [P] Write failing tests in `tests/core/test_checkpoint.py` (saved and loaded weights are identical, settings and data identity are kept), then implement safetensors checkpoints in `flowworld/core/checkpoint.py`
-- [ ] T012 Implement run folders, logs, regular samples, time limit, and `--resume` in `flowworld/core/run.py` until T008 passes (FR-029)
-- [ ] T013 Implement reading, writing, and checking of result files in `flowworld/core/results.py`, with tests in `tests/core/test_results.py`. Reference results need at least 3 seeds ([results-and-checkpoints.md](./contracts/results-and-checkpoints.md), FR-031, FR-032, SC-012)
+- [X] T006 [P] Write failing tests in `tests/core/test_config.py`: unknown key stops with a suggestion, `extends` works one level only, `section.key=value` changes work, `run.seed` is required ([config.md](./contracts/config.md))
+- [X] T007 Implement settings loading in `flowworld/core/config.py` until T006 passes (FR-033)
+- [X] T008 [P] Write failing tests in `tests/core/test_run.py`: the run folder has every file listed in [cli.md](./contracts/cli.md), a stopped run resumes with identical results, and exit codes match
+- [X] T009 [P] Write failing tests in `tests/core/test_device.py`, then implement device choice, fastest-precision lookup, and peak memory measurement in `flowworld/core/device.py`. Laptops count total memory in use, including the system. GPU machines count GPU memory
+- [X] T010 [P] Write failing tests in `tests/core/test_estimate.py`, then implement the estimate printed before each run (time, memory, download, cost) in `flowworld/core/estimate.py` (FR-030)
+- [X] T011 [P] Write failing tests in `tests/core/test_checkpoint.py` (saved and loaded weights are identical, settings and data identity are kept), then implement safetensors checkpoints in `flowworld/core/checkpoint.py`
+- [X] T012 Implement run folders, logs, regular samples, time limit, and `--resume` in `flowworld/core/run.py` until T008 passes (FR-029)
+- [X] T013 Implement reading, writing, and checking of result files in `flowworld/core/results.py`, with tests in `tests/core/test_results.py`. Reference results need at least 3 seeds ([results-and-checkpoints.md](./contracts/results-and-checkpoints.md), FR-031, FR-032, SC-012)
 
 ### 2B. Practice World, level 1
 
-- [ ] T014 [P] Write failing tests in `tests/world/test_basic.py`: an unknown feature name is an error, fields for features that are off have the documented empty values, same seed gives the same clip, true positions match the drawn pixels, wall bounces are exact, and field shapes match [practice-world.md](./contracts/practice-world.md) (FR-022, FR-024)
-- [ ] T015 [P] Choose the object colors in `flowworld/world/colors.py`. Add `tests/world/test_colors.py`, which simulates common kinds of color blindness and checks every pair stays distinct (FR-065)
-- [ ] T016 Implement the clip record and level 1 in `flowworld/world/clip.py` and `flowworld/world/render.py` until T014 passes. Settings take a list of `features`, not a level number, so later features can be combined (FR-023)
-- [ ] T017 Write failing tests in `tests/world/test_scores.py`: real clips score at least 0.99, and each broken clip fails its matching score. Add the broken-clip makers for frozen, melting, wrong-color, and teleporting clips in `flowworld/world/broken.py`
-- [ ] T018 Implement `shape`, `steady`, `motion`, and `speed_ratio` in `flowworld/world/scores.py` until T017 passes (FR-025)
+- [X] T014 [P] Write failing tests in `tests/world/test_basic.py`: an unknown feature name is an error, fields for features that are off have the documented empty values, same seed gives the same clip, true positions match the drawn pixels, wall bounces are exact, and field shapes match [practice-world.md](./contracts/practice-world.md) (FR-022, FR-024)
+- [X] T015 [P] Choose the object colors in `flowworld/world/colors.py`. Add `tests/world/test_colors.py`, which simulates common kinds of color blindness and checks every pair stays distinct (FR-065)
+- [X] T016 Implement the clip record and level 1 in `flowworld/world/clip.py` and `flowworld/world/render.py` until T014 passes. Settings take a list of `features`, not a level number, so later features can be combined (FR-023)
+- [X] T017 Write failing tests in `tests/world/test_scores.py`: real clips score at least 0.99, and each broken clip fails its matching score. Add the broken-clip makers for frozen, melting, wrong-color, and teleporting clips in `flowworld/world/broken.py`
+- [X] T018 Implement `shape`, `steady`, `motion`, and `speed_ratio` in `flowworld/world/scores.py` until T017 passes (FR-025)
 
 ### 2C. Trials that could change the shared model
 
 Trial code stays in `trials/` and never moves into chapters unchanged. Run these on a quiet machine. Another program can spoil the timing, as it did in the first attempt.
 
-- [ ] T019 Implement the trial record check in `tools/records.py`, with tests in `tests/tools/test_trial_record.py`: `data-model.md` `Trial.question`, `Trial.pass_bar`, `Trial.fallback`, `Trial.blocks`, `Trial.outcome`, and `Trial.result`
-- [ ] T020 Write `trial.toml` for the four trials **before any run**, using the bars in plan.md: `trials/t01_base_video/`, `trials/t04_actions/`, `trials/t05_few_steps/`, and `trials/t06_sound/`. For the last three, add a smaller bar for the early pass
+- [X] T019 Implement the trial record check in `tools/records.py`, with tests in `tests/tools/test_trial_record.py`: `data-model.md` `Trial.question`, `Trial.pass_bar`, `Trial.fallback`, `Trial.blocks`, `Trial.outcome`, and `Trial.result`
+- [X] T020 Write `trial.toml` for the four trials **before any run**, using the bars in plan.md: `trials/t01_base_video/`, `trials/t04_actions/`, `trials/t05_few_steps/`, and `trials/t06_sound/`. For the last three, add a smaller bar for the early pass
 - [ ] T021 Run trial T1 in `trials/t01_base_video/`: split and full attention with `features = []`, up to 10 hours each. Save scores, sample clips, time, and total memory use in `results/`. Update research.md with the outcome
 - [ ] T022 Run the early pass of trial T4 in `trials/t04_actions/`: a tiny causal model with four arrow actions, using a small throwaway world feature (depends on T021)
 - [ ] T023 Run the early pass of trial T5 in `trials/t05_few_steps/`: one tiny model with each few-step method from research.md D7 (depends on T021)
@@ -90,13 +90,13 @@ Trial code stays in `trials/` and never moves into chapters unchanged. Run these
 
 ### 2D. Smallest chapter tools
 
-- [ ] T026 [P] Write failing tests with one good and several broken sample chapters in `tests/tools/test_build_chapters.py`, `tests/tools/test_check_chapters.py`, and `tests/tools/fixtures/`
-- [ ] T027 Add the chapter record check to `tools/records.py`: `data-model.md` `Chapter.id`, `Chapter.slug`, `Chapter.title`, `Chapter.part`, `Chapter.slice`, `Chapter.status`, `Chapter.goals`, `Chapter.ideas`, `Chapter.needs`, `Chapter.tracks`, `Chapter.milestone`, `Chapter.runs`, `Chapter.exports`, `Chapter.starts_from`, `Chapter.real_model_links`, `Chapter.references`, and `Chapter.last_checked` (FR-001, FR-002). Appendices use the short version of this record
-- [ ] T028 [P] Add the failure record check to `tools/failure_records.py`: `data-model.md` `Failure example.id`, `Failure example.title`, `Failure example.bug`, `Failure example.looks_like`, `Failure example.loss_looks`, `Failure example.caught_by`, and `Failure example.fix`
-- [ ] T029 Adapt Omni's builder into `tools/build_chapters.py`: notebook, page, `summary.py`, and library files, the "What changed" box, result placeholders, and `--check`. Enforce `data-model.md` `Library module.Owner`, `Library module.Order`, and `Library module.Change` (FR-010, FR-011)
-- [ ] T030 [P] Adapt Omni's text rules into `tools/readability.py`: sentence length, reading time, code cell size, and unexplained terms (FR-005, FR-015, FR-016, FR-018)
-- [ ] T031 Adapt Omni's checker into `tools/check_chapters.py`: chapter parts, readability, links, licenses, and accessibility. It must name each missing part. Also check the text and links of `appendices/`, `docs/`, and `README.md`, as chapter-anatomy.md describes (FR-008, FR-015, FR-016, FR-021, FR-065, SC-010). Uses T027, T028, and T030
-- [ ] T032 Implement `tools/build_reference.py`, which makes `docs/targets.md` and `docs/failure_gallery.md` from result and failure files. Test it in `tests/tools/test_build_reference.py`
+- [X] T026 [P] Write failing tests with one good and several broken sample chapters in `tests/tools/test_build_chapters.py`, `tests/tools/test_check_chapters.py`, and `tests/tools/fixtures/`
+- [X] T027 Add the chapter record check to `tools/records.py`: `data-model.md` `Chapter.id`, `Chapter.slug`, `Chapter.title`, `Chapter.part`, `Chapter.slice`, `Chapter.status`, `Chapter.goals`, `Chapter.ideas`, `Chapter.needs`, `Chapter.tracks`, `Chapter.milestone`, `Chapter.runs`, `Chapter.exports`, `Chapter.starts_from`, `Chapter.real_model_links`, `Chapter.references`, and `Chapter.last_checked` (FR-001, FR-002). Appendices use the short version of this record
+- [X] T028 [P] Add the failure record check to `tools/failure_records.py`: `data-model.md` `Failure example.id`, `Failure example.title`, `Failure example.bug`, `Failure example.looks_like`, `Failure example.loss_looks`, `Failure example.caught_by`, and `Failure example.fix`
+- [X] T029 Adapt Omni's builder into `tools/build_chapters.py`: notebook, page, `summary.py`, and library files, the "What changed" box, result placeholders, and `--check`. Enforce `data-model.md` `Library module.Owner`, `Library module.Order`, and `Library module.Change` (FR-010, FR-011)
+- [X] T030 [P] Adapt Omni's text rules into `tools/readability.py`: sentence length, reading time, code cell size, and unexplained terms (FR-005, FR-015, FR-016, FR-018)
+- [X] T031 Adapt Omni's checker into `tools/check_chapters.py`: chapter parts, readability, links, licenses, and accessibility. It must name each missing part. Also check the text and links of `appendices/`, `docs/`, and `README.md`, as chapter-anatomy.md describes (FR-008, FR-015, FR-016, FR-021, FR-065, SC-010). Uses T027, T028, and T030
+- [X] T032 Implement `tools/build_reference.py`, which makes `docs/targets.md` and `docs/failure_gallery.md` from result and failure files. Test it in `tests/tools/test_build_reference.py`
 
 **Checkpoint**: the trials have answers, the scorers are proven, and a sample chapter builds and passes the checks.
 

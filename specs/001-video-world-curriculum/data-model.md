@@ -41,11 +41,11 @@ A short experiment that answers one question before chapters are written (FR-060
 | Field | Rules |
 |---|---|
 | `question` | one sentence |
-| `pass_bar` | numbers chosen **before** the run |
+| `pass_bar` | numbers (`min`, `max`) chosen **before** the run. May have an `early` and a `full` part |
 | `fallback` | what changes if it fails |
 | `blocks` | slices or chapters that wait for it |
 | `outcome` | `open`, `passed`, `failed`, or `changed` (target corrected in the spec) |
-| `result` | id in `results/` |
+| `result` | id in `results/`, empty while the trial is open |
 
 Trial code is throwaway. It never moves into chapters unchanged.
 
@@ -75,7 +75,7 @@ Defined in [contracts/practice-world.md](./contracts/practice-world.md). Clips a
 |---|---|
 | `id`, `title` | unique |
 | `bug` | the one-line change that causes it |
-| `looks_like` | plain words plus a preview file |
+| `looks_like` | plain words (`text`) plus a preview file (`preview`) |
 | `loss_looks` | `normal`, `high`, or `explodes` |
 | `caught_by` | the test or score that detects it |
 | `fix` | one or two sentences |

@@ -1,0 +1,13 @@
+question = "Can the reference laptop train the base video model within 10 hours, and is split or full attention better?"
+fallback = "Fewer frames or a larger patch, then correct the spec"
+blocks = ["slice 1"]
+outcome = "open"
+result = ""
+
+[pass_bar]
+shape = { min = 0.9 }
+steady = { min = 0.9 }
+motion = { min = 0.9 }
+speed_ratio = { min = 0.8, max = 1.2 }
+minutes = { max = 600 }
+peak_memory_gb = { max = 16 }
