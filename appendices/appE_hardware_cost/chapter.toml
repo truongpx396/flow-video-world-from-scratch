@@ -1,0 +1,8 @@
+id = "appE"
+slug = "hardware_cost"
+title = "Hardware and cost"
+part = "appendix"
+slice = 2
+status = "draft"
+references = ["14. What training costs", "11. Efficiency: train and sample faster"]
+last_checked = 2026-12-25
