@@ -329,7 +329,7 @@ print("the gradients are the same:",
 **Expected output:**
 
 ```text
-each worker holds a part of the weights: [26, 24] of 50
+each worker holds a part of the weights: [28, 24] of 52
 the gradients are the same: True
 ```
 

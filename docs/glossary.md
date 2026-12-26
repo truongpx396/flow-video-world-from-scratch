@@ -156,6 +156,7 @@ Short explanations of the words in this course. Each chapter also explains a wor
 - **balancing**: a small extra loss, so that every expert gets a fair share of the tokens.
 - **compute budget**: how many calculations you can pay for. Hours on a graphics card are one way to say it.
 - **data parallel**: several graphics cards hold the same model. Each one looks at other examples, and they average their gradients.
+- **Direct Preference Optimization (DPO)**: tuning with preference pairs. The model gets better at the winner of a pair, and worse at the loser, compared with a frozen copy.
 - **expert**: one of several networks that share the work. Only one or a few of them work at a time.
 - **fine-tuning**: training a finished model a little more, for a new task or a new subject.
 - **fooling the judge**: a model finds a way to please the judge that we did not want. Its usual name is reward hacking.

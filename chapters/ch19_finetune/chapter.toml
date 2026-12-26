@@ -1,0 +1,33 @@
+id = "ch19"
+slug = "finetune"
+title = "Teach a finished model something new"
+part = "V"
+slice = 5
+status = "draft"
+goals = [
+    "Tune a model with small add-on tables",
+    "Teach it a new object from few clips",
+    "Tune it with pairs and a judge",
+    "Notice when a model fools the judge",
+]
+ideas = ["fine-tuning", "Low-Rank Adaptation (LoRA)", "preference pair", "reference model", "fooling the judge"]
+needs = ["ch05", "ch06"]
+tracks = { laptop = "optional", single_gpu = "required", scale_up = "required", practitioner = "required" }
+exports = ["flowworld/train/lora.py", "flowworld/train/preference.py"]
+starts_from = []
+real_model_links = [
+    "https://github.com/huggingface/peft/blob/main/src/peft/tuners/lora/layer.py",
+    "https://github.com/SalesforceAIResearch/DiffusionDPO/blob/main/train.py",
+]
+references = ["9. Joint audio and video", "11. Efficiency: train and sample faster", "15. License traps"]
+last_checked = 2026-12-26
+
+[[runs]]
+config = "smoke.toml"
+hardware = "any laptop"
+result = "ch19-smoke"
+
+[[runs]]
+config = "laptop.toml"
+hardware = "reference laptop"
+result = "ch19-laptop"

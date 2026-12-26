@@ -1,0 +1,23 @@
+# First a model without triangles. Then a new object, and tuning with a judge.
+[run]
+seed = 0
+max_hours = 3.0                # start nothing new after 3 hours
+
+[world]
+size = 32                      # pixels per side
+frames = 16                    # frames per clip
+
+[model]
+width = 192                    # numbers per token
+depth = 6                      # blocks: three for space, three for time
+heads = 6                      # questions that each token asks at once
+patch = 4                      # pixels per side of a patch
+
+[flow]
+time_sampling = "logit-normal" # which flow times to practice: uniform | logit-normal
+steps = 20                     # steps from noise to a clip
+
+[train]
+steps = 8000                   # for the first model. The experiments get parts of it
+batch = 16                     # clips per training step
+lr = 1e-3                      # learning rate: how far each step changes the model

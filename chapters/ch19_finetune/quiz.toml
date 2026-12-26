@@ -1,0 +1,35 @@
+[[questions]]
+question = "Why does the second small table of LoRA start with zeros?"
+options = [
+    "To save memory",
+    "So that the model behaves exactly as before at the start",
+    "Because zeros learn faster",
+]
+answer = 2
+explanation = "The result of the small tables is added. With zeros, they add nothing, so the tuning starts from the finished model."
+
+[[questions]]
+question = "A table has 2,000 × 2,000 weights. How many weights does LoRA with rank 10 train for it?"
+options = ["20,000", "40,000", "400,000"]
+answer = 2
+explanation = "There are two tables with 2,000 × 10 weights each. This is 1% of 4,000,000."
+
+[[questions]]
+question = "What does the frozen copy do in preference tuning?"
+options = [
+    "It judges the clips",
+    "It makes the clips",
+    "It shows how far the model has moved, so that the tuning does not break it",
+]
+answer = 3
+explanation = "The loss compares each error with that of the copy. A large strength keeps the model near it."
+
+[[questions]]
+question = "After the tuning, the judge is happier, but `speed_ratio` fell from 1.0 to 0.6. What happened?"
+options = [
+    "The judge preferred slow clips, maybe without knowing it",
+    "The model needs more rounds",
+    "The videos are now better in every way",
+]
+answer = 1
+explanation = "Slow clips have fewer mistakes. So they win more often, and the model learns to be slow."
