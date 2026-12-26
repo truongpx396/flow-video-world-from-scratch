@@ -10,6 +10,7 @@
 # ![Diagram: a sound goes through the encoder and becomes 64 sound tokens. A sound model works only on these tokens and starts from noise. The decoder turns them back into a sound](media/overview.png)
 #
 # Listen first: here are [three sounds of our world](media/original.wav), and [the same sounds after shrinking and rebuilding](media/rebuilt.wav).
+# ![Two long waveforms, one above the other. Both show the same short sounds at the same moments, and each sound fades away](media/listen.png)
 #
 # ## At a glance
 #

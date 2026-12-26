@@ -68,6 +68,7 @@ An unknown feature name is an error. Without `collisions`, objects pass in front
 | `drift` | How do the other scores change per 10 seconds of video? The unit is points per 10 seconds, and below 0 means worse. `score_over_time` gives the curves, and `drift` their slope | ch13 |
 | `variety`, `travel` | How different are many videos from the same first picture, and how far does the free object go? 1 means as much as in the real world. `variety(videos, expected)` gives both, for worlds with one free object and no wall | ch14 |
 | `sync_ms` | Average gap between a visible impact and its own sound, in milliseconds. `score_sound(clips, sounds, expected)` gives it, because it needs many clips. `impacts_seen` tells how many impacts it used | ch16 |
+| `pitch`, `clean` | For single tones, from `score_tones(sounds, shapes)` in `flowworld/world/sound.py`: how many have the right pitch, and how much of each sound is a clean tone and not noise | ch15 |
 
 ## Rules
 

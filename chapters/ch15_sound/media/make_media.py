@@ -4,8 +4,11 @@ Run: python chapters/ch15_sound/media/make_media.py
 """
 
 import sys
+import wave
 from pathlib import Path
 
+import matplotlib.pyplot as plt
+import numpy as np
 import torch
 
 MEDIA = Path(__file__).resolve().parent
@@ -49,6 +52,20 @@ def listen():
         rebuilt = model.decode(model.encode(sounds))
     for name, sound in (("original", sounds), ("rebuilt", rebuilt)):
         save_wav(MEDIA / f"{name}.wav", sound.flatten().cpu().numpy())
+    draw_sounds()
+
+
+def draw_sounds():
+    """The same two sound files as waveforms, for everyone who cannot hear them."""
+    _, axes = plt.subplots(2, 1, figsize=(8, 2.8), sharex=True, sharey=True)
+    for axis, name in zip(axes, ("original", "rebuilt"), strict=True):
+        with wave.open(str(MEDIA / f"{name}.wav")) as file:
+            sound = np.frombuffer(file.readframes(file.getnframes()), "<i2") / 32767
+            axis.plot(np.arange(len(sound)) / file.getframerate(), sound, linewidth=0.5)
+        axis.set_ylabel(name)
+    axes[1].set_xlabel("seconds")
+    plt.tight_layout()
+    plt.savefig(MEDIA / "listen.png")
 
 
 def main():
