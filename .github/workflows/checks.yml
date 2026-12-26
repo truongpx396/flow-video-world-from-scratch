@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        part: [pages, library, pages run, chapters 00-09, chapters 10-16]
+        part: [pages and capstone, library, pages run, chapters 00-09, chapters 10-21]
     defaults:
       run:
         shell: bash
@@ -40,20 +40,29 @@ jobs:
         run: uv sync --locked
 
       - name: Code style
-        if: ${{ matrix.part == 'pages' }}
+        if: ${{ matrix.part == 'pages and capstone' }}
         run: uv run ruff check .
 
       - name: Generated files match their sources
-        if: ${{ !cancelled() && matrix.part == 'pages' }}
+        if: ${{ !cancelled() && matrix.part == 'pages and capstone' }}
         run: uv run python tools/build_chapters.py --check
 
       - name: Targets, gallery, and ledger match results
-        if: ${{ !cancelled() && matrix.part == 'pages' }}
+        if: ${{ !cancelled() && matrix.part == 'pages and capstone' }}
         run: uv run python tools/build_reference.py --check
 
       - name: Chapter parts, readability, links, licenses
-        if: ${{ !cancelled() && matrix.part == 'pages' }}
+        if: ${{ !cancelled() && matrix.part == 'pages and capstone' }}
         run: uv run python tools/check_chapters.py
+
+      - name: Shared report cards
+        if: ${{ !cancelled() && matrix.part == 'pages and capstone' }}
+        run: uv run python tools/check_leaderboard.py --check
+
+      - name: The smallest capstone, in under 30 minutes (SC-005)
+        if: ${{ !cancelled() && matrix.part == 'pages and capstone' }}
+        timeout-minutes: 30
+        run: uv run flowworld capstone --tier smoke --device cpu
 
       - name: Tests of the library and the tools
         if: ${{ matrix.part == 'library' }}
@@ -67,6 +76,6 @@ jobs:
         if: ${{ matrix.part == 'chapters 00-09' }}
         run: uv run pytest chapters/ch0* -m "not gpu and not network"
 
-      - name: Tests of chapters 10 to 16
-        if: ${{ matrix.part == 'chapters 10-16' }}
-        run: uv run pytest chapters/ch1* -m "not gpu and not network"
+      - name: Tests of chapters 10 to 21
+        if: ${{ matrix.part == 'chapters 10-21' }}
+        run: uv run pytest chapters/ch1* chapters/ch2* -m "not gpu and not network"
