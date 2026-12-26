@@ -213,6 +213,50 @@ Does your result look wrong? Find the picture that looks most like it. Every bug
 - **Fix:** Count all positions in seconds, or in ticks of a second.
 - **Chapter:** 16
 
+## One expert does nearly all the work
+
+![Normal videos, but the model is not better than one with a single expert](../chapters/ch17_scale/media/shares.png)
+
+- **Looks like:** Normal videos, but the model is not better than one with a single expert
+- **Loss:** normal
+- **The bug:** `loss = flow_loss  # and nothing about balance`
+- **Caught by:** the share of tokens of each expert, compared with the fair share
+- **Fix:** Add the balancing loss with a small weight, and log the largest share.
+- **Chapter:** 17
+
+## Every worker gets the same data
+
+![Normal results, but two cards learn no more than one](../chapters/ch18_many_gpus/media/same_data.png)
+
+- **Looks like:** Normal results, but two cards learn no more than one
+- **Loss:** normal
+- **The bug:** `torch.manual_seed(seed)  # the same seed in every worker`
+- **Caught by:** check_different: the workers compare their first batch
+- **Fix:** Give each worker its own seed, or its own part of the files.
+- **Chapter:** 18
+
+## The judge is happy, but the clips stop moving
+
+![Calm clips without mistakes, in which less and less happens](../chapters/ch19_finetune/media/judge.png)
+
+- **Looks like:** Calm clips without mistakes, in which less and less happens
+- **Loss:** normal
+- **The bug:** `pairs = pair_up(marks)  # any clip can meet any other, for many rounds`
+- **Caught by:** a second score that the judge does not see, such as speed_ratio
+- **Fix:** Let clips with similar motion meet, and stop when the second score falls.
+- **Chapter:** 19
+
+## The smallest model of all flickers
+
+![Spots in the background that jump from frame to frame](../chapters/ch20_ship/media/flicker.png)
+
+- **Looks like:** Spots in the background that jump from frame to frame
+- **Loss:** normal
+- **The bug:** `small = shrink(model, bits=4, keep=())  # also the first and the last layer`
+- **Caught by:** the flicker, compared with the videos of the original model
+- **Fix:** Shrink one part at a time, and keep the few layers that hurt most.
+- **Chapter:** 20
+
 ## The compressed clips are older than the autoencoder
 
 ![Wrong colors and broken shapes, although the autoencoder rebuilds fresh clips well](../chapters/ch21_capstone/media/stale.png)

@@ -7,6 +7,7 @@ from flowworld.core.budget import Clips, training_work, work_per_clip
 from flowworld.models.dit import Block, DiT
 from flowworld.models.moe import ExpertLayer, NoiseExperts, use_experts
 from flowworld.models.video_dit import VideoDiT
+from flowworld.models.window_attention import use_windows
 
 
 def test_the_formula_of_the_page():
@@ -20,6 +21,14 @@ def test_one_expert_equals_a_normal_layer():
     x = torch.randn(2, 3, 5, 16)
     assert torch.allclose(alone(x), normal(x), atol=1e-6)
     assert alone.uneven.item() == pytest.approx(1)
+
+
+def test_new_layers_live_where_the_model_lives():
+    model = VideoDiT(16, 2, 2, 8, 7, 16, attention="full")
+    model = model.to("meta")  # a pretend device, so no GPU is needed
+    use_experts(model)
+    use_windows(model, window=2)
+    assert {weight.device.type for weight in model.parameters()} == {"meta"}
 
 
 def test_the_answer_counts_as_much_as_the_router_trusts():

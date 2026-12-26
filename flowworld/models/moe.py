@@ -36,7 +36,8 @@ def use_experts(model, experts=4, active=1):
     """Replace the thinking part of each block. Returns the new layers."""
     layers = []
     for block in model.blocks:
-        block.think = ExpertLayer(block.think[0].in_features, experts, active)
+        old = block.think[0].weight
+        block.think = ExpertLayer(old.shape[1], experts, active).to(old.device)
         layers.append(block.think)
     return layers
 

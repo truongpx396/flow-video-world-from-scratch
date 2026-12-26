@@ -239,7 +239,8 @@ def use_experts(model, experts=4, active=1):
     """Replace the thinking part of each block. Returns the new layers."""
     layers = []
     for block in model.blocks:
-        block.think = ExpertLayer(block.think[0].in_features, experts, active)
+        old = block.think[0].weight
+        block.think = ExpertLayer(old.shape[1], experts, active).to(old.device)
         layers.append(block.think)
     return layers
 
@@ -404,7 +405,7 @@ def use_windows(model, window, causal=False):
     for block in model.blocks:
         old, patches = block.ask, len(model.places)
         block.ask = WindowAttention(len(old.out.bias), old.heads, patches, window, causal)
-        block.ask.load_state_dict(old.state_dict())
+        block.ask.to(old.out.bias.device).load_state_dict(old.state_dict())
     return model
 
 # %% [markdown]

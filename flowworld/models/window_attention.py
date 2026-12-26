@@ -59,5 +59,5 @@ def use_windows(model, window, causal=False):
     for block in model.blocks:
         old, patches = block.ask, len(model.places)
         block.ask = WindowAttention(len(old.out.bias), old.heads, patches, window, causal)
-        block.ask.load_state_dict(old.state_dict())
+        block.ask.to(old.out.bias.device).load_state_dict(old.state_dict())
     return model
