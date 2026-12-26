@@ -583,17 +583,19 @@ import matplotlib.pyplot as plt
 from flowworld.world.batches import grid, to_frames
 
 greedy = shrink(model, bits=4, keep=())
-shows = {"original": original, "4 bits, with care": videos(careful),
-         "4 bits everywhere": videos(greedy)}  # fmt: skip
+made = {"4 bits, with care": videos(careful), "4 bits everywhere": videos(greedy)}
 saved = 1 - megabytes(greedy) / megabytes(careful)
 print("it saves less than a quarter of the small model:", saved < 0.25)
 print("the error grows by more than 40%:", error(greedy) / original_error > 1.4)
-jumps = [flicker(shows[name], original) for name in list(shows)[1:]]
+jumps = [flicker(ours, original) for ours in made.values()]
 print("the flicker is more than 1.4 times as strong:", jumps[1] > 1.4 * jumps[0])
 
+rows = {"original video": original[2]}
+rows |= {f"mistakes of {name}, 5 times as bright": 10 * (ours[2] - original[2]).abs() / 2 - 1
+         for name, ours in made.items()}  # fmt: skip
 figure, axes = plt.subplots(3, 1, figsize=(7, 3.6))
-for axis, (name, frames) in zip(axes, shows.items(), strict=True):
-    axis.imshow(grid(to_frames(frames[2]), columns=8))
+for axis, (name, frames) in zip(axes, rows.items(), strict=True):
+    axis.imshow(grid(to_frames(frames), columns=8))
     axis.set_title(name, fontsize=9)
     axis.axis("off")
 plt.tight_layout()
@@ -608,9 +610,11 @@ plt.show()
 # the flicker is more than 1.4 times as strong: True
 # ```
 #
-# ![Three rows with the 8 frames of one video. The original is clean. With care, there are only small changes. With 4 bits everywhere, the background is spotted, and the spots change from frame to frame](media/flicker.png)
+# ![Three rows with the 8 frames of one video. The first row is the original. The other two show only the mistakes, made brighter. With care, they are few and dark. With 4 bits everywhere, there are many bright spots, and they change from frame to frame](media/flicker.png)
 #
-# **You saved a few kilobytes, and got spots that jump from frame to frame.** In a single picture, you may not notice them. In a video, they flicker.
+# Our tiny model draws rough videos even before we touch it. So the picture shows only what the small numbers have changed.
+#
+# **You saved a few kilobytes, and got mistakes that jump from frame to frame.** In a single picture, you may not notice them. In a video, they flicker.
 #
 # **How to detect it:** compare with the videos of the original model, with the same noise. And look at moving videos, not at single frames.
 #
