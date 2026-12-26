@@ -70,14 +70,30 @@ def score(clip: np.ndarray | Clip, expected: Clip | None = None) -> dict[str, fl
     }
 
 
-def score_crowd(frames: np.ndarray, expected: Clip) -> dict[str, float]:
-    """The scores for several objects, walls, and actions. Each is an average over the objects."""
-    looks, size = watch(frames, expected), frames.shape[1]
-    result = {name: average(rows) for name, rows in judge(looks, expected, size).items()}
-    result["speed_ratio"] = free_speed(looks, expected, size)
-    result["memory"] = returns(looks, expected, size)
+def score_crowd(frames: np.ndarray, expected: Clip, start: int = 0) -> dict[str, float]:
+    """The scores for several objects, walls, and actions. Each is an average over the objects.
+
+    The frames before `start` were given to the model, so they do not count.
+    """
+    looks, size, made = watch(frames, expected), frames.shape[1], slice(start, None)
+    result = {name: average(rows, made) for name, rows in judge(looks, expected, size).items()}
+    result["speed_ratio"] = free_speed(looks, expected, size, made)
+    result["memory"] = returns(looks, expected, size, start)
     order = ("shape", "steady", "motion", "speed_ratio", "action", "memory")
     return {name: result[name] for name in order if not np.isnan(result.get(name, np.nan))}
+
+
+def steps_judged(clips, expected: list[Clip], start: int = 0) -> int:
+    """How many steps of your object stand behind the score `action`?
+
+    Near a contact or a wall, nobody can say what the right step is. So in a full world, most steps
+    do not count. A broken video can hide nearly all of them, and then `action` means nothing.
+    """
+    count = 0
+    for frames, truth in zip(clips, expected, strict=True):
+        rows = judge(watch(frames, truth), truth, frames.shape[1])
+        count += sum(int(fair[start:].sum()) for _, fair in rows.get("action", []))
+    return count
 
 
 def average(rows: list, where=slice(None)) -> float:
@@ -243,7 +259,7 @@ def free_speed(looks: list[dict], expected: Clip, size: int, where=slice(None)) 
     return common_speed(paths, size, fair) / real
 
 
-def returns(looks: list[dict], expected: Clip, size: int) -> float:
+def returns(looks: list[dict], expected: Clip, size: int, start: int = 0) -> float:
     """How many hidden objects come back with the right look, and at the right place?"""
     results = []
     for k, seen in enumerate(looks):
@@ -251,7 +267,7 @@ def returns(looks: list[dict], expected: Clip, size: int) -> float:
         good = seen["right"] & (away <= SAME_PLACE * size / 32)
         hidden = False
         for t, share in enumerate(expected.visible[:, k]):
-            if hidden and share >= 0.99:  # it may come back a moment too late
+            if hidden and share >= 0.99 and t >= start:  # it may come back a moment too late
                 results.append(good[t : t + 3][expected.visible[t : t + 3, k] >= 0.99].any())
             hidden = share <= 0.01 or (hidden and share < 0.99)
     return float(np.mean(results)) if results else np.nan

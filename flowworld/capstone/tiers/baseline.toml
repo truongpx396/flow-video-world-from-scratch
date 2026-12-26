@@ -1,0 +1,46 @@
+# One day on a GPU with 24 GB: a larger world with more details, still without pretrained parts.
+[run]
+seed = 0
+max_hours = 22.0               # the limit for the training stages together
+
+[world]
+features = ["collisions", "hiding", "actions", "sound"] # everything at once
+size = 64                      # pixels per side
+frames = 32                    # frames per clip, and the reach of the memory
+
+[model]
+width = 384                    # numbers per token of the picture. Sound has 96 in its own stream
+depth = 8                      # blocks: four for space, four for time
+heads = 6                      # questions that each token asks at once
+patch = 2                      # latents per side of a patch
+causal = true                  # no frame looks at a later one
+space = "latent"               # the frame autoencoder of chapter 07 makes frames 4 times smaller
+conditions = ["image", "action"] # a starting picture, and a button for each frame
+sound = "two-stream"           # a small second model for the sound
+
+[flow]
+time_sampling = "logit-normal" # which flow times to practice: uniform | logit-normal
+frame_noise = "per-frame"      # each frame has its own flow time
+steps = 5                      # Heun steps per frame of the slow world
+
+[train]
+batch = 16                     # clips per training step
+optimizer = "muon+adamw"       # adamw | muon+adamw (chapter 08)
+lr = 6e-4                      # learning rate: how far each step changes the model
+
+[plan]
+clips = 50000                  # clips in the training data. They need about 25 GB on the disk
+sound_codec_steps = 6000
+picture_codec_steps = 20000
+base_steps = 150000
+world_steps = 150000
+sound_steps = 120000
+fast_steps = 15000
+base_hours = 6.0               # each training stage stops cleanly at its limit
+world_hours = 6.0
+sound_hours = 6.0
+fast_hours = 4.0
+fast_batch = 4                 # the last stage runs three models at once
+draw_steps = 2                 # steps per frame of the finished world
+exam_clips = 64                # test videos. In most of their steps, it is too crowded to judge
+play_seconds = 60              # how long we measure the speed
