@@ -64,6 +64,7 @@ An unknown feature name is an error. Without `collisions`, objects pass in front
 | `action` | Does the controlled object move as commanded? Steps next to a contact or behind the wall do not count | ch12 |
 | `memory` | After hiding, does the object return with the right look and place? Left out if nothing returns | ch13 |
 | `drift` | How do the other scores change per 10 seconds of video? The unit is points per 10 seconds, and below 0 means worse. `score_over_time` gives the curves, and `drift` their slope | ch13 |
+| `variety`, `travel` | How different are many videos from the same first picture, and how far does the free object go? 1 means as much as in the real world. `variety(videos, expected)` gives both, for worlds with one free object and no wall | ch14 |
 | `sync_ms` | Average gap between a visible impact and its sound, in milliseconds | ch16 |
 
 ## Rules

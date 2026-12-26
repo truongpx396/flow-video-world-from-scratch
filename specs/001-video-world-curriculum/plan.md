@@ -52,11 +52,11 @@ There are no unresolved `NEEDS CLARIFICATION` items. Open performance questions 
 | VII. No Unmeasured Numbers | Pass | Chapters can show a course number only through a result file. Trial numbers stay in research.md |
 | VIII. Reproducible by Default | Pass | Lockfile, recorded seeds, unknown settings are errors, runs resume |
 | IX. Simple, Single-Source | Pass, with additions justified in [Complexity Tracking](#complexity-tracking) | Each library file has one owner. Later chapters add files and never edit earlier ones |
-| X. Ship Finished Slices | Pass, with four exceptions in [Complexity Tracking](#complexity-tracking) | Slice order below. Every slice has trials before its chapters. The owner checks each slice against the constitution before release, approves the pilot, and public feedback is reviewed between slices. Tools are scheduled with the slice that first needs them |
+| X. Ship Finished Slices | Pass, with five exceptions in [Complexity Tracking](#complexity-tracking) | Slice order below. Every slice has trials before its chapters. The owner checks each slice against the constitution before release, approves the pilot, and public feedback is reviewed between slices. Tools are scheduled with the slice that first needs them |
 
-**Result**: four recorded exceptions to Principle X, for chapters 01 to 13 (see [Complexity Tracking](#complexity-tracking)). Principles V and VII have no exceptions.
+**Result**: five recorded exceptions to Principle X, for chapters 01 to 14 (see [Complexity Tracking](#complexity-tracking)). Principles V and VII have no exceptions.
 
-The owner approved the tone and depth of the pilot, chapter 02, on 2026-12-25 (T040). The trial review (T025) is still open. Until it is done, chapters 01 to 13 stay drafts. The exceptions below say why they were written anyway.
+The owner approved the tone and depth of the pilot, chapter 02, on 2026-12-25 (T040). The trial review (T025) is still open. Until it is done, chapters 01 to 14 stay drafts. The exceptions below say why they were written anyway.
 
 ## Trials
 
@@ -198,14 +198,15 @@ tests/                       # library, world, tools, and contract tests
 
 ## Complexity Tracking
 
-Four exceptions to Principle X (FR-060):
+Five exceptions to Principle X (FR-060):
 
 | Exception | Why needed | Simpler option rejected because |
 |---|---|---|
 | Chapter 02 is written before the trials T1 and T4–T6 are finished and reviewed (T025) | The project owner asked for the pilot on 2026-12-25. It uses 2D points only, so no trial can change its content: the trials are about video, actions, few steps, and sound. This exception covers chapter 02 only | Waiting for the trials delays the review of tone and depth, which every later chapter depends on |
 | Chapters 01 and 03 to 06 are written before the trial review (T025) | The project owner asked for them on 2026-12-25. Chapters 01, 03, and 04 use no video. Chapters 05 and 06 depend on T1. If T1 fails, the settings and texts of 05 and 06 must change. All five stay `draft`, so no learner is sent to them. T025 still blocks chapter 00 | Waiting for the trials keeps the owner from seeing the text and code. The trials need many hours of computer time |
 | Chapters 07 to 10 are written before trials T2 and T3 are run and reviewed (T080, T083–T085) | The project owner asked for phase 4 on 2026-12-25. The trials now use the code of the chapters, so they test exactly what learners get. If T2 or T3 fails, the settings and texts of chapters 07, 08, and 10 must change, and SC-008 must be corrected openly. All four stay `draft` until they are measured | Waiting for the trials keeps the owner from seeing the text and code. The trials need many hours on the reference laptop, plugged in and with other programs closed |
-| Chapters 11 to 13 are written before the slice 2 feedback is reviewed (T115), and before the full passes of T4 and T5 are run and reviewed (T118–T120) | The project owner asked for phase 5 on 2026-12-25. No learner feedback exists yet, because no slice is released. If T4 misses its bar, the settings and texts of chapters 12 and 13 must change, and the spec must be corrected openly. T5 is about few steps, so it still blocks chapter 14. All three stay `draft` until they are measured | Waiting for the trials keeps the owner from seeing the text and code. The trials need many hours on the reference laptop, plugged in and with other programs closed |
+| Chapters 11 to 13 are written before the slice 2 feedback is reviewed (T115), and before the full passes of T4 and T5 are run and reviewed (T118–T120) | The project owner asked for phase 5 on 2026-12-25. No learner feedback exists yet, because no slice is released. If T4 misses its bar, the settings and texts of chapters 12 and 13 must change, and the spec must be corrected openly. T5 is about few steps, so it matters for chapter 14 (next row). All three stay `draft` until they are measured | Waiting for the trials keeps the owner from seeing the text and code. The trials need many hours on the reference laptop, plugged in and with other programs closed |
+| Chapter 14 is written before the full pass of T5 is run and reviewed (T119, T120) | The project owner asked for phase 6 on 2026-12-26. So the default few-step method is still open in `research.md` D7, and the chapter teaches all three methods without a recommendation. If T5 shows that one of them fails at this size, the chapter must say so. It stays `draft` until it is measured | Waiting for T5 keeps the owner from seeing the text, the code, and the live demo. The demo does not depend on T5 |
 
 There are no other violations. Principle IX asks for new dependencies and tools to be justified here.
 

@@ -256,12 +256,12 @@ Trial code stays in `trials/` and never moves into chapters unchanged. Run these
 
 **Independent test**: starting from the provided slow world model, quickstart.md check 12 passes on the reference laptop.
 
-- [ ] T134 [P] [US4] Write failing tests in `tests/play/test_protocol.py`: message formats, the binary header, and an action id returned with its frame ([live-demo.md](./contracts/live-demo.md))
-- [ ] T135 [US4] Add `aiohttp`, then implement the server in `flowworld/play/server.py` and the page in `flowworld/play/page.html` until T134 passes. Show frame rate, response delay, the current action, and a text description of the scene (FR-046, FR-065)
-- [ ] T136 [US4] Implement `flowworld/cli/play.py`: open the browser, warn when the model is slower than the target, and support `--host`
-- [ ] T137 [P] [US4] Write failing tests in `chapters/ch14_few_steps/tests/`: a perfect teacher gives zero correction, a shortcut model with tiny steps matches flow matching, no future leak in the few-step model, and one batch can be memorized
-- [ ] T138 [US4] Build `chapters/ch14_few_steps/main.py` and `configs/`: learning from a teacher, learning on own outputs, and a shortcut model with no teacher. Export `flowworld/train/distill.py`, `flowworld/train/shortcut.py`, and `flowworld/flow/few_step.py` (FR-041)
-- [ ] T139 [US4] Write the remaining parts of `chapters/ch14_few_steps/`, milestone 4, with a table of speed, quality, variety, and training cost. Planned bug: the fast model loses variety and nearly stops moving
+- [X] T134 [P] [US4] Write failing tests in `tests/play/test_protocol.py`: message formats, the binary header, and an action id returned with its frame ([live-demo.md](./contracts/live-demo.md))
+- [X] T135 [US4] Add `aiohttp`, then implement the server in `flowworld/play/server.py` and the page in `flowworld/play/page.html` until T134 passes. Show frame rate, response delay, the current action, and a text description of the scene (FR-046, FR-065)
+- [X] T136 [US4] Implement `flowworld/cli/play.py`: open the browser, warn when the model is slower than the target, and support `--host`
+- [X] T137 [P] [US4] Write failing tests in `chapters/ch14_few_steps/tests/`: a perfect teacher gives zero correction, a shortcut model with tiny steps matches flow matching, no future leak in the few-step model, and one batch can be memorized
+- [X] T138 [US4] Build `chapters/ch14_few_steps/main.py` and `configs/`: learning from a teacher, learning on own outputs, and a shortcut model with no teacher. Export `flowworld/train/distill.py`, `flowworld/train/shortcut.py`, and `flowworld/flow/few_step.py` (FR-041)
+- [X] T139 [US4] Write the remaining parts of `chapters/ch14_few_steps/`, milestone 4, with a table of speed, quality, variety, and training cost. Planned bug: the fast model loses variety and nearly stops moving
 - [ ] T140 [US4] Run `chapters/ch14_few_steps/configs/laptop.toml` with 3 seeds, up to 10 hours each. Measure live play for 60 seconds, compare with SC-006 and SC-009, save `results/ch14-laptop.json`, and set the chapter to `ready`
 - [ ] T141 [P] [US4] Add the few-step guide to `docs/decisions.md`, with measured numbers only (FR-050)
 - [ ] T142 [US4] OWNER: run `notebooks/cloud_start.ipynb` on a free cloud NVIDIA GPU for the slice 3 chapters: tests marked `gpu`, and smoke runs. Record the GPU name, date, and any failure in `docs/hardware_notes.md`, then fix or document each difference. If no free GPU is available, say so in `CHANGELOG.md`

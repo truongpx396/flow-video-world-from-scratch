@@ -16,7 +16,7 @@ python chapters/ch05_video/summary.py --config chapters/ch05_video/configs/lapto
 | `flowworld score RUN_OR_CLIP` | Print scores next to the expected range | 1 |
 | `flowworld fetch ID` | Download a checkpoint and verify its checksum | 2 |
 | `flowworld ledger [--config {laptop,smoke}] [--resume] [--save]` | Measure each efficiency technique on this machine. `--save` is for authors and writes to `results/` | 2 |
-| `flowworld play [CHECKPOINT]` | Open the live world in a browser ([live-demo.md](./live-demo.md)) | 3 |
+| `flowworld play [CHECKPOINT] [--host HOST] [--port N] [--fps N] [--no-browser]` | Open the live world in a browser ([live-demo.md](./live-demo.md)). `CHECKPOINT` is a run folder or a file. Without it, the real Practice World opens | 3 |
 | `flowworld capstone --tier {smoke,laptop,baseline,pro}` | Run or resume the full path. `pro` prints "coming" and stops until that tier is released (FR-051) | 4 |
 | `flowworld plan --hours H --gpu NAME` | Turn a budget into a model size, data size, time, and cost | 5 |
 

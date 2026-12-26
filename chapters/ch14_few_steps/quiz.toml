@@ -1,0 +1,45 @@
+[[questions]]
+question = "A slow model draws good videos with 20 steps. With one step, a ball that could go left or right stands still, and looks like a ghost. Why?"
+options = [
+    "One step is too short to reach the end of the picture",
+    "The first arrow points to the average of all good answers, and the average lies in the middle",
+    "The model has forgotten how balls move",
+]
+answer = 2
+explanation = "At the start, there is only noise, so the model cannot know which way it will be. Its best guess is the average."
+
+[[questions]]
+question = "The student makes 80% of its dots at the left spot. The teacher uses the left and the right spot equally often. Where does the push of a dot in the middle point?"
+options = [
+    "To the right, because the critic expects the dot more to the left than the teacher does",
+    "To the left, because most dots are there",
+    "Nowhere, because the dot is in the middle",
+]
+answer = 1
+explanation = "The push is the teacher's guess minus the critic's guess: 0 - (-0.6) = +0.6."
+
+[[questions]]
+question = "In chapter 13, a free video of the model was a problem in the training. Why is it no problem for the student here?"
+options = [
+    "The student makes no mistakes",
+    "The student is faster",
+    "The teacher can judge the next frame after any past, so no real frame is needed",
+]
+answer = 3
+explanation = "A real clip fits only its own past. A teacher knows good next frames for every past that is not too strange."
+
+[[questions]]
+question = "A shortcut model makes two half jumps of the size 1/4. The first arrow is 6, and the second one is 2. What is the right arrow for one jump of the size 1/2?"
+options = ["8", "4", "2"]
+answer = 2
+explanation = "The way is 1/4 x 6 + 1/4 x 2 = 2. One jump of the size 1/2 needs the arrow 4 for this, the average of both."
+
+[[questions]]
+question = "A fast world has high scores for shape and action. What should you still check?"
+options = [
+    "If many videos from the same first picture differ from each other",
+    "If the loss of the student is close to zero",
+    "Nothing. High scores are enough",
+]
+answer = 1
+explanation = "A model that has lost its variety makes good pictures, but always the same video. The loss does not show it."

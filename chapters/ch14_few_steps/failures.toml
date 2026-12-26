@@ -1,0 +1,8 @@
+[[failures]]
+id = "ch14-no-critic"
+title = "The fast model has lost its variety"
+bug = "direction = guess(teacher, x_t, t) - fake  # the critic is missing"
+looks_like = { text = "All results are nearly the same. In a world, the free object almost stops, or always takes the same way", preview = "media/lazy.png" }
+loss_looks = "normal"
+caught_by = "the scores variety and travel, over many videos from the same first picture"
+fix = "Ask the critic: guess(teacher, x_t, t) - guess(critic, x_t, t). And let it learn in every step."

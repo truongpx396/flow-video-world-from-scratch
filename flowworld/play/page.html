@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play in a generated world</title>
+<style>
+  :root { color-scheme: light dark; --line: #8888; --strong: #0072b2; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 60rem; margin: 0 auto; padding: 1rem; }
+  h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
+  main { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+  canvas { width: min(90vw, 512px); aspect-ratio: 1; image-rendering: pixelated;
+           background: #000; border: 1px solid var(--line); }
+  canvas:focus-visible, button:focus-visible { outline: 3px solid var(--strong); outline-offset: 2px; }
+  section { flex: 1 1 15rem; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; margin: 0 0 1rem; }
+  dt { font-weight: 600; } dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .keys { display: grid; grid-template-columns: repeat(3, 3.5rem); gap: .4rem; margin: 0 0 1rem; }
+  button { font: inherit; padding: .5rem; border: 1px solid var(--line); border-radius: .4rem;
+           background: transparent; color: inherit; cursor: pointer; touch-action: none; }
+  button.on { background: var(--strong); color: #fff; }
+  #note { min-height: 3rem; }
+</style>
+</head>
+<body>
+<h1>Play in a generated world</h1>
+<p>Steer the white ball with the arrow keys, or with W, A, S, and D.</p>
+<main>
+  <canvas id="view" width="32" height="32" tabindex="0" role="img"
+          aria-label="The world. The text next to it says what can be seen."></canvas>
+  <section>
+    <div class="keys" role="group" aria-label="Buttons">
+      <span></span><button data-action="up" aria-label="up">↑</button><span></span>
+      <button data-action="left" aria-label="left">←</button>
+      <button data-action="down" aria-label="down">↓</button>
+      <button data-action="right" aria-label="right">→</button>
+    </div>
+    <dl>
+      <dt>Your button</dt><dd id="action">none</dd>
+      <dt>Frames per second</dt><dd id="fps">–</dd>
+      <dt>Response delay</dt><dd id="delay">press a button</dd>
+      <dt>Time of the model</dt><dd id="model">–</dd>
+      <dt>World</dt><dd id="world">–</dd>
+    </dl>
+    <p><strong>What you can see:</strong> <span id="scene" aria-live="polite">–</span></p>
+    <p><button id="reset">New world</button>
+       <label><input type="checkbox" id="quiet"> Read the scene less often</label></p>
+    <p id="note" role="status">Connecting …</p>
+  </section>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const view = $("view"), paint = view.getContext("2d");
+const KEYS = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right",
+               w: "up", s: "down", a: "left", d: "right" };
+const scheme = location.protocol === "https:" ? "wss" : "ws";
+const socket = new WebSocket(`${scheme}://${location.host}/ws`);
+socket.binaryType = "arraybuffer";
+let target = 10, seed = 0, held = [], current = "none", id = 0, spoken = 0;
+let waiting = null;                 // the newest press whose frame we have not seen yet
+const delays = [];                  // the last response delays, in milliseconds
+let drawing = Promise.resolve();    // frames are drawn in order
+
+function say(text) { $("note").textContent = text; }
+
+function choose() {                 // the newest key that is still held down
+  const action = held.length ? held[held.length - 1] : "none";
+  if (action === current || socket.readyState !== WebSocket.OPEN) return;
+  current = action;
+  id += 1;
+  waiting = { id, since: performance.now() };
+  socket.send(JSON.stringify({ type: "action", id, action }));
+  $("action").textContent = action;
+  for (const button of document.querySelectorAll("[data-action]"))
+    button.classList.toggle("on", button.dataset.action === action);
+}
+function press(action) { held = held.filter(a => a !== action).concat(action); choose(); }
+function release(action) { held = held.filter(a => a !== action); choose(); }
+
+addEventListener("keydown", event => {
+  const action = KEYS[event.key] || KEYS[event.key.toLowerCase()];
+  if (!action || event.ctrlKey || event.metaKey || event.altKey) return;
+  event.preventDefault();           // the arrow keys must not scroll the page
+  if (!event.repeat) press(action);
+});
+addEventListener("keyup", event => {
+  const action = KEYS[event.key] || KEYS[event.key.toLowerCase()];
+  if (action) release(action);
+});
+addEventListener("blur", () => { held = []; choose(); });
+for (const button of document.querySelectorAll("[data-action]")) {
+  const action = button.dataset.action;
+  button.addEventListener("pointerdown", () => press(action));
+  for (const end of ["pointerup", "pointerleave", "pointercancel"])
+    button.addEventListener(end, () => release(action));
+}
+$("reset").addEventListener("click", () => {
+  seed += 1;
+  socket.send(JSON.stringify({ type: "reset", seed }));
+});
+
+async function show(data) {         // the header, then a PNG picture
+  const header = new DataView(data, 0, 16);
+  const actionId = header.getUint32(4, true), imageBytes = header.getUint32(8, true);
+  const picture = await createImageBitmap(new Blob([new Uint8Array(data, 16, imageBytes)]));
+  paint.drawImage(picture, 0, 0);
+  if (waiting && actionId >= waiting.id) {
+    delays.push(performance.now() - waiting.since);
+    if (delays.length > 20) delays.shift();
+    waiting = null;
+    const middle = [...delays].sort((a, b) => a - b)[Math.floor(delays.length / 2)];
+    $("delay").textContent = `${Math.round(delays.at(-1))} ms (usually ${Math.round(middle)} ms)`;
+  }
+}
+
+function read(message) {
+  if (message.type === "hello") {
+    target = message.fps_target;
+    view.width = view.height = message.size;
+    $("world").textContent = message.world;
+    say("Ready. Have fun!");
+    view.focus();
+  } else if (message.type === "stats") {
+    $("fps").textContent = `${message.fps.toFixed(1)} (target: ${target})`;
+    $("model").textContent = `${message.model_ms.toFixed(0)} ms for each frame`;
+    const now = performance.now();
+    if (now - spoken > ($("quiet").checked ? 10000 : 2000)) {
+      $("scene").textContent = message.scene;
+      spoken = now;
+    }
+    say(message.fps < 0.9 * target
+      ? "This model is slower than the target, so the world runs in slow motion." : "");
+  } else if (message.type === "error") {
+    say(`The world stopped: ${message.message}`);
+  }
+}
+
+socket.addEventListener("message", event => {
+  if (typeof event.data === "string") read(JSON.parse(event.data));
+  else drawing = drawing.then(() => show(event.data)).catch(error => say(String(error)));
+});
+socket.addEventListener("close", () => {
+  if (!$("note").textContent.startsWith("The world stopped"))
+    say("The connection is closed. Start `flowworld play` again, then reload this page.");
+});
+</script>
+</body>
+</html>

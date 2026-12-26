@@ -94,13 +94,19 @@ Short explanations of the words in this course. Each chapter also explains a wor
 
 - **action**: a button that a player presses, such as "up". It changes the next frame.
 - **causal mask**: a table that says who may look at whom. No frame may look at a later one.
+- **critic**: a model that learns, all the time, what a student makes at the moment. It shows where the student already has too many results.
 - **diffusion forcing**: a way to train in which each frame of a clip has its own flow time. The model learns to use a past that is not perfect.
+- **distillation**: passing the skill of a slow model on to a fast one, which is called the student.
+- **distribution matching distillation (DMD)**: a teacher and a critic both guess the clean version of a noisy result. The difference of their guesses moves the student.
 - **drift**: the slow loss of quality in a long video, because small mistakes add up.
 - **early moments**: the flow times close to pure noise. There, the model decides where things go.
 - **key frames**: a few old frames that stay in the notes, while the ones between them are thrown away.
 - **key-value cache**: the saved keys and values of finished frames. So the model never reads a frame twice. Many people call it Key-Value (KV) cache.
 - **rollout**: a video that the model makes frame by frame, each one after its own earlier frames.
+- **response delay**: the time from a key press to the first picture that knows about it.
+- **self forcing**: training a fast student on its own free videos. No real video fits them, so a teacher judges each frame.
 - **self-rollout**: training on a past that the model made itself, so that it learns to repair its mistakes.
+- **shortcut model**: a model that also knows how far it will jump. It learns that one large jump equals two half jumps, so it needs no teacher.
 - **teacher forcing**: training each frame with the true frames before it.
 - **window**: how many frames back a frame may look.
 - **world model**: a model that continues a world step by step, and can react to actions.
@@ -126,6 +132,7 @@ Short explanations of the words in this course. Each chapter also explains a wor
 - **known-answer score**: a score that is possible because we know the rules of the world, such as "a ball bounces evenly".
 - **range over seeds**: the lowest and the highest result of several runs that differ only in their seed.
 - **spread**: how far numbers usually lie from their average. Its usual name is standard deviation.
+- **variety**: how different the results of a model are when only the noise changes. A model can lose it while each single result still looks good.
 
 ## Working method
 
