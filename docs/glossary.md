@@ -121,6 +121,7 @@ Short explanations of the words in this course. Each chapter also explains a wor
 - **sample rate**: how many numbers describe one second of sound. This course uses 16,000.
 - **shared clock**: positions in seconds for picture and sound, so that equal moments have equal positions.
 - **snake**: an activation function that contains a wave. It helps a network to make sounds that repeat.
+- **sound of the step**: the sound between the frame before and this frame. In a playable world, each frame gets this sound, because the button for it is known.
 - **spectrogram**: a picture of a sound. It shows how strong each pitch is at each moment.
 - **timing error**: how far an impact in the picture and its sound lie apart, in milliseconds.
 - **two streams**: a design with two models side by side, one for the picture and one for the sound. Links connect them.
@@ -133,7 +134,7 @@ Short explanations of the words in this course. Each chapter also explains a wor
 - **cut**: a sudden jump from one camera or scene to the next.
 - **data card**: a page with facts about a dataset: source, version, license, how it was made, and limits.
 - **decoder (video file)**: the program that turns a video file back into frames.
-- **fingerprint**: a short description of a clip that stays nearly the same in copies. It helps to find them.
+- **fingerprint**: a short description that lets us compare. The one of a clip stays nearly the same in copies, so it finds them. The one of a file changes with every byte, so it shows if the file is still the same.
 - **frame rate**: the number of frames per second.
 - **license**: the text that says what you may do with a work of somebody else.
 
@@ -146,6 +147,7 @@ Short explanations of the words in this course. Each chapter also explains a wor
 - **Fréchet Video Distance (FVD)**: a well-known feature distance for videos, with features from a large network.
 - **known-answer score**: a score that is possible because we know the rules of the world, such as "a ball bounces evenly".
 - **range over seeds**: the lowest and the highest result of several runs that differ only in their seed.
+- **report card**: one page about a finished world, with its scores, speed, training time, memory, cost, and computer.
 - **spread**: how far numbers usually lie from their average. Its usual name is standard deviation.
 - **variety**: how different the results of a model are when only the noise changes. A model can lose it while each single result still looks good.
 
@@ -156,3 +158,4 @@ Short explanations of the words in this course. Each chapter also explains a wor
 - **reference laptop**: the computer on which we measured the laptop results, an Apple M4 Pro with 24 GB of memory.
 - **settings file**: a small text file with all choices for a run, such as the learning rate.
 - **smoke run**: a very short run that only shows that everything works.
+- **stage**: one part of a long piece of work. It reads files, does one job, and writes new files for the next stage.

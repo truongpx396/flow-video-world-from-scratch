@@ -50,5 +50,10 @@ All notable changes to the course and its library are listed here. The newest ar
 - An optional comparison with an open sound codec, the Descript Audio Codec.
 - A decision guide: how to add sound to a video model. It has no measured numbers yet.
 - Code for trial T7, a tiny version of the whole capstone, and the plan of trial T9. Neither has an official result yet.
+- Chapter 21 (capstone, the whole world in one command), as a draft. It is not measured yet. It joins the playable world and the sound into one model, and makes both fast together.
+- `uv run flowworld capstone --tier smoke`, `laptop`, or `baseline`: builds a playable world with sound from zero, in seven stages. It can stop and go on, and it notices if a file is out of date. The `pro` tier only says that it is coming.
+- Report cards with scores, speed, time, memory, and cost, and a [leaderboard](leaderboard/README.md) for each tier. There are no cards yet.
+- `uv run flowworld play` can open a trained world with sound.
+- Fix: trial T7 gave each frame the sound after it, which depends on a button that nobody has pressed yet. Now each frame gets the sound before it.
 - Fix: `motion` excused a clip in which an object jumps far near the wall. Now only small doubts are excused.
 - Fix: an impact of your ball at the exact end of a frame could get lost. Pictures do not change.

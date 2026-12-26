@@ -307,13 +307,13 @@ Trial code stays in `trials/` and never moves into chapters unchanged. Run these
 
 **Independent test**: quickstart.md checks 14 to 16 pass.
 
-- [ ] T163 [P] [US6] Write failing tests in `tests/capstone/test_stages.py`: stages run in order, a finished stage is skipped on resume, a changed autoencoder makes saved clips out of date, and `--tier pro` prints "coming" and stops
-- [ ] T164 [P] [US6] Write failing tests in `tests/capstone/test_report_card.py` with accepted and rejected cards for every tier, against `contracts/report-card.schema.json`
-- [ ] T165 [P] [US6] Write failing tests in `chapters/ch21_capstone/tests/`: no future leak in picture or sound, cached and uncached outputs agree, with sound switched off the model equals the chapter 13 world model, and one clip can be memorized
-- [ ] T166 [US6] Build the joining part of `chapters/ch21_capstone/main.py` and `configs/`: add the sound stream to the steerable causal model, then apply the default few-step method to both streams. Export `flowworld/models/world_with_sound.py` and `flowworld/train/joint_few_step.py` (FR-052, FR-053)
-- [ ] T167 [US6] Implement the stages data, compress, base, world, sound, fast, and score in `flowworld/capstone/stages.py` and `flowworld/cli/capstone.py` until T163 passes. The sound and fast stages use the exports of T166 (FR-051)
-- [ ] T168 [US6] Write `flowworld/capstone/tiers/smoke.toml`, `flowworld/capstone/tiers/laptop.toml`, and `flowworld/capstone/tiers/baseline.toml`. The laptop default uses no pretrained parts (FR-052, FR-053). All three turn on all four Practice World features
-- [ ] T169 [US6] Copy the schema to `flowworld/capstone/report-card.schema.json` and implement the report in `flowworld/capstone/report.py` until T164 passes. Record play speed as the median over 60 seconds and peak memory (FR-054)
+- [X] T163 [P] [US6] Write failing tests in `tests/capstone/test_stages.py`: stages run in order, a finished stage is skipped on resume, a changed autoencoder makes saved clips out of date, and `--tier pro` prints "coming" and stops
+- [X] T164 [P] [US6] Write failing tests in `tests/capstone/test_report_card.py` with accepted and rejected cards for every tier, against `contracts/report-card.schema.json`
+- [X] T165 [P] [US6] Write failing tests in `chapters/ch21_capstone/tests/`: no future leak in picture or sound, cached and uncached outputs agree, with sound switched off the model equals the chapter 13 world model, and one clip can be memorized
+- [X] T166 [US6] Build the joining part of `chapters/ch21_capstone/main.py` and `configs/`: add the sound stream to the steerable causal model, then apply the default few-step method to both streams. Export `flowworld/models/world_with_sound.py` and `flowworld/train/joint_few_step.py` (FR-052, FR-053)
+- [X] T167 [US6] Implement the stages data, compress, base, world, sound, fast, and score in `flowworld/capstone/stages.py` and `flowworld/cli/capstone.py` until T163 passes. The sound and fast stages use the exports of T166 (FR-051)
+- [X] T168 [US6] Write `flowworld/capstone/tiers/smoke.toml`, `flowworld/capstone/tiers/laptop.toml`, and `flowworld/capstone/tiers/baseline.toml`. The laptop default uses no pretrained parts (FR-052, FR-053). All three turn on all four Practice World features
+- [X] T169 [US6] Copy the schema to `flowworld/capstone/report-card.schema.json` and implement the report in `flowworld/capstone/report.py` until T164 passes. Record play speed as the median over 60 seconds and peak memory (FR-054)
 - [ ] T170 [US6] Measure the smoke tier on three systems through `.github/workflows/checks.yml`, with a limit of 30 minutes (SC-005)
 - [ ] T171 [US6] Run the full pass of trial T7 in `trials/t07_laptop_capstone/` with the real capstone code: every bar in plan.md, in one model
 - [ ] T172 [US6] OWNER: review the full pass of T7, and correct `specs/001-video-world-curriculum/spec.md` openly if a target was missed (FR-060)
@@ -321,7 +321,7 @@ Trial code stays in `trials/` and never moves into chapters unchanged. Run these
 - [ ] T174 [US6] OWNER: approve the three full T9 runs, using the prediction in `trials/t09_baseline_capstone/trial.toml`
 - [ ] T175 [US6] Run T9 in full on one 24 GB NVIDIA GPU: three runs, stopping the first one early if it is slower than predicted. On the same machine, run the slice 4 smoke runs and tests marked `gpu`, and record differences in `docs/hardware_notes.md`. Save `results/capstone-baseline.json`, and shut the machine down afterwards
 - [ ] T176 [US6] Write the remaining parts of `chapters/ch21_capstone/`: how the stages join, how to read the report card, and how to go further. Planned bug: old compressed clips used after the autoencoder changed. Set the chapter to `ready` with the results of T173
-- [ ] T177 [P] [US6] Create `leaderboard/README.md` and a check of shared cards in `tools/check_leaderboard.py`, compared only within each tier (FR-054)
+- [X] T177 [P] [US6] Create `leaderboard/README.md` and a check of shared cards in `tools/check_leaderboard.py`, compared only within each tier (FR-054)
 - [ ] T178 [US6] OWNER: review slice 4 against the constitution, including SC-010 to SC-014 and no tool built early (FR-059). Publish the slice 4 models, then release slice 4 after quickstart.md checks 13 to 16 pass. Update each `chapters/*/chapter.toml` and `appendices/*/chapter.toml`, `artifacts/manifest.toml`, `CHANGELOG.md`, and `README.md`
 
 **Checkpoint**: one command builds a playable world with sound and a report card.

@@ -59,7 +59,7 @@ Defined in the same contract. Belongs to one result and may start many chapters.
 
 ## 5. Practice World clip
 
-Defined in [contracts/practice-world.md](./contracts/practice-world.md). Clips are generated when needed and not stored, except small previews.
+Defined in [contracts/practice-world.md](./contracts/practice-world.md). Clips are generated when needed and not stored, except small previews. The capstone is the one exception: its stage `data` saves all training clips in the run folder, because several stages read them again.
 
 ## 6. Library module: `flowworld/**.py`
 

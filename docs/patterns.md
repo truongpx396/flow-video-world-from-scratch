@@ -89,3 +89,11 @@ Good habits that save time, money, and frustration. Each one says when **not** t
 - **Where it is used**: `test_no_future_leak.py` in the chapters 11, 12, and 13.
 - **Measured benefit**: not measured. But this test found a mistake in our own chapter 11 while we wrote it. The notes of the first frame were thrown away too early.
 - **When not to use it**: for models that draw the whole clip at once. There, looking at later frames is allowed.
+
+## Cut long work into stages that know their sources
+
+- **Problem**: a run of many hours stops in the middle. Or worse: you change one early part, go on with old files, and nothing complains.
+- **Pattern**: cut the work into stages that leave files. Each stage saves a fingerprint of everything that it was made from. Before a stage starts, compare. If all are equal, skip it. If not, run it again, and also all stages after it.
+- **Where it is used**: `flowworld capstone` in chapter 21, and the saved latents of chapter 07.
+- **Measured benefit**: not measured. But a test found a mistake in our own first version. After a new sound autoencoder, one stage was skipped, because it looked only at the stage directly before it. So always compare **all** sources.
+- **When not to use it**: for work of a few minutes. Just start from the beginning.
