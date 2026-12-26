@@ -1,7 +1,9 @@
 """Batches of Practice World pictures and clips for training, and the way back to files."""
 
+from fractions import Fraction
 from pathlib import Path
 
+import av
 import numpy as np
 import torch
 from PIL import Image
@@ -116,3 +118,24 @@ def save_gif(path: str | Path, clip: np.ndarray, fps: float = 10) -> None:
     pictures[0].save(
         path, save_all=True, append_images=pictures[1:], duration=round(1000 / fps), loop=0
     )
+
+
+def save_movie(path, clip: np.ndarray, sound: np.ndarray, fps: int = 10, rate=16_000) -> None:
+    """Save a clip [T, H, W, C] with its sound as a movie (MP4). Height and width must be even."""
+    with av.open(str(path), "w") as file:
+        pictures = file.add_stream("libx264", rate=fps, options={"crf": "16"})
+        coder = pictures.codec_context
+        coder.height, coder.width, coder.pix_fmt = *clip.shape[1:3], "yuv420p"
+        # The default search of this encoder never ends for some perfectly clean tones.
+        tones = file.add_stream("aac", rate=rate, layout="mono", options={"aac_coder": "fast"})
+        for frame in clip:
+            picture = av.VideoFrame.from_ndarray(np.ascontiguousarray(frame), format="rgb24")
+            file.mux(pictures.encode(picture))
+        numbers = np.clip(np.asarray(sound, dtype=np.float32), -1, 1)[None]
+        for start in range(0, numbers.shape[1], 1024):  # AAC wants pieces of this length
+            part = np.ascontiguousarray(numbers[:, start : start + 1024])
+            audio = av.AudioFrame.from_ndarray(part, format="fltp", layout="mono")
+            audio.sample_rate, audio.pts, audio.time_base = rate, start, Fraction(1, rate)
+            file.mux(tones.encode(audio))
+        for stream in (pictures, tones):
+            file.mux(stream.encode())  # what is still waiting

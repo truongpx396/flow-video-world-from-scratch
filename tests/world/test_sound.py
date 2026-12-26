@@ -2,12 +2,13 @@
 
 import wave
 
+import av
 import numpy as np
 import pytest
 import torch
 
 from flowworld.core.config import WorldSettings
-from flowworld.world.batches import tone_batch
+from flowworld.world.batches import save_movie, tone_batch
 from flowworld.world.clip import make_clip
 from flowworld.world.render import SHAPES
 from flowworld.world.sound import (
@@ -146,3 +147,17 @@ def test_a_saved_sound_keeps_its_rate_and_its_numbers(tmp_path):
         assert file.getframerate() == RATE and file.getnframes() == 4000
         numbers = np.frombuffer(file.readframes(4000), "<i2") / 32767
     assert np.abs(numbers - sound).max() < 1e-4
+
+
+def test_a_movie_keeps_picture_and_sound_together(tmp_path):
+    clip = make_clip(1, ["sound"])
+    save_movie(tmp_path / "movie.mp4", clip.frames.repeat(4, 1).repeat(4, 2), clip.audio)
+    with av.open(str(tmp_path / "movie.mp4")) as file:
+        frames = [frame.to_ndarray(format="rgb24") for frame in file.decode(video=0)]
+    with av.open(str(tmp_path / "movie.mp4")) as file:
+        parts = [part.to_ndarray()[0] for part in file.decode(audio=0) if part.pts >= 0]
+        assert file.streams.audio[0].codec_context.sample_rate == RATE
+    assert len(frames) == 16
+    assert np.abs(frames[5][2::4, 2::4].astype(int) - clip.frames[5]).mean() < 6
+    heard, true = sound_starts(np.concatenate(parts)), sound_starts(clip.audio)
+    assert len(heard) == len(true) and np.abs(heard - true).max() < 0.01

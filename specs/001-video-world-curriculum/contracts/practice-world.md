@@ -67,7 +67,7 @@ An unknown feature name is an error. Without `collisions`, objects pass in front
 | `memory` | After hiding, does the object return with the right look and place? Left out if nothing returns | ch13 |
 | `drift` | How do the other scores change per 10 seconds of video? The unit is points per 10 seconds, and below 0 means worse. `score_over_time` gives the curves, and `drift` their slope | ch13 |
 | `variety`, `travel` | How different are many videos from the same first picture, and how far does the free object go? 1 means as much as in the real world. `variety(videos, expected)` gives both, for worlds with one free object and no wall | ch14 |
-| `sync_ms` | Average gap between a visible impact and its sound, in milliseconds. `score_sound(clips, sounds, expected)` gives it, because it needs many clips. `impacts_seen` tells how many impacts it used | ch16 |
+| `sync_ms` | Average gap between a visible impact and its own sound, in milliseconds. `score_sound(clips, sounds, expected)` gives it, because it needs many clips. `impacts_seen` tells how many impacts it used | ch16 |
 
 ## Rules
 
@@ -79,4 +79,5 @@ An unknown feature name is an error. Without `collisions`, objects pass in front
 - **`speed_ratio` is always shown with `motion`**, because a frozen object also moves "in a straight line".
 - **Scores work when features are combined.** `motion` and `speed_ratio` use only the objects the learner does not control. `sync_ms` counts only impacts that can be seen. Tests cover the world with every feature on.
 - **`sync_ms` finds impacts from fitted paths, not from the nearest frame.** One frame lasts 100 ms, which is as large as the whole target, so frame-level timing is too coarse.
-- **`sync_ms` is measured both ways:** from each visible impact to the nearest sound, and from each sound to the nearest visible impact. Otherwise, noise gets a good score, because it has a sound near every impact. A missing partner counts as 500 ms, and a clip without a clear object has no visible impacts. Sounds within 150 ms of the start or end are left out of the second way, because an impact there cannot be fitted. The same holds for sounds at a moment when an object is hidden, or when the path shows that something happened, but not exactly when.
+- **`sync_ms` gives each impact a sound of its own.** The closest pairs go first, and `sync_ms` is the average distance over all impacts and all sounds. An impact without a sound counts as 500 ms, and so does a sound without an impact. With "the nearest sound" alone, noise scored 71 ms in a busy world, because it has a sound near everything. Two impacts within 50 ms may share a sound, because we hear only one. Without any impact, or without any sound, `sync_ms` is 500.
+- **`sync_ms` does not ask for what cannot be seen.** A sound needs no impact when it lies within 150 ms of the start or end of the clip, near a moment when an object is hidden, or where the path shows that something happened, but not exactly when. On 60 real clips of each world, the right sounds score at most 9 ms. Noise, the sounds of another clip, and sounds that are 150 ms late all score more than 120 ms.

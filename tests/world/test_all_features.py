@@ -32,7 +32,7 @@ def test_wrong_sounds_are_caught(features):
     noise = np.random.default_rng(0).normal(0, 0.3, (len(clips), len(sounds[0])))
     late = [np.concatenate([np.zeros(2400), sound[:-2400]]) for sound in sounds]  # 150 ms
     for wrong in (late, sounds[1:] + sounds[:1], noise):
-        assert score_sound(frames, wrong, clips)["sync_ms"] > 50
+        assert score_sound(frames, wrong, clips)["sync_ms"] > 100  # the goal
     assert score_sound(frames, [0 * sound for sound in sounds], clips)["sync_ms"] == 500
 
 
