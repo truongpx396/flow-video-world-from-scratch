@@ -10,6 +10,7 @@ from flowworld.core.config import WorldSettings
 from flowworld.world.clip import Clip, make_clip
 from flowworld.world.colors import COLORS
 from flowworld.world.render import SHAPES
+from flowworld.world.sound import SOFTEST, make_sound
 
 LABELS = [f"{color} {shape}" for shape in SHAPES for color in COLORS]
 TRAIN_SEEDS = 1_000_000  # training uses seeds from here on, so smaller seeds are always new
@@ -55,6 +56,28 @@ def action_batch(
     clips = random_clips(count, settings)
     actions = torch.as_tensor(np.stack([clip.actions for clip in clips]), device=device)
     return to_model(np.stack([clip.frames for clip in clips]), device), actions
+
+
+def tone_batch(
+    count: int, seconds: float = 1.6, mixed: bool = False, rate: int = 16_000, device="cpu"
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Random sounds [B, samples] with 1 to 3 impacts, and the number of the shape in SHAPES [B].
+
+    With `mixed`, each impact has its own shapes, and two objects may meet. The label then tells
+    only the shape of the first one.
+    """
+    sounds, labels = [], []
+    for seed in torch.randint(2**31, (count,)).tolist():
+        rng = np.random.default_rng(seed)
+        kinds = rng.permutation(len(SHAPES)) if mixed else [rng.integers(len(SHAPES))]
+        things, hits = [{"shape": SHAPES[kind]} for kind in kinds], []
+        for _ in range(rng.integers(1, 4)):
+            who = rng.permutation(len(things))[: rng.integers(1, 3)]
+            start, speed = rng.uniform(0, seconds - 0.05), rng.uniform(SOFTEST, 4.5)
+            hits.append({"time_s": start, "objects": who.tolist(), "speed": speed})
+        sounds.append(make_sound(hits, things, round(seconds * rate), rate))
+        labels.append(int(kinds[0]))
+    return torch.as_tensor(np.stack(sounds), device=device), torch.tensor(labels, device=device)
 
 
 def picture_batch(count: int, size: int = 32, device="cpu") -> tuple[torch.Tensor, torch.Tensor]:

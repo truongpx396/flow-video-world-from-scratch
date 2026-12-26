@@ -1,16 +1,23 @@
 """The sound of the world: exact starts, the right pitch, and louder for faster impacts."""
 
+import wave
+
 import numpy as np
 import pytest
+import torch
 
 from flowworld.core.config import WorldSettings
+from flowworld.world.batches import tone_batch
 from flowworld.world.clip import make_clip
+from flowworld.world.render import SHAPES
 from flowworld.world.sound import (
     PITCH,
     SOFTEST,
     loudness,
     make_sound,
     pitch_of,
+    save_wav,
+    score_tones,
     sound_starts,
 )
 
@@ -98,3 +105,44 @@ def test_other_sample_rates_keep_the_pitch():
     assert clip.audio.shape == (16 * 800,)
     sound = make_sound([hit(0.1)], BALL, 8000, 8000)
     assert pitch_of(sound, 0.1, 8000) == pytest.approx(PITCH["ball"], rel=0.03)
+
+
+def test_random_tones_repeat_and_pass_their_score():
+    torch.manual_seed(0)
+    sounds, labels = tone_batch(60)
+    torch.manual_seed(0)
+    assert torch.equal(sounds, tone_batch(60)[0]) and sounds.shape == (60, 25_600)
+    assert set(labels.tolist()) == {0, 1, 2}
+    shapes = [SHAPES[label] for label in labels]
+    result = score_tones(sounds.numpy(), shapes)
+    assert result["pitch"] == 1 and result["clean"] > 0.97
+    wrong = score_tones(sounds.numpy(), shapes[1:] + shapes[:1])
+    assert wrong["pitch"] < 0.6 and wrong["clean"] < 0.7
+
+
+def test_the_tone_score_catches_broken_sounds():
+    torch.manual_seed(1)
+    sounds, labels = tone_batch(30)
+    sounds, shapes = sounds.numpy(), [SHAPES[label] for label in labels]
+    noise = np.random.default_rng(0).normal(0, 0.3, sounds.shape)
+    assert score_tones(0 * sounds, shapes) == {"pitch": 0, "clean": 0}
+    assert score_tones(noise, shapes)["clean"] < 0.05
+    assert score_tones(sounds + noise / 3, shapes)["clean"] < 0.6
+    twice = np.repeat(sounds, 2, axis=1)[:, : sounds.shape[1]]  # the wrong sample rate
+    assert score_tones(twice, shapes)["pitch"] < 0.05
+
+
+def test_mixed_tones_contain_several_pitches():
+    torch.manual_seed(0)
+    sounds, _ = tone_batch(40, mixed=True)
+    heard = {round(pitch_of(sound, sound_starts(sound)[0]), -2) for sound in sounds.numpy()}
+    assert len(heard) == 3
+
+
+def test_a_saved_sound_keeps_its_rate_and_its_numbers(tmp_path):
+    sound = make_sound([hit(0.1)], BALL, 4000, RATE)
+    save_wav(tmp_path / "ball.wav", sound, RATE)
+    with wave.open(str(tmp_path / "ball.wav")) as file:
+        assert file.getframerate() == RATE and file.getnframes() == 4000
+        numbers = np.frombuffer(file.readframes(4000), "<i2") / 32767
+    assert np.abs(numbers - sound).max() < 1e-4

@@ -31,3 +31,13 @@ license = "Apache-2.0"
 limits = "Only for the comparison in chapter 08. The capstone never uses it. We found no regional or commercial limit"
 taught_in = "ch08"
 scratch_option = "flowworld/train/evaluate.py"
+
+[[parts]]
+id = "dac-16khz"
+source = "https://huggingface.co/descript/dac_16khz"
+revision = "7c2fc5e759f1f501aefc6e7a0265cc57f5d17ba7"
+purpose = "sound_compression"
+license = "MIT"
+limits = "The weights page shows no license. The project page, https://github.com/descriptinc/descript-audio-codec, states MIT for code and weights"
+taught_in = "ch15"
+scratch_option = "flowworld/models/sound_autoencoder.py"

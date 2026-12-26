@@ -1,0 +1,27 @@
+# A very short run that only shows that everything works.
+[run]
+seed = 0
+max_hours = 0.15               # stop cleanly after 9 minutes, whatever happens
+
+[world]
+features = ["sound"]           # every impact makes a tone
+frames = 8                     # a sound is as long as a clip with 8 frames: 0.8 seconds
+
+[model]
+width = 48                     # numbers per token
+depth = 2                      # blocks, all of them over time
+heads = 2                      # questions that each token asks at once
+conditions = ["label"]         # the shape that we want to hear
+
+[flow]
+time_sampling = "logit-normal" # which flow times to practice: uniform | logit-normal
+steps = 4                      # Heun steps when we make new sounds
+guidance = 2.0                 # how strongly to follow the label
+
+[train]
+steps = 300                    # for the sound model. Each autoencoder gets a tenth of it
+batch = 8                      # sounds per training step
+lr = 2e-3                      # learning rate: how far each step changes the model
+
+[log]
+sample_every_minutes = 1
