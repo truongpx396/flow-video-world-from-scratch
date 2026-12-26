@@ -1,0 +1,18 @@
+question = "Do the pro techniques show a clear effect at laptop size?"
+fallback = "Teach the technique with its true result, including \"did not help here\""
+blocks = ["slice 5"]
+outcome = "open"
+result = ""
+
+# Each check is one run of run.py, and may take 3 hours at most. With 4 experts, a fair share is
+# 0.25, so 0.5 is twice the fair share. The speed ratio is compared with real clips, where it is 1.
+# `memory_left` compares the small model with the same model in 32 bits.
+[pass_bar.full]
+hours_per_check = { max = 3 }
+largest_share = { max = 0.5 }
+new_object_clips = { max = 200 }
+new_object_shape = { min = 0.8 }
+motion_gain = { min = 0.02 }
+speed_ratio = { min = 0.8 }
+memory_left = { max = 0.5 }
+worst_score_drop = { max = 0.05 }
