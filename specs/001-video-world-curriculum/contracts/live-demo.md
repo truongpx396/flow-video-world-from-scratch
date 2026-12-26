@@ -19,4 +19,5 @@
 - **Response delay** is the time from the key press to the first displayed frame whose `last_action_id` matches. The page measures it, so it includes everything the player feels.
 - **Frame rate** is the average over the last 5 seconds. The report card records the median over 60 seconds.
 - If the model is slower than the target, the demo slows down and says so. It never skips frames silently.
+- **Sound:** the audio of a frame is what happened since the frame before it. So a tone is heard up to one frame after its impact is seen, and the exact timing is measured on saved clips, not in the demo. Browsers allow sound only after the first key or click.
 - **Accessibility (FR-065):** the page names the current action in text, describes the scene in words, and shows a visual mark at each impact sound.

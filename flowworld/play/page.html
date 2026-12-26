@@ -20,6 +20,8 @@
            background: transparent; color: inherit; cursor: pointer; touch-action: none; }
   button.on { background: var(--strong); color: #fff; }
   #note { min-height: 3rem; }
+  canvas.impact { border-color: #e69f00; box-shadow: 0 0 0 6px #e69f00; }
+  #impact { visibility: hidden; } #impact.now { visibility: visible; }
 </style>
 </head>
 <body>
@@ -41,10 +43,12 @@
       <dt>Response delay</dt><dd id="delay">press a button</dd>
       <dt>Time of the model</dt><dd id="model">–</dd>
       <dt>World</dt><dd id="world">–</dd>
+      <dt>Sound</dt><dd><span id="sound">–</span> <strong id="impact">♪ impact</strong></dd>
     </dl>
     <p><strong>What you can see:</strong> <span id="scene" aria-live="polite">–</span></p>
     <p><button id="reset">New world</button>
-       <label><input type="checkbox" id="quiet"> Read the scene less often</label></p>
+       <label><input type="checkbox" id="quiet"> Read the scene less often</label>
+       <label><input type="checkbox" id="mute"> Sound off</label></p>
     <p id="note" role="status">Connecting …</p>
   </section>
 </main>
@@ -61,6 +65,8 @@ let target = 10, seed = 0, held = [], current = "none", id = 0, spoken = 0;
 let waiting = null;                 // the newest press whose frame we have not seen yet
 const delays = [];                  // the last response delays, in milliseconds
 let drawing = Promise.resolve();    // frames are drawn in order
+let rate = null, speaker = null;    // sound: samples per second, and the audio player
+let next = 0, last = 0, mark = 0;   // when the next piece starts, how loud the last one ended
 
 function say(text) { $("note").textContent = text; }
 
@@ -75,7 +81,7 @@ function choose() {                 // the newest key that is still held down
   for (const button of document.querySelectorAll("[data-action]"))
     button.classList.toggle("on", button.dataset.action === action);
 }
-function press(action) { held = held.filter(a => a !== action).concat(action); choose(); }
+function press(action) { wake(); held = held.filter(a => a !== action).concat(action); choose(); }
 function release(action) { held = held.filter(a => a !== action); choose(); }
 
 addEventListener("keydown", event => {
@@ -95,16 +101,55 @@ for (const button of document.querySelectorAll("[data-action]")) {
   for (const end of ["pointerup", "pointerleave", "pointercancel"])
     button.addEventListener(end, () => release(action));
 }
+$("mute").addEventListener("change", wake);
 $("reset").addEventListener("click", () => {
+  wake();
   seed += 1;
   socket.send(JSON.stringify({ type: "reset", seed }));
 });
 
-async function show(data) {         // the header, then a PNG picture
+function wake() {                   // browsers allow sound only after a key or a click
+  if (!rate) return;
+  speaker = speaker || new AudioContext();
+  speaker.resume();
+  $("sound").textContent = $("mute").checked ? "off" : "on";
+}
+function hear(samples) {            // 16-bit numbers, the sound since the last picture
+  const step = Math.round(rate / 100);              // pieces of 10 milliseconds
+  for (let i = 0; i < samples.length; i += step) {  // a tone starts where it gets louder
+    let loud = 0;
+    for (const x of samples.subarray(i, i + step)) loud = Math.max(loud, Math.abs(x) / 32768);
+    if (loud > last + 0.05) flash();
+    last = loud;
+  }
+  if (!speaker || speaker.state !== "running" || $("mute").checked) return;
+  const piece = speaker.createBuffer(1, samples.length, rate);
+  piece.copyToChannel(Float32Array.from(samples, x => x / 32768), 0);
+  const source = speaker.createBufferSource(), now = speaker.currentTime;
+  source.buffer = piece;
+  source.playbackRate.value = piece.duration * target;  // a faster world also sounds faster
+  source.connect(speaker.destination);
+  if (next < now || next > now + 0.3) next = now + 0.03;  // too late or too early: start again
+  source.start(next);
+  next += 1 / target;
+}
+function flash() {                  // a mark for everyone who cannot hear the impact
+  view.classList.add("impact");
+  $("impact").classList.add("now");
+  clearTimeout(mark);
+  mark = setTimeout(() => {
+    view.classList.remove("impact");
+    $("impact").classList.remove("now");
+  }, 250);
+}
+
+async function show(data) {         // the header, then a PNG picture, then the sound
   const header = new DataView(data, 0, 16);
   const actionId = header.getUint32(4, true), imageBytes = header.getUint32(8, true);
+  const audioBytes = header.getUint32(12, true);
   const picture = await createImageBitmap(new Blob([new Uint8Array(data, 16, imageBytes)]));
   paint.drawImage(picture, 0, 0);
+  if (audioBytes) hear(new Int16Array(data.slice(16 + imageBytes)));
   if (waiting && actionId >= waiting.id) {
     delays.push(performance.now() - waiting.since);
     if (delays.length > 20) delays.shift();
@@ -119,6 +164,8 @@ function read(message) {
     target = message.fps_target;
     view.width = view.height = message.size;
     $("world").textContent = message.world;
+    rate = message.audio_rate;
+    $("sound").textContent = rate ? "press a button to start it" : "this world has none";
     say("Ready. Have fun!");
     view.focus();
   } else if (message.type === "stats") {

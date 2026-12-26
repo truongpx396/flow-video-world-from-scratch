@@ -10,6 +10,7 @@ import torch
 from flowworld.core.config import WorldSettings
 from flowworld.world.batches import save_movie, tone_batch
 from flowworld.world.clip import make_clip
+from flowworld.world.collide import play
 from flowworld.world.render import SHAPES
 from flowworld.world.sound import (
     PITCH,
@@ -161,3 +162,12 @@ def test_a_movie_keeps_picture_and_sound_together(tmp_path):
     assert np.abs(frames[5][2::4, 2::4].astype(int) - clip.frames[5]).mean() < 6
     heard, true = sound_starts(np.concatenate(parts)), sound_starts(clip.audio)
     assert len(heard) == len(true) and np.abs(heard - true).max() < 0.01
+
+
+def test_an_impact_at_the_end_of_a_frame_is_not_lost():
+    """From wall to wall, your ball often needs a whole number of frames."""
+    ball = [{"shape": "ball", "color": "white", "radius": 4.0}]
+    moves = np.tile([2.0, 0.0], (20, 1))
+    for start in (3.5, 5.5, 7.5):  # it reaches the wall at 27.5 after 12, 11, or 10 frames
+        _, _, contacts = play(ball, [[start, 16.0]], np.zeros((0, 2)), 32, 20, moves)
+        assert [(time, who) for time, who, _ in contacts] == [((27.5 - start) / 2, [0])]
