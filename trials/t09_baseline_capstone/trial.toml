@@ -1,0 +1,23 @@
+question = "Does the baseline tier fit one 24 GB GPU?"
+fallback = "Reduce size or clip length"
+blocks = ["slice 4"]
+outcome = "open"
+result = ""
+
+# Early pass: a short rented run that only measures speed and memory, and predicts the full run:
+#   uv run python trials/t07_laptop_capstone/run.py --what speed --size baseline --usd-per-hour PRICE
+# It takes a few minutes. Shut the machine down afterwards.
+# RENTAL: not approved yet. The owner approves the cost before any machine is rented (T150), and
+# writes the date and the limit here. All T9 runs together stay within about 150 US dollars.
+[pass_bar.early]
+predicted_hours = { max = 24 }
+predicted_usd = { max = 50 }
+predicted_memory_gb = { max = 24 }
+frames_per_second = { min = 20 }
+
+# Full pass: three runs. Each one stays within 24 hours or 50 US dollars.
+[pass_bar.full]
+hours = { max = 24 }
+usd = { max = 50 }
+memory_gb = { max = 24 }
+frames_per_second = { min = 20 }
