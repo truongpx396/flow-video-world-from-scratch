@@ -190,3 +190,25 @@ Does your result look wrong? Find the picture that looks most like it. Every bug
 - **Caught by:** the scores variety and travel, over many videos from the same first picture
 - **Fix:** Ask the critic: guess(teacher, x_t, t) - guess(critic, x_t, t). And let it learn in every step.
 - **Chapter:** 14
+
+## Sounds were read with the wrong sample rate
+
+![Every sound is twice as high and half as long, and it comes too early](../chapters/ch15_sound/media/wrong_rate.png)
+
+- **Looks like:** Every sound is twice as high and half as long, and it comes too early
+- **Loss:** normal
+- **The bug:** `sound = read(file)  # and its sample rate is never checked`
+- **Caught by:** the known length and pitch of a sound: pitch_of, and test_the_wrong_rate_doubles_the_pitch
+- **Fix:** Keep the sample rate together with the numbers, and change the rate before training.
+- **Chapter:** 15
+
+## Sound and picture count positions in steps, not in seconds
+
+![Good clips and good sounds that do not fit together](../chapters/ch16_sound_and_picture/media/steps.png)
+
+- **Looks like:** Good clips and good sounds that do not fit together
+- **Loss:** normal
+- **The bug:** `ticks = torch.arange(frames)  # frame 3 is at 3, but its sound token is at 12`
+- **Caught by:** test_equal_moments_have_equal_turns, and a picture of the fit of the clock
+- **Fix:** Count all positions in seconds, or in ticks of a second.
+- **Chapter:** 16

@@ -111,6 +111,21 @@ Short explanations of the words in this course. Each chapter also explains a wor
 - **window**: how many frames back a frame may look.
 - **world model**: a model that continues a world step by step, and can react to actions.
 
+## Sound
+
+- **codec**: two programs or networks that belong together. One makes sound or video small, and the other one turns it back.
+- **Descript Audio Codec (DAC)**: an open sound codec with trained weights, made for all kinds of sound.
+- **link**: cross-attention between two models. The tokens of one model ask those of the other one.
+- **one stream**: a design with one model for picture and sound. Both kinds of tokens go through the same blocks.
+- **pitch**: how high or low a tone sounds. It is the number of vibrations per second.
+- **sample rate**: how many numbers describe one second of sound. This course uses 16,000.
+- **shared clock**: positions in seconds for picture and sound, so that equal moments have equal positions.
+- **snake**: an activation function that contains a wave. It helps a network to make sounds that repeat.
+- **spectrogram**: a picture of a sound. It shows how strong each pitch is at each moment.
+- **timing error**: how far an impact in the picture and its sound lie apart, in milliseconds.
+- **two streams**: a design with two models side by side, one for the picture and one for the sound. Links connect them.
+- **waveform**: a sound as a long row of numbers. Each one says where the membrane of a speaker is at this moment.
+
 ## Data
 
 - **bucket**: an allowed shape of clips. Each batch takes clips from one bucket only.

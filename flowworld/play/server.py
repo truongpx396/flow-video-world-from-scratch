@@ -130,7 +130,7 @@ class Player:
             else:
                 picture = await asyncio.to_thread(self.world.step, self.action)
             seconds = time.perf_counter() - begin
-        return pack_frame(index, action_id, picture), picture, seconds
+        return pack_frame(index, action_id, picture, self.world.heard), picture, seconds
 
     async def talk(self, socket) -> None:
         """Send frame after frame, not faster than the target. Never skip one."""
@@ -167,7 +167,8 @@ def make_app(make_world, fps: float = 10) -> web.Application:
         world = await asyncio.to_thread(make_world)
         player = Player(world, fps, busy)
         hello = {"size": world.settings.size, "fps_target": fps, "actions": list(ACTIONS)}
-        await socket.send_json({"type": "hello", **hello, "audio_rate": None, "world": world.name})
+        hello |= {"audio_rate": world.audio_rate, "world": world.name}
+        await socket.send_json({"type": "hello", **hello})
         tasks = [asyncio.create_task(job(socket)) for job in (player.listen, player.talk)]
         done, waiting = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
         for task in waiting:

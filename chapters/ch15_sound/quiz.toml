@@ -1,0 +1,31 @@
+[[questions]]
+question = "A clip has 24 frames, at 10 frames per second. The sound has 16,000 numbers per second, and 400 of them become one token. How many sound tokens are there?"
+options = ["24", "96", "38,400"]
+answer = 2
+explanation = "24 frames last 2.4 seconds. That is 38,400 numbers, and 38,400 / 400 = 96. So each frame has 4 sound tokens."
+
+[[questions]]
+question = "Two sounds are the same, but one starts half a millisecond later. What do the two parts of our loss say?"
+options = [
+    "Both say that the sounds are nearly the same",
+    "The waveform part is large, and the spectrogram part is small",
+    "The waveform part is small, and the spectrogram part is large",
+]
+answer = 2
+explanation = "In the waveform, hills now meet valleys. The spectrogram only asks how strong each pitch is, and that has hardly changed."
+
+[[questions]]
+question = "You want to see exactly when a click happens. Which window do you choose for the spectrogram?"
+options = ["A short one", "A long one", "The window does not matter"]
+answer = 1
+explanation = "A short window knows when, and a long window knows how high."
+
+[[questions]]
+question = "Your model makes perfect tones, but all of them are twice as high as they should be. The loss is low. What do you check first?"
+options = [
+    "The learning rate",
+    "The sample rate of the training sounds",
+    "The number of values per token",
+]
+answer = 2
+explanation = "The model has learned its data well. But the data were read with the wrong rate, so they were already too high."

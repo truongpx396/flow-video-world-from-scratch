@@ -118,9 +118,10 @@ def test_a_trapped_object_does_not_stop_the_world():
             assert len(clip.frames) == 300
 
 
-def test_all_features_except_sound_work_together():
-    clip = make_clip(0, ["hiding", "actions", "collisions"], WorldSettings(size=64, frames=32))
+def test_all_features_work_together():
+    clip = make_clip(
+        0, ["hiding", "actions", "collisions", "sound"], WorldSettings(size=64, frames=32)
+    )
     assert len(clip.objects) == 3 and clip.wall != (0, 0) and clip.actions.any()
     assert clip.positions.shape == clip.velocities.shape == (32, 3, 2)
-    with pytest.raises(NotImplementedError, match="sound"):
-        make_clip(0, ["sound"])
+    assert clip.audio.any()

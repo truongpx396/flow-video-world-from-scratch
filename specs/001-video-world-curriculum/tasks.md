@@ -278,24 +278,24 @@ Trial code stays in `trials/` and never moves into chapters unchanged. Run these
 **Independent test**: starting from provided models, quickstart.md check 13 passes.
 
 - [ ] T144 [US5] OWNER: review the slice 3 feedback in `docs/feedback_log.md`, and fix earlier chapters first (FR-057)
-- [ ] T145 [P] [US5] Write failing tests in `tests/world/test_sound.py`: sound starts at the exact impact time, pitch depends on the object, and loudness depends on speed. In `tests/world/test_all_features.py`, turn on every feature at once and check that every score still passes real clips and catches broken ones
-- [ ] T146 [US5] Add the `sound` feature (level 5) in `flowworld/world/sound.py` and the `sync_ms` score in `flowworld/world/scores.py`. Use fitted paths, count only impacts that can be seen, and test with late-sound clips (FR-023, FR-025)
+- [X] T145 [P] [US5] Write failing tests in `tests/world/test_sound.py`: sound starts at the exact impact time, pitch depends on the object, and loudness depends on speed. In `tests/world/test_all_features.py`, turn on every feature at once and check that every score still passes real clips and catches broken ones
+- [X] T146 [US5] Add the `sound` feature (level 5) in `flowworld/world/sound.py` and the `sync_ms` score in `flowworld/world/scores.py`. Use fitted paths, count only impacts that can be seen, and test with late-sound clips (FR-023, FR-025)
 - [ ] T147 [US5] Run the full pass of trial T6 in `trials/t06_sound/`, on whole clips
 - [ ] T148 [US5] Write the bar and run the early pass of trial T7 in `trials/t07_laptop_capstone/`: a tiny version of every stage, ending in one model that is steerable, fast, and has sound (research.md D19). From its measured speed, predict the time, memory, and frame rate of the laptop tier (FR-052, SC-005)
-- [ ] T149 [US5] Write the bar for trial T9 in `trials/t09_baseline_capstone/trial.toml`, and prepare a short run of the T7 code at baseline size that predicts the full time and cost
+- [X] T149 [US5] Write the bar for trial T9 in `trials/t09_baseline_capstone/trial.toml`, and prepare a short run of the T7 code at baseline size that predicts the full time and cost
 - [ ] T150 [US5] OWNER: approve the rental for the short T9 run. All T9 runs together stay within about US$150. Record the approval in `trials/t09_baseline_capstone/trial.toml`
 - [ ] T151 [US5] Run the short T9 run on one 24 GB NVIDIA GPU, save its prediction in `results/`, and shut the machine down afterwards
 - [ ] T152 [US5] OWNER: review T6, the early pass of T7, and the short T9 run. Correct `specs/001-video-world-curriculum/spec.md` openly if a target was missed. Record the sound design in `research.md` D8 and the combined model in D19. No slice 4 chapter starts before this (FR-060)
-- [ ] T153 [P] [US5] Write failing tests in `chapters/ch15_sound/tests/`: shapes and sample rate, loss terms match hand-worked values, and one sound can be memorized
-- [ ] T154 [US5] Build `chapters/ch15_sound/main.py` and `configs/`: sound as numbers, a small sound autoencoder, a small sound model, and Descript Audio Codec as an optional comparison. Export `flowworld/models/sound_autoencoder.py` and `flowworld/models/sound_dit.py` (FR-042)
-- [ ] T155 [US5] Write the remaining parts of `chapters/ch15_sound/`, with a waveform for every sound. Planned bug: the wrong sample rate, which changes the pitch
+- [X] T153 [P] [US5] Write failing tests in `chapters/ch15_sound/tests/`: shapes and sample rate, loss terms match hand-worked values, and one sound can be memorized
+- [X] T154 [US5] Build `chapters/ch15_sound/main.py` and `configs/`: sound as numbers, a small sound autoencoder, a small sound model, and Descript Audio Codec as an optional comparison. Export `flowworld/models/sound_autoencoder.py` and `flowworld/models/sound_dit.py` (FR-042)
+- [X] T155 [US5] Write the remaining parts of `chapters/ch15_sound/`, with a waveform for every sound. Planned bug: the wrong sample rate, which changes the pitch
 - [ ] T156 [US5] Run `chapters/ch15_sound/configs/laptop.toml` with 3 seeds, save `results/ch15-laptop.json` and the model, and set the chapter to `ready`
-- [ ] T157 [P] [US5] Write failing tests in `chapters/ch16_sound_and_picture/tests/`: picture and sound positions share one clock, each stream alone matches its earlier model, and one clip can be memorized
-- [ ] T158 [US5] Build `chapters/ch16_sound_and_picture/main.py` and `configs/`: whole clips with sound, starting from the chapter 10 model, with two linked streams, then one shared stream, time alignment, and timing measurement. Export `flowworld/models/joint_dit.py` and `flowworld/models/joint_single.py` (FR-042)
-- [ ] T159 [US5] Write the remaining parts of `chapters/ch16_sound_and_picture/`, milestone 5, with a table of size, speed, and timing for both designs. Planned bug: sound positions counted in steps, not seconds
+- [X] T157 [P] [US5] Write failing tests in `chapters/ch16_sound_and_picture/tests/`: picture and sound positions share one clock, each stream alone matches its earlier model, and one clip can be memorized
+- [X] T158 [US5] Build `chapters/ch16_sound_and_picture/main.py` and `configs/`: whole clips with sound, starting from the chapter 10 model, with two linked streams, then one shared stream, time alignment, and timing measurement. Export `flowworld/models/joint_dit.py` and `flowworld/models/joint_single.py` (FR-042)
+- [X] T159 [US5] Write the remaining parts of `chapters/ch16_sound_and_picture/`, milestone 5, with a table of size, speed, and timing for both designs. Planned bug: sound positions counted in steps, not seconds
 - [ ] T160 [US5] Run `chapters/ch16_sound_and_picture/configs/laptop.toml` with 3 seeds, up to 10 hours each. Compare the timing with SC-007, save `results/ch16-laptop.json` and the model, and set the chapter to `ready`
-- [ ] T161 [US5] Add sound and a visual mark at each impact to `flowworld/play/server.py` and `flowworld/play/page.html`, with tests in `tests/play/test_sound.py` (FR-065)
-- [ ] T162 [P] [US5] Add the sound design guide to `docs/decisions.md` (FR-050)
+- [X] T161 [US5] Add sound and a visual mark at each impact to `flowworld/play/server.py` and `flowworld/play/page.html`, with tests in `tests/play/test_sound.py` (FR-065)
+- [X] T162 [P] [US5] Add the sound design guide to `docs/decisions.md` (FR-050)
 
 **Checkpoint**: clips have sound, and the timing error is measured in milliseconds.
 

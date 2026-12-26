@@ -9,9 +9,9 @@ from flowworld.core.config import WorldSettings
 from flowworld.world.collide import contact_shape, gap_to, play, simulate
 from flowworld.world.colors import BACKGROUND, COLORS, WALL
 from flowworld.world.render import SHAPES, coverage, extents
+from flowworld.world.sound import make_sound
 
 FEATURES = ("collisions", "hiding", "actions", "sound")
-READY = ("collisions", "hiding", "actions")  # features that exist so far
 SLOWEST, FASTEST = 1.0, 2.5  # pixels per frame in a 32-pixel world
 FAST_WORD = (SLOWEST + FASTEST) / 2  # from this speed on, the caption says "fast"
 SLOW, FAST = (SLOWEST, 1.5), (2.0, FASTEST)  # with several objects, the words are far apart
@@ -58,9 +58,19 @@ def make_clip(
         raise ValueError("this world has no object for your actions. Add the feature `actions`")
     rng = np.random.default_rng(seed)
     if "hiding" in features or "actions" in features:
-        return rich_world(rng, features, settings, actions)
-    if "collisions" in features:
-        return several_objects(rng, settings)
+        clip = rich_world(rng, features, settings, actions)
+    elif "collisions" in features:
+        clip = several_objects(rng, settings)
+    else:
+        clip = one_object(rng, settings)
+    if "sound" not in features:
+        return clip
+    hits, things, count = clip.impacts, clip.objects, len(clip.audio)
+    return replace(clip, audio=make_sound(hits, things, count, settings.audio_rate, settings.size))
+
+
+def one_object(rng, settings: WorldSettings) -> Clip:
+    """One object that bounces off the edges of the picture."""
     scale = settings.size / 32
     shape = SHAPES[rng.integers(len(SHAPES))]
     color = list(COLORS)[rng.integers(len(COLORS))]
@@ -292,12 +302,10 @@ def describe(objects: list[dict], fast: bool) -> str:
 
 
 def check_features(features) -> None:
-    """Unknown names are errors. Known ones that are not built yet say so."""
+    """Unknown names are errors."""
     for name in features:
         if name not in FEATURES:
             raise ValueError(f"unknown feature `{name}`. Choose from {', '.join(FEATURES)}")
-        if name not in READY:
-            raise NotImplementedError(f"the feature `{name}` arrives in a later release slice")
 
 
 def bounce(start, velocity, low, high, frames: int) -> tuple[np.ndarray, np.ndarray]:

@@ -1,0 +1,23 @@
+question = "Can one model be steerable, fast, and have sound, and does the whole laptop capstone fit?"
+fallback = "Smaller world, or a separate small model that adds sound to the finished frames"
+blocks = ["slice 4"]
+outcome = "open"
+result = ""
+
+# Early pass: a tiny model goes through every stage (base, world, sound, fast). The scores are those
+# of the last stage, with 4 steps per frame. The sounds of other clips score more than 300 ms here.
+# The predictions come from `--what speed --size laptop`. They use planned step counts.
+[pass_bar.early]
+action = { min = 0.6 }
+sync_ms = { max = 120 }
+steps_per_frame = { max = 4 }
+predicted_hours = { max = 12 }
+predicted_memory_gb = { max = 16 }
+frames_per_second = { min = 10 }
+
+[pass_bar.full]
+hours = { max = 12 }
+memory_gb = { max = 16 }
+frames_per_second = { min = 10 }
+action = { min = 0.9 }
+sync_ms = { max = 100 }
