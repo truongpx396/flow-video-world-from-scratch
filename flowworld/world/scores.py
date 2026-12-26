@@ -13,6 +13,7 @@ from flowworld.world.clip import FAST_WORD, FASTEST, MOVES, SLOWEST, YOUR_SPEED,
 from flowworld.world.collide import contact_shape, gap_to, play
 from flowworld.world.colors import COLORS, WALL
 from flowworld.world.render import SHAPES, SQUARE_HALF, TRIANGLE_TIP, coverage, extents
+from flowworld.world.sound import sound_starts
 
 GOOD_FIT = 0.8  # overlap with a perfect drawing of the object
 SOME_OBJECT = 0.7  # below this overlap, the frame shows no object at all
@@ -25,6 +26,7 @@ SMALLEST = 10  # fewer pixels, in a 32-pixel world, are only a speck
 ALMOST = 0.15  # speeds this close to the border between slow and fast count as both
 PATIENCE = 20  # so many frames, an object may stay behind the wall without a question
 SAME_STEP = 0.8  # allowed difference between your step and the one that the action asks for
+TOGETHER = 50  # milliseconds. Impacts this close to each other may share one sound
 SAME_PLACE = 3.0  # an object that comes back may be this far from its true place
 AREA = {"ball": np.pi, "square": 4 * SQUARE_HALF**2, "triangle": 0.75 * 3**0.5 * TRIANGLE_TIP**2}
 
@@ -181,7 +183,9 @@ def judge(looks: list[dict], expected: Clip, size: int) -> dict[str, list]:
         )
         good = follow_crowd(seen["centers"], seen["body"], around, size)
         good &= there[:-2] & there[1:-1] & there[2:]
-        doubt = doubt[:-2] | doubt[1:-1] | doubt[2:]  # a hidden contact could explain a turn
+        doubt = doubt[:-2] | doubt[1:-1] | doubt[2:]  # a hidden contact could explain a turn,
+        ways = np.linalg.norm(np.diff(seen["centers"], axis=0), axis=-1)
+        doubt &= np.maximum(ways[1:], ways[:-1]) <= HIGHEST * size / 32  # but never a jump
         rows["motion"].append((good, fair[:-2] & fair[1:-1] & fair[2:] & (good | ~doubt)))
     return rows
 
@@ -493,6 +497,124 @@ def real_ways(thing: list[dict], start, size: int, frames: int) -> np.ndarray:
             places, _, _ = play(thing, start.astype(float), velocity, size, frames)
             ways.append(places[-1, 0] - places[0, 0])
     return np.array(ways)
+
+
+def score_sound(clips, sounds, expected: list[Clip], fps: int = 10, rate: int = 16_000) -> dict:
+    """How far apart are the impacts that we see, and the sounds that we hear?
+
+    Each impact gets one sound of its own, the closest pairs first. `sync_ms` is the average
+    distance, over the impacts and over the sounds. An impact without a sound counts as 500 ms, and
+    so does a sound without an impact. Otherwise, a sound that never stops would win.
+    """
+    to_sound, to_impact = [], []
+    for video, sound, clip in zip(clips, sounds, expected, strict=True):
+        exact, vague = seen_impacts(video, clip)  # in frames
+        starts, last = sound_starts(np.asarray(sound), rate) * fps, len(video) - 1
+        impacts, tones = pair_up(np.array(exact), starts, together=TOGETHER * fps / 1000)
+        to_sound += impacts.tolist()
+        # Near the ends, we cannot fit a path. So we do not ask for the impact of these sounds.
+        for start, gap in zip(starts, tones, strict=True):
+            hidden = any(first <= start <= end for first, end in vague)
+            if 1.5 < start < last - 1.5 and not hidden:
+                to_impact.append(gap)
+    # Without any impact, or without any sound, there is nothing that could be in time.
+    gaps = np.array(to_sound + to_impact) * 1000 / fps if to_sound and to_impact else [500.0]
+    return {"sync_ms": float(np.minimum(gaps, 500).mean()), "impacts_seen": len(to_sound)}
+
+
+def pair_up(impacts: np.ndarray, starts: np.ndarray, together: float):
+    """The distance of each impact to its own sound, and the other way round.
+
+    Two impacts at almost the same moment may share a sound, because we hear only one.
+    """
+    gaps = abs(impacts[:, None] - starts[None])
+    if not gaps.size:
+        return np.full(len(impacts), np.inf), np.full(len(starts), np.inf)
+    there, back = gaps.min(1), gaps.min(0)
+    there[there > together], back[back > together] = np.inf, np.inf
+    left = gaps.copy()
+    while np.isfinite(left.min()):
+        one, other = np.unravel_index(left.argmin(), left.shape)
+        there[one] = back[other] = left[one, other]
+        left[one], left[:, other] = np.inf, np.inf
+    return there, back
+
+
+def seen_impacts(frames: np.ndarray, expected: Clip) -> tuple[list[float], list[tuple]]:
+    """When do objects hit something? Found from their paths, in frames, and finer than one frame.
+
+    Also returns the times (from, to) in which there may be an impact that we cannot place exactly,
+    for example behind the wall, or two impacts right after each other.
+    """
+    exact, vague, scale = [], [], frames.shape[1] / 32
+    for look, thing in zip(watch(frames, expected), expected.objects, strict=True):
+        seen = look["present"] & look["fair"]
+        find = your_impacts if thing.get("yours") else turns
+        found, unsure = find(look, seen, expected.actions, scale, frames.shape[1])
+        exact, vague = exact + found, vague + unsure
+        # A path needs four pictures in a row, so one bad picture spoils the steps around it.
+        vague += [(t - 2, t + 2) for t in np.flatnonzero(~look["fair"])]
+    hits = []
+    for hit in sorted(exact):  # two objects that meet turn at the same moment
+        if not hits or hit - hits[-1] > 0.3:
+            hits.append(hit)
+    return hits, vague
+
+
+def turns(look: dict, seen: np.ndarray, actions, scale: float, size: int) -> tuple[list, list]:
+    """Where does a free object change its way? The lines before and after it cross there."""
+    found, vague, place = {}, [], look["centers"] / scale
+    for t in range(1, len(place) - 2):
+        if not seen[t - 1 : t + 3].all():
+            continue
+        before, after = place[t] - place[t - 1], place[t + 2] - place[t + 1]
+        turn = before - after
+        if np.linalg.norm(turn) < 0.35:
+            continue
+        # At the time t + x, both lines are at the same place: place[t] + x * before, and
+        # place[t + 1] + (x - 1) * after.
+        apart = place[t + 1] - after - place[t]
+        x = float(apart @ turn / (turn @ turn))
+        miss = np.linalg.norm(x * turn - apart)
+        if np.linalg.norm(turn) >= 1 and -0.1 <= x <= 1.1 and miss < 0.4:
+            found[t] = x
+        else:
+            vague.append(t)
+    # The steps before and after an impact also see a turn, but at their edge.
+    exact, several = {}, []
+    for t, x in sorted(found.items(), key=lambda one: abs(one[1] - 0.5)):
+        if t - 1 in exact or t + 1 in exact:
+            continue
+        # At the edge, the next step must see the same turn. If not, there were several impacts.
+        if 0.1 < x < 0.9 or t + (1 if x > 0.5 else -1) in found:
+            exact[t] = t + x
+        else:
+            several.append((t + x - 0.5, t + x + 0.5))
+    # An impact explains why the steps right before and after it look strange.
+    unsure = [(t, t + 1) for t in vague if t - 1 not in exact and t + 1 not in exact]
+    return list(exact.values()), several + unsure
+
+
+def your_impacts(look, seen, actions, scale: float, size: int) -> tuple[list, list]:
+    """When does your ball hit the edge? Then its step is shorter than the action asks for."""
+    exact, vague, place = [], [], look["centers"]
+    before, after, up, down = extents(look["body"]["shape"], look["body"]["radius"])
+    low, high = np.array([before, up]) - 0.5, size - 0.5 - np.array([after, down])
+    for t in range(1, len(place) - 1):
+        axis = int(actions[t] in (1, 2))
+        way = MOVES[actions[t]][axis]
+        if not way or not seen[t : t + 2].all():
+            continue
+        share = float((place[t + 1] - place[t])[axis] * way / (YOUR_SPEED * scale))
+        room = (high - place[t + 1])[axis] if way > 0 else (place[t + 1] - low)[axis]
+        if share > 0.9 and room > 0.3 * scale:
+            continue
+        if 0.15 <= share <= 0.9 and room < 0.7 * scale:
+            exact.append(t + share)
+        else:
+            vague.append((t, t + 1))
+    # When your ball waits at the edge, its last impact explains why it does not move.
+    return exact, [(a, b) for a, b in vague if all(abs(hit - a - 0.5) > 1.8 for hit in exact)]
 
 
 def score_pictures(pictures: np.ndarray, labels) -> dict[str, float]:

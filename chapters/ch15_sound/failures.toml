@@ -1,0 +1,8 @@
+[[failures]]
+id = "ch15-wrong-sample-rate"
+title = "Sounds were read with the wrong sample rate"
+bug = "sound = read(file)  # and its sample rate is never checked"
+looks_like = { text = "Every sound is twice as high and half as long, and it comes too early", preview = "media/wrong_rate.png" }
+loss_looks = "normal"
+caught_by = "the known length and pitch of a sound: pitch_of, and test_the_wrong_rate_doubles_the_pitch"
+fix = "Keep the sample rate together with the numbers, and change the rate before training."

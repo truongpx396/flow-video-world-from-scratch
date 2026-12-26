@@ -1,0 +1,31 @@
+id = "ch15"
+slug = "sound"
+title = "Make sound"
+part = "IV"
+slice = 4
+status = "draft"
+goals = [
+    "Read a waveform and a spectrogram",
+    "Build a small sound autoencoder",
+    "Compare two sounds in two ways",
+    "Train a model that makes sounds, and score it",
+    "Find a wrong sample rate",
+]
+ideas = ["waveform", "sample rate", "spectrogram", "codec", "snake"]
+needs = ["ch05", "ch07"]
+tracks = { laptop = "required", single_gpu = "required", scale_up = "required", practitioner = "required" }
+exports = ["flowworld/models/sound_autoencoder.py", "flowworld/models/sound_dit.py"]
+starts_from = []
+real_model_links = ["https://github.com/descriptinc/descript-audio-codec/blob/main/dac/model/dac.py"]
+references = ["9. Joint audio and video", "11. Efficiency: train and sample faster", "15. License traps"]
+last_checked = 2026-12-26
+
+[[runs]]
+config = "smoke.toml"
+hardware = "any laptop"
+result = "ch15-smoke"
+
+[[runs]]
+config = "laptop.toml"
+hardware = "reference laptop"
+result = "ch15-laptop"

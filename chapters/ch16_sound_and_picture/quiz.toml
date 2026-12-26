@@ -1,0 +1,35 @@
+[[questions]]
+question = "A video has 20 frames per second, and its sound has 50 tokens per second. Which sound token starts together with frame 8?"
+options = ["Token 8", "Token 20", "Token 40"]
+answer = 2
+explanation = "Frame 8 comes at 8 / 20 = 0.4 seconds. And 0.4 × 50 = 20."
+
+[[questions]]
+question = "Why does the last layer of a link start with zeros?"
+options = [
+    "So that the link needs less memory",
+    "So that both trained models give the same answers as before, until training opens the link",
+    "So that sound and picture get the same flow time",
+]
+answer = 2
+explanation = "A link adds its answer to the tokens. With zeros, it adds nothing, so nothing that was learned before is lost."
+
+[[questions]]
+question = "Your model has a `sync_ms` of 90. With the sound of another clip, it is 95. What does this mean?"
+options = [
+    "The goal of 100 ms is reached, so everything is fine",
+    "The sound hardly depends on the picture",
+    "The sound comes 5 ms too late",
+]
+answer = 2
+explanation = "If a wrong sound is nearly as good as the right one, the low number is mostly luck. For example, there may be many impacts in every clip."
+
+[[questions]]
+question = "Why does a tone without an impact count as 500 ms?"
+options = [
+    "Because a model could win with noise that never stops",
+    "Because sound is slower than light",
+    "Because the picture has fewer tokens",
+]
+answer = 1
+explanation = "Noise has a loud moment near every impact. But all its other loud moments have no impact, and each of them costs 500 ms."

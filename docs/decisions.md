@@ -83,3 +83,27 @@ Each step costs one or two questions to the model. So fewer steps are the most d
 **We have no measured numbers for this choice yet.** They will come from the long run of chapter 14.
 
 **What would change our mind:** a shortcut model that keeps as much quality and variety as a student with a teacher, in the same total time.
+
+## How to add sound to a video model
+
+First, ask if the sound must know the picture at all. Music can be added later by hand. A door that slams must fit to the frame, and this guide is about such sounds.
+
+| Your situation | Take | Why |
+|---|---|---|
+| The videos are finished, and only sound is missing | a sound model that reads the finished frames | The picture cannot get worse, and the training is small |
+| You have a good video model, and want both together | two linked streams | With links that start as "do nothing", the video model is not disturbed at first |
+| You train everything from zero, and want simple code | one shared stream | Nearly no new weights, and only one kind of block |
+| The sound is much simpler than the picture | two streams, with a small one for sound | Each stream gets the size that it needs |
+| A player presses buttons while the world runs | sound tokens that see only the past | Later frames do not exist yet. Chapter 21 will build this |
+
+**Three rules for all designs:**
+
+1. **One clock.** Give positions in seconds, and not in tokens. This bug is easy to make and hard to see (chapter 16).
+2. **Compress the sound first.** One second has 16,000 numbers, but only 40 tokens (chapter 15). Listen to rebuilt sounds before you train anything else.
+3. **Measure the timing, and compare it with the sound of another clip.** Without this comparison, a busy clip looks better than it is.
+
+**How exact must it be?** Our goal is an error below 100 ms, which is one frame.
+
+**We have no measured numbers for this choice yet.** They will come from the long run of chapter 16, which trains both designs.
+
+**What would change our mind:** one shared stream that reaches the same timing and the same picture quality as two streams.

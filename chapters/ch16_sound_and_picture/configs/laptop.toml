@@ -1,0 +1,27 @@
+# The overnight run: clips with sound that fits, made by two streams, and by one stream.
+[run]
+seed = 0
+max_hours = 10.0               # stop cleanly after 10 hours, whatever happens
+
+[world]
+features = ["collisions", "sound"] # two or three objects, and a tone for every impact
+frames = 16                    # frames per clip
+
+[model]
+width = 192                    # numbers per token of the picture. Sound has 96 in its own stream
+depth = 6                      # blocks: three for space, three for time
+heads = 6                      # questions that each token asks at once
+patch = 4                      # pixels per side of a patch
+conditions = ["text"]          # what the model listens to
+
+[flow]
+time_sampling = "logit-normal" # which flow times to practice: uniform | logit-normal
+steps = 10                     # Heun steps when we make new clips
+guidance = 2.0                 # how strongly to follow the prompt
+
+[train]
+steps = 80000                  # half for the video model, and a quarter for each design
+batch = 16                     # clips per training step
+optimizer = "muon+adamw"       # adamw | muon+adamw (chapter 08)
+lr = 1e-3                      # learning rate: how far each step changes the model
+start_from = ""                # the folder of your run of chapter 10, such as runs/ch10

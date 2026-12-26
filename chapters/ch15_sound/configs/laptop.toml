@@ -1,0 +1,27 @@
+# A good sound autoencoder, and a model that makes sounds for the three shapes.
+[run]
+seed = 0
+max_hours = 2.0                # stop cleanly after 2 hours, whatever happens
+
+[world]
+features = ["sound"]           # every impact makes a tone
+frames = 16                    # a sound is as long as a clip with 16 frames: 1.6 seconds
+
+[model]
+width = 128                    # numbers per token
+depth = 6                      # blocks, all of them over time
+heads = 4                      # questions that each token asks at once
+conditions = ["label"]         # the shape that we want to hear
+
+[flow]
+time_sampling = "logit-normal" # which flow times to practice: uniform | logit-normal
+steps = 10                     # Heun steps when we make new sounds
+guidance = 2.0                 # how strongly to follow the label
+
+[train]
+steps = 30000                  # for the sound model. Each autoencoder gets a tenth of it
+batch = 32                     # sounds per training step
+lr = 2e-3                      # learning rate: how far each step changes the model
+
+[log]
+sample_every_minutes = 5

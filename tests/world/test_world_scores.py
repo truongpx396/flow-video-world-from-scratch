@@ -44,6 +44,7 @@ def test_real_clips_score_at_least_099(features, settings):
         (broken.swapped, ["hiding"], "memory", 0),
         (broken.misplaced, ["hiding"], "memory", 0),
         (broken.jumping_crowd, ["hiding"], "motion", 0.85),
+        (broken.jumping_crowd, ["hiding", "collisions"], "motion", 0.65),
         (broken.faded_crowd, ["hiding", "actions"], "steady", 0.9),
     ],
 )

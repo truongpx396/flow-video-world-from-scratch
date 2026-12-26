@@ -160,7 +160,7 @@ def play(objects: list[dict], start, velocity, size: int, frames: int, moves=Non
         left = 1.0  # the rest of this frame
         for _ in range(MOST_EVENTS):
             time, event = next_event(place, speed, low, high, pairs)
-            if time >= left:
+            if time > left + 1e-9:  # at the very end, it still belongs to this frame
                 break
             left, place = left - time, place + speed * time
             contacts.append((t + 1 - left, *meet_yours(speed, event, yours)))

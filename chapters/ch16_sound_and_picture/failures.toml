@@ -1,0 +1,8 @@
+[[failures]]
+id = "ch16-positions-in-steps"
+title = "Sound and picture count positions in steps, not in seconds"
+bug = "ticks = torch.arange(frames)  # frame 3 is at 3, but its sound token is at 12"
+looks_like = { text = "Good clips and good sounds that do not fit together", preview = "media/steps.png" }
+loss_looks = "normal"
+caught_by = "test_equal_moments_have_equal_turns, and a picture of the fit of the clock"
+fix = "Count all positions in seconds, or in ticks of a second."

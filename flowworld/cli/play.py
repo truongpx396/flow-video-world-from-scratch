@@ -57,7 +57,7 @@ def main(argv: list[str] | None = None, serve=web.run_app, show=webbrowser.open)
         if args.checkpoint:
             make_world = open_world(args.checkpoint, pick_device(args.device))
         else:
-            settings = WorldSettings(features=["hiding", "actions"])
+            settings = WorldSettings(features=["hiding", "actions", "sound"])
             make_world = lambda: RealWorld(settings)  # noqa: E731
         world = make_world()
     except ConfigError as error:

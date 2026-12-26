@@ -43,3 +43,12 @@ All notable changes to the course and its library are listed here. The newest ar
 - `uv run flowworld play`: steer a world in your browser. Without a trained model, it opens the real Practice World.
 - New scores: `variety` and `travel`. They show when a fast model always makes the same video.
 - A decision guide: how to need fewer steps. It has no measured numbers yet.
+- Chapters 15 (make sound) and 16 (sound that fits the picture), as drafts. They are not measured yet. Chapter 16 trains two designs: two linked streams, and one shared stream.
+- The Practice World, level 5: each impact makes a tone. The shape gives the pitch, and the speed gives the loudness. New scores: `sync_ms`, the timing error, and `pitch` and `clean` for single tones.
+- `save_movie`: saves a clip with its sound as an MP4 file.
+- `uv run flowworld play` plays the sound of the real Practice World, and shows a mark at each impact.
+- An optional comparison with an open sound codec, the Descript Audio Codec.
+- A decision guide: how to add sound to a video model. It has no measured numbers yet.
+- Code for trial T7, a tiny version of the whole capstone, and the plan of trial T9. Neither has an official result yet.
+- Fix: `motion` excused a clip in which an object jumps far near the wall. Now only small doubts are excused.
+- Fix: an impact of your ball at the exact end of a frame could get lost. Pictures do not change.
