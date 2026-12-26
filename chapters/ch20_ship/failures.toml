@@ -1,0 +1,8 @@
+[[failures]]
+id = "ch20-sensitive-layers"
+title = "The smallest model of all flickers"
+bug = "small = shrink(model, bits=4, keep=())  # also the first and the last layer"
+looks_like = { text = "Spots in the background that jump from frame to frame", preview = "media/flicker.png" }
+loss_looks = "normal"
+caught_by = "the flicker, compared with the videos of the original model"
+fix = "Shrink one part at a time, and keep the few layers that hurt most."

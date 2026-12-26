@@ -1,0 +1,45 @@
+[[questions]]
+question = "You double the width of a model with split attention, and change nothing else. How does the work per clip change?"
+options = [
+    "It doubles",
+    "It is nearly 4 times as much",
+    "It stays the same",
+]
+answer = 2
+explanation = "The tables of weights have width × width numbers, and they do most of the work. Only the small attention part grows with the width alone."
+
+[[questions]]
+question = "After 1,000 steps the error is 0.50, and after 2,000 steps it is 0.40. What do you expect after 4,000 steps?"
+options = ["About 0.32", "About 0.20", "0.30"]
+answer = 1
+explanation = "One doubling gave the factor 0.40 / 0.50 = 0.8. One more gives 0.40 × 0.8 = 0.32. A straight line would be too good."
+
+[[questions]]
+question = "A model has 8 experts by token, and 1 of them works for each token. What is true?"
+options = [
+    "Each token needs 8 times as much work",
+    "It needs only one eighth of the memory",
+    "The work per token stays the same, but all experts must fit into memory",
+]
+answer = 3
+explanation = "Any token can need any expert at any moment. So all of them must be ready."
+
+[[questions]]
+question = "What is the best reason for two experts by noise?"
+options = [
+    "Drawing stays as fast as with one model, although there are twice as many weights",
+    "They need less training",
+    "They need no clock",
+]
+answer = 1
+explanation = "Only one of them works at each step. In our small test with equal training, they were not better."
+
+[[questions]]
+question = "How do you notice that one expert does all the work?"
+options = [
+    "The loss suddenly jumps up",
+    "By logging the share of tokens for each expert",
+    "The videos turn black",
+]
+answer = 2
+explanation = "The loss looks normal, because one expert is as good as a normal layer."

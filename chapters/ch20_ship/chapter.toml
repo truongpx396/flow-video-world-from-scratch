@@ -1,0 +1,33 @@
+id = "ch20"
+slug = "ship"
+title = "Smaller, faster, and out of the door"
+part = "V"
+slice = 5
+status = "draft"
+goals = [
+    "Store a model with fewer bits",
+    "Find the layers that must stay exact",
+    "Reuse work between steps, and test if it pays",
+    "Show the first frame before the last one is done",
+]
+ideas = ["quantization", "step cache", "streaming", "time to first frame"]
+needs = ["ch05", "ch06", "ch11"]
+tracks = { laptop = "optional", single_gpu = "required", scale_up = "required", practitioner = "required" }
+exports = ["flowworld/models/quantize.py", "flowworld/flow/step_cache.py"]
+starts_from = []
+real_model_links = [
+    "https://github.com/huggingface/diffusers/blob/main/src/diffusers/hooks/first_block_cache.py",
+    "https://github.com/city96/ComfyUI-GGUF/blob/main/tools/convert.py",
+]
+references = ["8. Autoregressive video and world models", "11. Efficiency: train and sample faster", "13. Evaluation"]
+last_checked = 2026-12-26
+
+[[runs]]
+config = "smoke.toml"
+hardware = "any laptop"
+result = "ch20-smoke"
+
+[[runs]]
+config = "laptop.toml"
+hardware = "reference laptop"
+result = "ch20-laptop"

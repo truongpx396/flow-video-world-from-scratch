@@ -1,0 +1,22 @@
+# One worker against two, on the processor. Each worker uses one processor core.
+[run]
+seed = 0
+max_hours = 1.0                # start no new training after 1 hour
+
+[world]
+size = 32                      # pixels per side
+frames = 16                    # frames per clip
+
+[model]
+width = 128                    # numbers per token
+depth = 4                      # blocks: two for space, two for time
+heads = 4                      # questions that each token asks at once
+patch = 4                      # pixels per side of a patch
+
+[flow]
+time_sampling = "logit-normal" # which flow times to practice: uniform | logit-normal
+
+[train]
+steps = 1000                   # for each of the three trainings
+batch = 8                      # clips per training step, for all workers together
+lr = 1e-3                      # learning rate: how far each step changes the model

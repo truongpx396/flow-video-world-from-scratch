@@ -1,0 +1,8 @@
+[[failures]]
+id = "ch17-one-busy-expert"
+title = "One expert does nearly all the work"
+bug = "loss = flow_loss  # and nothing about balance"
+looks_like = { text = "Normal videos, but the model is not better than one with a single expert", preview = "media/shares.png" }
+loss_looks = "normal"
+caught_by = "the share of tokens of each expert, compared with the fair share"
+fix = "Add the balancing loss with a small weight, and log the largest share."

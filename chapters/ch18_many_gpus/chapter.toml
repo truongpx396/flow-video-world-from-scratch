@@ -1,0 +1,30 @@
+id = "ch18"
+slug = "many_gpus"
+title = "Many graphics cards, one model"
+part = "V"
+slice = 5
+status = "draft"
+goals = [
+    "Train one model with several workers",
+    "Prove that shared work gives the same result",
+    "Calculate the scaling efficiency",
+    "Split a model that does not fit on one card",
+]
+ideas = ["worker", "data parallel", "scaling efficiency", "splitting a model"]
+needs = ["ch04", "ch08", "ch17"]
+tracks = { laptop = "optional", single_gpu = "optional", scale_up = "required", practitioner = "optional" }
+exports = ["flowworld/train/multi_gpu.py"]
+starts_from = []
+real_model_links = ["https://github.com/Wan-Video/Wan2.2/blob/main/wan/distributed/fsdp.py"]
+references = ["11. Efficiency: train and sample faster", "14. What training costs", "3. Suggested learning path"]
+last_checked = 2026-12-26
+
+[[runs]]
+config = "smoke.toml"
+hardware = "any laptop"
+result = "ch18-smoke"
+
+[[runs]]
+config = "laptop.toml"
+hardware = "reference laptop"
+result = "ch18-two-processes"

@@ -107,3 +107,29 @@ First, ask if the sound must know the picture at all. Music can be added later b
 **We have no measured numbers for this choice yet.** They will come from the long run of chapter 16, which trains both designs.
 
 **What would change our mind:** one shared stream that reaches the same timing and the same picture quality as two streams.
+
+## Build from scratch, or tune a finished model?
+
+Building teaches you how everything works. Tuning gives you a useful model much sooner. So first ask what you want: to understand, or to use.
+
+| Your situation | Take | Why |
+|---|---|---|
+| You want to understand these models | build a small one | This course does it on a laptop |
+| Real videos, and a budget of one graphics card | tune an open model | It has seen far more videos than you can collect or pay for |
+| A new object, person, or style | tune with small add-on tables (LoRA) | Few clips are enough, and the model forgets less |
+| Your data is very different, such as medical pictures or a game | try tuning first, then build | An open model may know nothing that helps you. A short test shows it |
+| A new kind of input, such as buttons | tune, with new parts that start as "do nothing" | The model keeps its skill while the new part learns |
+| A small, closed world, and it must be very fast | build a small one | A large model is slow, and most of its knowledge is of no use here |
+| No open model has a license that fits | build, or ask the owners | A tuned model keeps the rules of the original |
+
+**Before you tune:**
+
+1. **Read the license** of the weights, and not only of the code. See [the license traps](resources.md#15-license-traps).
+2. **Score the model as it is.** Sometimes a better prompt is enough.
+3. **Keep a test of the old skills.** Each tuning makes a model forget something. You see it only if you look.
+
+**How to decide in a day:** tune an open model with 20 of your clips. If the result moves in the right direction, collect more. If nothing changes, look for another model before you think of building one.
+
+**We have no measured numbers for this choice yet.** The long run of chapter 19 will compare add-on tables with full tuning, but only on our small world.
+
+**What would change our mind:** a small model from scratch that beats a tuned open model on real videos, for the same money.

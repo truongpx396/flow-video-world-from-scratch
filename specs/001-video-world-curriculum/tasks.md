@@ -314,7 +314,7 @@ Trial code stays in `trials/` and never moves into chapters unchanged. Run these
 - [X] T167 [US6] Implement the stages data, compress, base, world, sound, fast, and score in `flowworld/capstone/stages.py` and `flowworld/cli/capstone.py` until T163 passes. The sound and fast stages use the exports of T166 (FR-051)
 - [X] T168 [US6] Write `flowworld/capstone/tiers/smoke.toml`, `flowworld/capstone/tiers/laptop.toml`, and `flowworld/capstone/tiers/baseline.toml`. The laptop default uses no pretrained parts (FR-052, FR-053). All three turn on all four Practice World features
 - [X] T169 [US6] Copy the schema to `flowworld/capstone/report-card.schema.json` and implement the report in `flowworld/capstone/report.py` until T164 passes. Record play speed as the median over 60 seconds and peak memory (FR-054)
-- [ ] T170 [US6] Measure the smoke tier on three systems through `.github/workflows/checks.yml`, with a limit of 30 minutes (SC-005)
+- [X] T170 [US6] Measure the smoke tier on three systems through `.github/workflows/checks.yml`, with a limit of 30 minutes (SC-005)
 - [ ] T171 [US6] Run the full pass of trial T7 in `trials/t07_laptop_capstone/` with the real capstone code: every bar in plan.md, in one model
 - [ ] T172 [US6] OWNER: review the full pass of T7, and correct `specs/001-video-world-curriculum/spec.md` openly if a target was missed (FR-060)
 - [ ] T173 [US6] Run the laptop tier with 3 seeds, up to 12 hours each, and save `results/capstone-laptop.json`. Compare with SC-005, SC-006, and SC-007
@@ -337,24 +337,24 @@ Trial code stays in `trials/` and never moves into chapters unchanged. Run these
 - [ ] T179 [US7] OWNER: review the slice 4 feedback in `docs/feedback_log.md`, and fix earlier chapters first (FR-057)
 - [ ] T180 [US7] Write the bar and run trial T10 in `trials/t10_pro/`: small checks of experts, adding a new object from few clips, preference tuning, and smaller number formats, each within 3 hours
 - [ ] T181 [US7] OWNER: review T10, and correct `specs/001-video-world-curriculum/spec.md` openly if a target was missed. No slice 5 chapter starts before this (FR-060)
-- [ ] T182 [P] [US7] Write failing tests in `chapters/ch17_scale/tests/`: experts with one expert equal a normal layer, window attention with a full window equals full attention, no future leak when it is used in the causal model, and the cost formula matches hand-worked values
-- [ ] T183 [US7] Build `chapters/ch17_scale/main.py` and `configs/`: budgets, small experiments that predict large ones, both kinds of Mixture-of-Experts, and cheaper attention. Export `flowworld/models/moe.py` and `flowworld/models/window_attention.py` (FR-044)
-- [ ] T184 [US7] Write the remaining parts of `chapters/ch17_scale/`. Planned bug: no balancing, so one expert does all the work
+- [X] T182 [P] [US7] Write failing tests in `chapters/ch17_scale/tests/`: experts with one expert equal a normal layer, window attention with a full window equals full attention, no future leak when it is used in the causal model, and the cost formula matches hand-worked values
+- [X] T183 [US7] Build `chapters/ch17_scale/main.py` and `configs/`: budgets, small experiments that predict large ones, both kinds of Mixture-of-Experts, and cheaper attention. Export `flowworld/models/moe.py` and `flowworld/models/window_attention.py` (FR-044)
+- [X] T184 [US7] Write the remaining parts of `chapters/ch17_scale/`. Planned bug: no balancing, so one expert does all the work
 - [ ] T185 [US7] Run the small experiments in `chapters/ch17_scale/configs/`, save `results/ch17-laptop.json`, and set the chapter to `ready`
-- [ ] T186 [P] [US7] Write failing tests in `tests/cli/test_plan.py`: assumptions are shown, impossible budgets are refused, and predictions match saved results within a stated range
-- [ ] T187 [US7] Implement `flowworld/core/budget.py` and `flowworld/cli/plan.py` until T186 passes
-- [ ] T188 [P] [US7] Write failing tests in `chapters/ch18_many_gpus/tests/`: two CPU processes give the same update as one, and each process sees different data
-- [ ] T189 [US7] Build `chapters/ch18_many_gpus/main.py` and `configs/`: splitting data and the model, measured scaling, and a recorded walkthrough. Export `flowworld/train/multi_gpu.py` (FR-044)
-- [ ] T190 [US7] Write the remaining parts of `chapters/ch18_many_gpus/`. Planned bug: every GPU gets the same data
+- [X] T186 [P] [US7] Write failing tests in `tests/cli/test_plan.py`: assumptions are shown, impossible budgets are refused, and predictions match saved results within a stated range
+- [X] T187 [US7] Implement `flowworld/core/budget.py` and `flowworld/cli/plan.py` until T186 passes
+- [X] T188 [P] [US7] Write failing tests in `chapters/ch18_many_gpus/tests/`: two CPU processes give the same update as one, and each process sees different data
+- [X] T189 [US7] Build `chapters/ch18_many_gpus/main.py` and `configs/`: splitting data and the model, measured scaling, and a recorded walkthrough. Export `flowworld/train/multi_gpu.py` (FR-044)
+- [X] T190 [US7] Write the remaining parts of `chapters/ch18_many_gpus/`. Planned bug: every GPU gets the same data
 - [ ] T191 [US7] Measure two CPU processes on the reference laptop with `chapters/ch18_many_gpus/configs/laptop.toml`, record the walkthrough, save `results/ch18-two-processes.json`, and set the chapter to `ready`. Its GPU scaling says "not yet measured"
 - [ ] T192 [US7] OWNER: choose how to measure scaling on two GPUs for `chapters/ch18_many_gpus/`: a free cloud notebook with two GPUs, an approved rental, or not now. This does not block the release
-- [ ] T193 [P] [US7] Write failing tests in `chapters/ch19_finetune/tests/`: small add-on layers start as "do nothing", merged and separate versions agree, and the preference loss matches a hand-worked value
-- [ ] T194 [US7] Build `chapters/ch19_finetune/main.py` and `configs/`: small add-on layers, learning from little data, and preference tuning with Practice World scores. Export `flowworld/train/lora.py` and `flowworld/train/preference.py`
-- [ ] T195 [US7] Write the remaining parts of `chapters/ch19_finetune/`. Planned bug: too much preference tuning, which raises the score while clips stop moving
+- [X] T193 [P] [US7] Write failing tests in `chapters/ch19_finetune/tests/`: small add-on layers start as "do nothing", merged and separate versions agree, and the preference loss matches a hand-worked value
+- [X] T194 [US7] Build `chapters/ch19_finetune/main.py` and `configs/`: small add-on layers, learning from little data, and preference tuning with Practice World scores. Export `flowworld/train/lora.py` and `flowworld/train/preference.py`
+- [X] T195 [US7] Write the remaining parts of `chapters/ch19_finetune/`. Planned bug: too much preference tuning, which raises the score while clips stop moving
 - [ ] T196 [US7] Run `chapters/ch19_finetune/configs/laptop.toml` with 3 seeds, save `results/ch19-laptop.json`, and set the chapter to `ready`
-- [ ] T197 [P] [US7] Write failing tests in `chapters/ch20_ship/tests/`: smaller number formats stay within a stated tolerance, and reusing work between steps agrees with the full version when reuse is off
-- [ ] T198 [US7] Build `chapters/ch20_ship/main.py` and `configs/`: smaller number formats, reuse between steps, and streaming output. Export `flowworld/models/quantize.py` and `flowworld/flow/step_cache.py` (FR-046)
-- [ ] T199 [US7] Write the remaining parts of `chapters/ch20_ship/`. Planned bug: shrinking the sensitive layers too, which causes flicker
+- [X] T197 [P] [US7] Write failing tests in `chapters/ch20_ship/tests/`: smaller number formats stay within a stated tolerance, and reusing work between steps agrees with the full version when reuse is off
+- [X] T198 [US7] Build `chapters/ch20_ship/main.py` and `configs/`: smaller number formats, reuse between steps, and streaming output. Export `flowworld/models/quantize.py` and `flowworld/flow/step_cache.py` (FR-046)
+- [X] T199 [US7] Write the remaining parts of `chapters/ch20_ship/`. Planned bug: shrinking the sensitive layers too, which causes flicker
 - [ ] T200 [US7] Run `chapters/ch20_ship/configs/laptop.toml` with 3 seeds, save the memory, speed, and quality change in `results/ch20-laptop.json`, and set the chapter to `ready`
 
 **Checkpoint**: a learner can turn a budget into a plan and explain each choice.

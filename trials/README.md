@@ -1,6 +1,6 @@
 # Trials
 
-Small experiments that answer one question each before chapters are written. The code is throwaway: it never moves into chapters unchanged, and its numbers are never shown to learners. T2, T3, and T7 were written after their chapters, so they use code of the chapters. [plan.md](../specs/001-video-world-curriculum/plan.md#complexity-tracking) explains why.
+Small experiments that answer one question each before chapters are written. The code is throwaway: it never moves into chapters unchanged, and its numbers are never shown to learners. T2, T3, T7, and T10 were written after their chapters, so they use code of the chapters. [plan.md](../specs/001-video-world-curriculum/plan.md#complexity-tracking) explains why.
 
 Each folder has a `trial.toml` with the question and the pass bar. The bar is written **before** the run. The full list is in [plan.md](../specs/001-video-world-curriculum/plan.md#trials).
 
@@ -17,6 +17,11 @@ uv run python trials/t05_few_steps/run.py --minutes 15
 uv run python trials/t06_sound/run.py --minutes 15
 uv run python trials/t07_laptop_capstone/run.py --minutes 60
 uv run python trials/t07_laptop_capstone/run.py --what speed --size laptop
+uv run python trials/t10_pro/run.py --what base --minutes 180
+uv run python trials/t10_pro/run.py --what object --minutes 180
+uv run python trials/t10_pro/run.py --what judge --minutes 180
+uv run python trials/t10_pro/run.py --what bits
+uv run python trials/t10_pro/run.py --what experts --minutes 180
 ```
 
 Run them one at a time, plugged in, with other programs closed. Each one stops early when it meets its bar, and stops when the battery falls below 50%. `--minutes 0.3` is a quick test that everything works.
@@ -52,4 +57,5 @@ All outcomes are still **open**. No bar has been met yet.
 - **T1, full attention, T2 to T6**: only quick tests that the code runs.
 - **T7**: only quick tests that the code runs. It has not learned anything yet. One speed test, on battery and with other programs open, predicted 7 hours and 51 frames per second for the laptop tier. The whole computer used 18.1 GB, which is above the limit of 16 GB, but other programs were part of it. The test counts for nothing until it is repeated under the conditions above.
 - **T9**: planned, but not approved and not run. Its [trial.toml](t09_baseline_capstone/trial.toml) has the command and the limits. Nobody rents a machine before the owner approves the cost.
+- **T10**: only quick tests that the code runs. They already found a mistake: new layers landed on the processor while the model was on the graphics chip. Run `--what base` first, because three of the other checks start from its model.
 - T5 needs a finished T1 model and a finished T4 model as teachers, so run those first.

@@ -1,0 +1,8 @@
+[[failures]]
+id = "ch18-same-data"
+title = "Every worker gets the same data"
+bug = "torch.manual_seed(seed)  # the same seed in every worker"
+looks_like = { text = "Normal results, but two cards learn no more than one", preview = "media/same_data.png" }
+loss_looks = "normal"
+caught_by = "check_different: the workers compare their first batch"
+fix = "Give each worker its own seed, or its own part of the files."

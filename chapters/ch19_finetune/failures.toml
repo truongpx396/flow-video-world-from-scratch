@@ -1,0 +1,8 @@
+[[failures]]
+id = "ch19-fooled-judge"
+title = "The judge is happy, but the clips stop moving"
+bug = "pairs = pair_up(marks)  # any clip can meet any other, for many rounds"
+looks_like = { text = "Calm clips without mistakes, in which less and less happens", preview = "media/judge.png" }
+loss_looks = "normal"
+caught_by = "a second score that the judge does not see, such as speed_ratio"
+fix = "Let clips with similar motion meet, and stop when the second score falls."
