@@ -15,7 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GONE = (404, 410)
-PAGES = ("README.md", "docs/*.md", "chapters/*/README.md", "appendices/*/README.md")
+PAGES = ("README.md", "docs/*.md", "leaderboard/README.md")
+PAGES += ("chapters/*/README.md", "appendices/*/README.md")
 
 
 def collect(root: Path) -> dict[str, list[str]]:

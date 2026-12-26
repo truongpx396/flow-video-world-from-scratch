@@ -321,7 +321,8 @@ def check_course(root: Path, today: datetime.date | None = None) -> list[Problem
         add(f"appendices/{name}", found, status[name])
 
     glossary = read_glossary(root)
-    pages = [root / "README.md", *root.glob("docs/*.md"), *root.glob("appendices/*/README.md")]
+    pages = [root / "README.md", *root.glob("docs/*.md"), *root.glob("leaderboard/README.md")]
+    pages += root.glob("appendices/*/README.md")
     for path in sorted(p for p in pages if p.exists()):
         name = path.relative_to(root).as_posix()
         text = path.read_text(encoding="utf-8")
