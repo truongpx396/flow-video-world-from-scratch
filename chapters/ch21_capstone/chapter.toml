@@ -1,0 +1,25 @@
+id = "ch21"
+slug = "capstone"
+title = "Capstone: the whole world in one command"
+part = "V"
+slice = 4
+status = "draft"
+goals = [
+    "Give each frame of a playable world the right sound",
+    "Make picture and sound fast together",
+    "Run a long project in stages that can stop and go on",
+    "Read and share a report card",
+]
+ideas = ["sound of the step", "stage", "report card"]
+needs = ["ch13", "ch14", "ch16"]
+tracks = { laptop = "required", single_gpu = "required", scale_up = "required", practitioner = "optional" }
+exports = ["flowworld/models/world_with_sound.py", "flowworld/train/joint_few_step.py"]
+starts_from = []
+real_model_links = ["https://github.com/OmniForcing/OmniForcing"]
+references = ["8. Autoregressive video and world models", "9. Joint audio and video", "14. What training costs"]
+last_checked = 2026-12-26
+
+[[runs]]
+config = "smoke.toml"
+hardware = "any laptop"
+result = "ch21-smoke"
