@@ -1,0 +1,8 @@
+[[failures]]
+id = "ch21-old-compressed-clips"
+title = "The compressed clips are older than the autoencoder"
+bug = "if path.exists(): return  # nobody asks which autoencoder made this file"
+looks_like = { text = "Wrong colors and broken shapes, although the autoencoder rebuilds fresh clips well", preview = "media/stale.png" }
+loss_looks = "normal"
+caught_by = "test_a_new_autoencoder_makes_everything_after_it_out_of_date, and the fingerprint of the autoencoder"
+fix = "Save with every file what it was made from. If this has changed, make the file again, and everything after it."

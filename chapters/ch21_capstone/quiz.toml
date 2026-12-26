@@ -1,0 +1,39 @@
+[[questions]]
+question = "In a playable world, why does a frame get the sound before it, and not the sound after it?"
+options = [
+    "Because the sound after it depends on a button that nobody has pressed yet",
+    "Because sound is slower than light",
+    "Because the first frame has no sound",
+]
+answer = 1
+explanation = "The step that led to this frame is finished, and its button is known. What comes after the frame is still open."
+
+[[questions]]
+question = "Our links connect only the picture and the sound of the same frame. How can the sound still know about an impact between two frames?"
+options = [
+    "It cannot. It has to guess",
+    "The picture tokens have looked at the earlier frames in their own time layers",
+    "The links also look at the next frame",
+]
+answer = 2
+explanation = "Each picture token already carries what it learned from the past. So one look at the tokens of this frame is enough."
+
+[[questions]]
+question = "A frame has 3,072 numbers, and its sound has 32. What happens if the loss is one common average?"
+options = [
+    "Nothing, an average is always fair",
+    "The picture is ignored",
+    "The sound counts for about 1%, so the model hardly learns it",
+]
+answer = 3
+explanation = "32 of 3,104 numbers are about 1%. We take the average of each kind first, and then add both."
+
+[[questions]]
+question = "You train the autoencoder again. Which stages must run again?"
+options = [
+    "Only the stage that compresses the clips",
+    "The stage that compresses the clips, and every stage after it",
+    "None, because all files still exist",
+]
+answer = 2
+explanation = "The compressed clips change, so the model that learned from them is out of date, and so is its report card."

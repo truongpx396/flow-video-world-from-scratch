@@ -89,7 +89,7 @@ Laptops without a fast graphics chip can do every quick run. For the longer ones
 | 15 | Make sound | Turn sound into a few numbers, and make new tones | coming |
 | 16 | Sound that fits the picture | Connect picture and sound, and measure the timing in milliseconds | coming |
 | 17–20 | Pro | Plan, scale, tune, and ship | later |
-| 21 | Capstone | The whole world in one command | later |
+| 21 | Capstone | Build the whole world with one command: playable, fast, and with sound | coming |
 
 ## Set up
 

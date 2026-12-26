@@ -15,6 +15,7 @@ dependencies = [
     "matplotlib>=3.11",
     "av>=19.1", # reads video files, with FFmpeg inside (chapter 09)
     "aiohttp>=3.12", # the live demo: keys and pictures flow both ways (chapter 14)
+    "jsonschema>=4.25", # checks shared report cards (chapter 21)
 ]
 
 [project.scripts]

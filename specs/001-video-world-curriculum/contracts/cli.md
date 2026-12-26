@@ -17,7 +17,7 @@ python chapters/ch05_video/summary.py --config chapters/ch05_video/configs/lapto
 | `flowworld fetch ID` | Download a checkpoint and verify its checksum | 2 |
 | `flowworld ledger [--config {laptop,smoke}] [--resume] [--save]` | Measure each efficiency technique on this machine. `--save` is for authors and writes to `results/` | 2 |
 | `flowworld play [CHECKPOINT] [--host HOST] [--port N] [--fps N] [--no-browser]` | Open the live world in a browser ([live-demo.md](./live-demo.md)). `CHECKPOINT` is a run folder or a file. Without it, the real Practice World opens | 3 |
-| `flowworld capstone --tier {smoke,laptop,baseline,pro}` | Run or resume the full path. `pro` prints "coming" and stops until that tier is released (FR-051) | 4 |
+| `flowworld capstone --tier {smoke,laptop,baseline,pro} [--resume] [--predict] [--usd-per-hour PRICE]` | Run or resume the full path. `--predict` only says what the training will take. `--usd-per-hour` adds the cost of a rented machine. Exit code 3 means that the world is ready, but its report card misses a rule. `pro` prints "coming" and stops until that tier is released (FR-051) | 4 |
 | `flowworld plan --hours H --gpu NAME` | Turn a budget into a model size, data size, time, and cost | 5 |
 
 ## Behavior shared by every run
@@ -38,4 +38,5 @@ python chapters/ch05_video/summary.py --config chapters/ch05_video/configs/lapto
 | `python tools/build_chapters.py [--check]` | Build notebooks, pages, scripts, and library files. `--check` fails on any difference | 1 |
 | `python tools/measure.py CHAPTER CONFIG [--seeds N ...]` | Run a chapter with 3 seeds and save the ranges in `results/`. It refuses uncommitted code, and laptop runs on a computer that is already too full | 1 |
 | `python tools/check_chapters.py [--strict]` | Check chapter parts, readability, links, and licenses. Also checks the text and links of appendices, `docs/`, and `README.md`. Gaps in drafts are listed, and fail only with `--strict` | 1 |
+| `python tools/check_leaderboard.py [--check]` | Check all shared report cards, and write one table per tier into `leaderboard/README.md` | 4 |
 | `python tools/build_reference.py [--check]` | Build the targets page, failure gallery, and ledger from result and failure files | 1 |

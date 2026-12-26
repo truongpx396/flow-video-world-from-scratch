@@ -94,7 +94,7 @@ First, ask if the sound must know the picture at all. Music can be added later b
 | You have a good video model, and want both together | two linked streams | With links that start as "do nothing", the video model is not disturbed at first |
 | You train everything from zero, and want simple code | one shared stream | Nearly no new weights, and only one kind of block |
 | The sound is much simpler than the picture | two streams, with a small one for sound | Each stream gets the size that it needs |
-| A player presses buttons while the world runs | sound tokens that see only the past | Later frames do not exist yet. Chapter 21 will build this |
+| A player presses buttons while the world runs | sound tokens that see only the past | Later frames do not exist yet. Chapter 21 builds this |
 
 **Three rules for all designs:**
 

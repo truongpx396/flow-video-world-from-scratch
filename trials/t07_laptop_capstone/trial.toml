@@ -15,6 +15,8 @@ predicted_hours = { max = 12 }
 predicted_memory_gb = { max = 16 }
 frames_per_second = { min = 10 }
 
+# Full pass: the real command, `uv run flowworld capstone --tier laptop`. Its report card has all
+# of these numbers.
 [pass_bar.full]
 hours = { max = 12 }
 memory_gb = { max = 16 }

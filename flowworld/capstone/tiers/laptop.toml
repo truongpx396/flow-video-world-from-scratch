@@ -1,0 +1,45 @@
+# One night on a laptop: a playable world with sound, and no pretrained parts at all.
+[run]
+seed = 0
+max_hours = 11.0               # the limit for the training stages together
+
+[world]
+features = ["collisions", "hiding", "actions", "sound"] # everything at once
+size = 32                      # pixels per side
+frames = 32                    # frames per clip, and the reach of the memory
+
+[model]
+width = 192                    # numbers per token of the picture. Sound has 96 in its own stream
+depth = 6                      # blocks: three for space, three for time
+heads = 6                      # questions that each token asks at once
+patch = 4                      # pixels per side of a patch
+causal = true                  # no frame looks at a later one
+space = "pixels"               # no compression of the picture
+conditions = ["image", "action"] # a starting picture, and a button for each frame
+sound = "two-stream"           # a small second model for the sound
+
+[flow]
+time_sampling = "logit-normal" # which flow times to practice: uniform | logit-normal
+frame_noise = "per-frame"      # each frame has its own flow time
+steps = 5                      # Heun steps per frame of the slow world
+
+[train]
+batch = 8                      # clips per training step
+optimizer = "muon+adamw"       # adamw | muon+adamw (chapter 08)
+lr = 1e-3                      # learning rate: how far each step changes the model
+
+[plan]
+clips = 20000                  # clips in the training data. They need about 4 GB on the disk
+sound_codec_steps = 3000
+base_steps = 50000
+world_steps = 50000
+sound_steps = 40000
+fast_steps = 6000
+base_hours = 3.0               # each training stage stops cleanly at its limit
+world_hours = 3.0
+sound_hours = 3.0
+fast_hours = 2.0
+fast_batch = 2                 # the last stage runs three models at once
+draw_steps = 2                 # steps per frame of the finished world
+exam_clips = 64                # test videos. In most of their steps, it is too crowded to judge
+play_seconds = 60              # how long we measure the speed

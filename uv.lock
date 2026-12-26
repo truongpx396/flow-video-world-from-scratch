@@ -317,6 +317,7 @@ source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },
     { name = "av" },
+    { name = "jsonschema" },
     { name = "matplotlib" },
     { name = "numpy" },
     { name = "pillow" },
@@ -339,6 +340,7 @@ dev = [
 requires-dist = [
     { name = "aiohttp", specifier = ">=3.12" },
     { name = "av", specifier = ">=19.1" },
+    { name = "jsonschema", specifier = ">=4.25" },
     { name = "matplotlib", specifier = ">=3.11" },
     { name = "numpy", specifier = ">=2.5" },
     { name = "pillow", specifier = ">=13.0" },

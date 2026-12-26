@@ -212,3 +212,14 @@ Does your result look wrong? Find the picture that looks most like it. Every bug
 - **Caught by:** test_equal_moments_have_equal_turns, and a picture of the fit of the clock
 - **Fix:** Count all positions in seconds, or in ticks of a second.
 - **Chapter:** 16
+
+## The compressed clips are older than the autoencoder
+
+![Wrong colors and broken shapes, although the autoencoder rebuilds fresh clips well](../chapters/ch21_capstone/media/stale.png)
+
+- **Looks like:** Wrong colors and broken shapes, although the autoencoder rebuilds fresh clips well
+- **Loss:** normal
+- **The bug:** `if path.exists(): return  # nobody asks which autoencoder made this file`
+- **Caught by:** test_a_new_autoencoder_makes_everything_after_it_out_of_date, and the fingerprint of the autoencoder
+- **Fix:** Save with every file what it was made from. If this has changed, make the file again, and everything after it.
+- **Chapter:** 21
