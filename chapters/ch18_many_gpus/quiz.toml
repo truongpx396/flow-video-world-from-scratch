@@ -1,0 +1,35 @@
+[[questions]]
+question = "Two workers get half of each batch, and average their gradients. What is the result?"
+options = [
+    "The same step as one worker with the full batch",
+    "A step that is twice as large",
+    "Two different models",
+]
+answer = 1
+explanation = "The average of two half averages is the full average, as long as both halves have the same size."
+
+[[questions]]
+question = "A step takes 200 ms on one card. With 4 cards, it takes 62.5 ms. What is the scaling efficiency?"
+options = ["About 31%", "80%", "320%"]
+answer = 2
+explanation = "It is 200 / 62.5 = 3.2 times as fast. Perfect would be 4 times, and 3.2 / 4 = 80%."
+
+[[questions]]
+question = "You make the batch per card larger. What happens to the efficiency?"
+options = [
+    "It falls, because more clips must be sent",
+    "It rises, because the message stays the same, but there is more to calculate",
+    "It does not change",
+]
+answer = 2
+explanation = "The workers send gradients, and not clips. There is one gradient per weight, for any batch."
+
+[[questions]]
+question = "Your two-card training runs perfectly fast, but the scores are like those of one card. What do you check first?"
+options = [
+    "The connection between the cards",
+    "If the workers get different examples",
+    "The size of the model",
+]
+answer = 2
+explanation = "With equal examples, the second card repeats the work of the first one. The speed looks perfect."

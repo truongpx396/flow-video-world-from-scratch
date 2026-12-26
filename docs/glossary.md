@@ -159,6 +159,7 @@ Short explanations of the words in this course. Each chapter also explains a wor
 - **expert**: one of several networks that share the work. Only one or a few of them work at a time.
 - **fine-tuning**: training a finished model a little more, for a new task or a new subject.
 - **fooling the judge**: a model finds a way to please the judge that we did not want. Its usual name is reward hacking.
+- **Fully Sharded Data Parallel (FSDP)**: PyTorch's way to split a model. Each graphics card keeps a slice of every table of weights, and borrows the other slices when it needs them.
 - **Low-Rank Adaptation (LoRA)**: fine-tuning that leaves the model as it is, and trains only two small tables next to each large one.
 - **Mixture-of-Experts (MoE)**: a layer with several experts. A router sends each token to the best one.
 - **preference pair**: two results for the same prompt, and the choice of a judge between them.
