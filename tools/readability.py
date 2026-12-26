@@ -16,6 +16,7 @@ MINUTES_PER_CODE_CELL = 0.5
 KNOWN = {"AI", "API", "CPU", "GB", "GPU", "ID", "MB", "OK", "RAM", "US", "PNG", "GIF"}
 KNOWN |= {"CC", "BY"}  # the license name CC BY 4.0
 KNOWN |= {"LTX"}  # the name of a model, and not short for anything
+KNOWN |= {"NVIDIA", "RTX"}  # names of a company and of its graphics cards
 ROMAN = {"II", "III", "IV", "VI", "VII", "VIII", "IX"}
 
 

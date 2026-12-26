@@ -1,0 +1,22 @@
+# Eight small trainings with videos. They differ in one thing only.
+[run]
+seed = 0
+max_hours = 3.0                # start no new training after 3 hours
+
+[world]
+size = 32                      # pixels per side
+frames = 16                    # frames per clip
+
+[model]
+width = 128                    # numbers per token
+depth = 4                      # blocks: two for space, two for time
+heads = 4                      # questions that each token asks at once
+patch = 4                      # pixels per side of a patch
+
+[flow]
+time_sampling = "logit-normal" # which flow times to practice: uniform | logit-normal
+
+[train]
+steps = 8000                   # for the baseline. Other experiments get a part of it
+batch = 8                      # clips per training step
+lr = 1e-3                      # learning rate: how far each step changes the model

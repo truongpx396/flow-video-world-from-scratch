@@ -3,12 +3,13 @@
 import argparse
 from importlib.metadata import version
 
-from flowworld.cli import capstone, fetch, ledger, play
+from flowworld.cli import capstone, fetch, ledger, plan, play
 
 COMMANDS = {
     "capstone": (capstone.main, "build a playable world with sound, from zero"),
     "fetch": (fetch.main, "download a published file, and check that it is the right one"),
     "ledger": (ledger.main, "measure each efficiency technique on this computer"),
+    "plan": (plan.main, "turn a budget into a model size, data, time, and cost"),
     "play": (play.main, "steer a world in your browser"),
 }
 

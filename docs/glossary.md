@@ -151,6 +151,28 @@ Short explanations of the words in this course. Each chapter also explains a wor
 - **spread**: how far numbers usually lie from their average. Its usual name is standard deviation.
 - **variety**: how different the results of a model are when only the noise changes. A model can lose it while each single result still looks good.
 
+## Large runs and finished models
+
+- **balancing**: a small extra loss, so that every expert gets a fair share of the tokens.
+- **compute budget**: how many calculations you can pay for. Hours on a graphics card are one way to say it.
+- **data parallel**: several graphics cards hold the same model. Each one looks at other examples, and they average their gradients.
+- **expert**: one of several networks that share the work. Only one or a few of them work at a time.
+- **fine-tuning**: training a finished model a little more, for a new task or a new subject.
+- **fooling the judge**: a model finds a way to please the judge that we did not want. Its usual name is reward hacking.
+- **Low-Rank Adaptation (LoRA)**: fine-tuning that leaves the model as it is, and trains only two small tables next to each large one.
+- **Mixture-of-Experts (MoE)**: a layer with several experts. A router sends each token to the best one.
+- **preference pair**: two results for the same prompt, and the choice of a judge between them.
+- **quantization**: storing the numbers of a finished model with fewer bits, for example 8 instead of 32.
+- **reference model**: a frozen copy from before the tuning. It shows how far the new model has moved away.
+- **router**: a small layer that decides which expert a token goes to.
+- **scaling efficiency**: how much faster several graphics cards are, compared with perfect sharing. 100% means that two cards need half the time.
+- **scaling law**: a regular way in which the error falls when the training, the data, or the model grows.
+- **splitting a model**: each graphics card holds only a part of the weights. We need it when the model is too large for one card.
+- **step cache**: reuse the result of an earlier drawing step when the next one would be nearly the same.
+- **streaming**: showing the first frames while the model still makes the next ones.
+- **time to first frame**: how long a viewer waits for the first picture.
+- **worker**: one of several copies of a program that work together. Usually, there is one for each graphics card.
+
 ## Working method
 
 - **checkpoint**: a saved model.
