@@ -166,7 +166,7 @@ Each tone also has a weaker line at twice its pitch. This is an overtone. Real i
 
 So one frame of 1,600 numbers gives 1,600 / 400 = **4 sound tokens**, and a clip gives 64. Each token has 8 values. That is 512 values instead of 25,600, or 50 times fewer.
 
-**One part is new.** Our networks bend numbers with functions like `SiLU`. They are good at edges, but bad at waves. A sound goes up and down hundreds of times, always in the same way. So we put a sine wave into the network: x + sin²(a · x) / a. This is called **Snake**, because its line winds like a snake. The network learns the number `a`, which sets how tight the waves are.
+**One part is new.** Our networks bend numbers with functions like `SiLU`. They are good at edges, but waves are hard for them. A sound goes up and down hundreds of times, always in the same way. So we put a sine wave into the network: x + sin²(a · x) / a. This is called **Snake**, because its line winds like a snake. The network learns the number `a`, which sets how tight the waves are.
 
 ```python
 class Snake(nn.Module):
@@ -708,8 +708,8 @@ This simple way draws straight lines between the numbers. It is good enough when
 | What you see | Why | What to do |
 |---|---|---|
 | All sounds are too high and too short | The wrong sample rate | Read the rate from the file, and change it if needed |
-| The rebuilt sound is silent | Silence is a good first guess, because most of the clip is silent | Train longer, and check that the spectrogram part is in the loss |
-| The pitch is right, but it sounds rough | The network has no waves inside, or too few values per token | Use `Snake`, and more values per token |
+| The rebuilt sound is silent | Silence is a good first guess, because most of the clip is silent | Train longer, use `Snake`, and check that the spectrogram part is in the loss |
+| The pitch is right, but it sounds rough | Too little training, or too few values per token | Train longer, or use more values per token |
 | A loud click at the start or the end | Numbers outside of -1 to 1 were cut off, or the sound does not start at 0 | Look at the waveform, and make the sound a little softer |
 | The loss of the sound model stays high | Some of the remaining loss is normal, as for videos | Judge with `pitch`, `clean`, and your ears |
 
@@ -730,7 +730,7 @@ The [Descript Audio Codec](https://github.com/descriptinc/descript-audio-codec) 
 - Sound is a row of numbers. They mean something only together with the sample rate.
 - A spectrogram shows how strong each pitch is. Short windows know when, and long windows know how high.
 - A sound autoencoder needs two comparisons: the waveform for the timing, and the spectrogram for what we hear.
-- A network for sound works better with a sine wave inside.
+- With a sine wave inside, a network learns sounds faster and more reliably.
 - Once sound is a row of tokens, the flow model from the first chapters makes new sounds.
 
 ## Check yourself

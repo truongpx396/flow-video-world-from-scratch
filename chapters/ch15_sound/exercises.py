@@ -47,8 +47,8 @@ from flowworld.world.sound import score_tones
 # Is `Snake` really worth it? Find out.
 #
 # 1. Make a `SoundAutoencoder` and replace each `Snake` with `torch.nn.SiLU()`.
-# 2. Train both kinds for 300 steps, on the same sounds, with the same seed.
-# 3. Compare `score_tones` of the rebuilt sounds.
+# 2. Train both kinds for 150 steps, with the seeds 0, 1 and 2. This takes about a minute.
+# 3. Compare `clean` from `score_tones` for the rebuilt sounds. Look at each seed, and at the average.
 #
 # Hint: `model.shrink` and `model.rebuild` are lists of layers. You can assign to `model.shrink[1]`.
 

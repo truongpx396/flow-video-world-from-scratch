@@ -61,9 +61,9 @@ def with_silu(model):
     return model
 
 
-def clean_after(change, steps=300):
+def clean_after(change, seed, steps=150):
     """Train an autoencoder, and score its rebuilt sounds."""
-    torch.manual_seed(0)
+    torch.manual_seed(seed)
     model = change(SoundAutoencoder())
     train_sound_autoencoder(model, lambda: tone_batch(16, 0.4, mixed=True)[0], steps)
     torch.manual_seed(1)
@@ -73,9 +73,12 @@ def clean_after(change, steps=300):
     return score_tones(rebuilt, [SHAPES[label] for label in labels])["clean"]
 
 
-snake, silu = clean_after(lambda model: model), clean_after(with_silu)
-print("the sine wave helps:", snake > silu + 0.1)
+snake = [clean_after(lambda model: model, seed) for seed in range(3)]
+silu = [clean_after(with_silu, seed) for seed in range(3)]
+print("the sine wave helps:", np.mean(snake) > np.mean(silu) + 0.1)
 
 # %% [markdown]
-# With the same number of steps, `Snake` gives much cleaner tones. `SiLU` can learn them, too, but
-# it needs far more training. It has to build every wave from many small bends.
+# Print both lists, too. `Snake` gives good tones with every seed. `SiLU` depends on luck: with some
+# seeds the sound is rough, and with others it stays silent. After 300 steps, `SiLU` is sometimes as
+# good as `Snake`, and sometimes still far behind. So `Snake` learns sounds faster, and it is more
+# reliable. One seed alone could have fooled you.
