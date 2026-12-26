@@ -1,0 +1,35 @@
+[[questions]]
+question = "A group has the weights 2.54, −1.0, and 0.1. What is the scale with 8 bits?"
+options = ["0.02", "0.36", "2.54"]
+answer = 1
+explanation = "The largest weight is 2.54, and the largest whole number is 127. So the scale is 2.54 / 127 = 0.02."
+
+[[questions]]
+question = "Why do we keep the first and the last layer as they are?"
+options = [
+    "They have the most weights",
+    "They have few weights, but all information goes through them",
+    "They cannot be shrunk",
+]
+answer = 2
+explanation = "Keeping them costs nearly no memory, and shrinking them hurts more than shrinking all blocks."
+
+[[questions]]
+question = "Your step cache makes drawing 1.7 times faster. What should you compare it with?"
+options = [
+    "Only with the original model",
+    "With a larger model",
+    "Also with simply drawing in fewer steps",
+]
+answer = 3
+explanation = "Fewer steps save time, too, and need no new code. A trick must beat the simple way."
+
+[[questions]]
+question = "What does streaming improve?"
+options = [
+    "The time until the viewer sees the first frame",
+    "The time for the whole video",
+    "The size of the model",
+]
+answer = 1
+explanation = "All frames still need the same work. But the viewer sees each one as soon as it is ready."
