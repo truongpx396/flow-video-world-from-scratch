@@ -57,3 +57,8 @@ All notable changes to the course and its library are listed here. The newest ar
 - Fix: trial T7 gave each frame the sound after it, which depends on a button that nobody has pressed yet. Now each frame gets the sound before it.
 - Fix: `motion` excused a clip in which an object jumps far near the wall. Now only small doubts are excused.
 - Fix: an impact of your ball at the exact end of a frame could get lost. Pictures do not change.
+- Chapters 17 (think in budgets), 18 (many graphics cards, one model), 19 (teach a finished model something new), and 20 (smaller, faster, and out of the door), as drafts. They are not measured yet. The scaling of chapter 18 on two graphics cards is not measured either.
+- `uv run flowworld plan --hours 24 --gpu rtx4090`: turns a budget into a model size, a data size, a time, and a cost. It shows every assumption, and refuses a budget that cannot work.
+- New library parts: experts, window attention, training with several workers, small add-on tables (LoRA), tuning with pairs, smaller number formats, and a step cache.
+- A decision guide: build a model from scratch, or tune a finished one? Two more patterns: a second score that the training does not see, and a comparison with the simplest way.
+- Code for trial T10, small checks of these techniques. It has no official result yet.

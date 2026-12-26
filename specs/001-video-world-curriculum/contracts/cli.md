@@ -18,7 +18,7 @@ python chapters/ch05_video/summary.py --config chapters/ch05_video/configs/lapto
 | `flowworld ledger [--config {laptop,smoke}] [--resume] [--save]` | Measure each efficiency technique on this machine. `--save` is for authors and writes to `results/` | 2 |
 | `flowworld play [CHECKPOINT] [--host HOST] [--port N] [--fps N] [--no-browser]` | Open the live world in a browser ([live-demo.md](./live-demo.md)). `CHECKPOINT` is a run folder or a file. Without it, the real Practice World opens | 3 |
 | `flowworld capstone --tier {smoke,laptop,baseline,pro} [--resume] [--predict] [--usd-per-hour PRICE]` | Run or resume the full path. `--predict` only says what the training will take. `--usd-per-hour` adds the cost of a rented machine. Exit code 3 means that the world is ready, but its report card misses a rule. `pro` prints "coming" and stops until that tier is released (FR-051) | 4 |
-| `flowworld plan --hours H --gpu NAME` | Turn a budget into a model size, data size, time, and cost | 5 |
+| `flowworld plan --hours H --gpu {NAME,this} [--usd-per-hour PRICE] [--weights N] [--frames N] [--patches N] [--share S] [--tokens-per-weight N]` | Turn a budget into a model size, data size, time, and cost, and show every assumption. `--gpu this` measures this machine. `--weights` asks for the nearest size in our list, and the command refuses it if the time is too short. `--share` is the reached part of the speed on paper | 5 |
 
 ## Behavior shared by every run
 

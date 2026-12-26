@@ -97,3 +97,19 @@ Good habits that save time, money, and frustration. Each one says when **not** t
 - **Where it is used**: `flowworld capstone` in chapter 21, and the saved latents of chapter 07.
 - **Measured benefit**: not measured. But a test found a mistake in our own first version. After a new sound autoencoder, one stage was skipped, because it looked only at the stage directly before it. So always compare **all** sources.
 - **When not to use it**: for work of a few minutes. Just start from the beginning.
+
+## Watch a second score that the training does not see
+
+- **Problem**: you train a model to please a judge. The score rises, but the videos get worse. The model has found a trick, such as objects that hardly move.
+- **Pattern**: before you start, ask how a lazy model could get a high score. Measure exactly that, and never use it in the training. Stop when the second score falls below a limit that you have set before.
+- **Where it is used**: chapter 19. The judge likes smooth motion, and the second score is the speed.
+- **Measured benefit**: not measured.
+- **When not to use it**: when the training sees the right answer directly, as in normal flow matching. There is no judge that can be fooled.
+
+## Compare with the simplest way that costs the same
+
+- **Problem**: a clever trick makes the model twice as fast, and the videos stay nearly as good. But maybe half the steps would do the same, without any trick.
+- **Pattern**: for each trick, find the simplest way to save the same work: fewer steps, a smaller model, or a shorter training. Compare the quality at **equal cost**. Keep the trick only if it wins.
+- **Where it is used**: the step cache in chapter 20, and the two specialists in chapter 17.
+- **Measured benefit**: not measured. But in our small tests, neither of these two beat the simple way at first. A smarter cache, the last exercise of chapter 20, did.
+- **When not to use it**: when the trick changes something that the simple way cannot change, such as the memory of one card.

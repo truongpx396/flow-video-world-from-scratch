@@ -88,7 +88,10 @@ Laptops without a fast graphics chip can do every quick run. For the longer ones
 | 14 | Few steps, fast worlds | Draw a frame in two steps, and play in your browser | coming |
 | 15 | Make sound | Turn sound into a few numbers, and make new tones | coming |
 | 16 | Sound that fits the picture | Connect picture and sound, and measure the timing in milliseconds | coming |
-| 17–20 | Pro | Plan, scale, tune, and ship | later |
+| 17 | Think in budgets | Plan a training before you pay for it, and add experts | coming |
+| 18 | Many graphics cards, one model | Share the work, and prove that the result is the same | coming |
+| 19 | Teach a finished model something new | Add an object from few clips, and tune with a judge | coming |
+| 20 | Smaller, faster, and out of the door | Shrink a model, reuse work, and stream the video | coming |
 | 21 | Capstone | Build the whole world with one command: playable, fast, and with sound | coming |
 
 ## Set up

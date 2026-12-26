@@ -114,7 +114,8 @@ def find_gpu(name: str) -> Gpu:
         return GPUS[key]
     match = difflib.get_close_matches(key, GPUS, n=1, cutoff=0.5)
     hint = f". Did you mean `{match[0]}`?" if match else ""
-    raise ConfigError(f"we do not know the card `{name}`{hint} Known: {', '.join(GPUS)}, and this")
+    known = f"Known: {', '.join(GPUS)}, and this"
+    raise ConfigError(f"we do not know the card `{name}`{hint or '.'} {known}")
 
 
 def hours_for(width, depth, clips: Clips, count: float, gpu: Gpu, share: float = SHARE) -> float:
