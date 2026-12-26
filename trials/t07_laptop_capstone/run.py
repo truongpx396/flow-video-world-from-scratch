@@ -8,6 +8,8 @@
 
 `--what speed` measures a training step of each stage and the live speed at the size of a tier. It
 predicts the time and the memory. Trial T9 uses it on a rented GPU with `--size baseline`.
+
+The full pass is the real command: `flowworld capstone --tier laptop`.
 """
 
 import argparse
@@ -41,6 +43,7 @@ from flowworld.models.sound_autoencoder import (  # noqa: E402
     SoundAutoencoder,
     train_sound_autoencoder,
 )
+from flowworld.models.world_with_sound import hear_steps, sound_of_steps  # noqa: E402
 from flowworld.world.batches import tone_batch  # noqa: E402
 from flowworld.world.clip import make_clip  # noqa: E402
 from flowworld.world.scores import score, score_sound  # noqa: E402
@@ -68,7 +71,9 @@ def batch(seeds, world, autoencoder, device):
     moves = np.concatenate([np.zeros_like(moves[:, :1]), moves[:, :-1]], 1)  # what led to frame t
     audio = torch.as_tensor(np.stack([clip.audio for clip in clips]), device=device).float()
     with torch.no_grad():
-        tokens = autoencoder.encode(audio)
+        # Each frame has the sound of the step before it. What comes after it depends on a button
+        # that nobody has pressed yet, so no model could know it (chapter 21).
+        tokens = sound_of_steps(autoencoder, audio).flatten(1, 2)
     frames = to_model(np.stack([clip.frames for clip in clips]), device)
     return frames, torch.as_tensor(moves, device=device), tokens, clips
 
@@ -190,7 +195,7 @@ class Exam:
 
     def listen(self, tokens):
         with torch.no_grad():
-            return self.autoencoder.decode(tokens).cpu().numpy()
+            return hear_steps(self.autoencoder, tokens.unflatten(1, (-1, 4))).cpu().numpy()
 
     def grade(self, frames, sounds):
         found = [score(video, clip) for video, clip in zip(frames, self.clips, strict=True)]
