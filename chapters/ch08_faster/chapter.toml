@@ -18,7 +18,7 @@ exports = ["flowworld/train/speed.py", "flowworld/train/optimizers.py", "flowwor
 starts_from = []
 real_model_links = ["https://github.com/huggingface/diffusers/blob/main/examples/text_to_image/train_text_to_image.py"]
 references = ["11. Efficiency: train and sample faster", "6. Diffusion transformers", "14. What training costs"]
-last_checked = 2026-12-25
+last_checked = 2026-12-27
 
 [[runs]]
 config = "smoke.toml"

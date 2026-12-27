@@ -17,7 +17,7 @@ exports = ["flowworld/train/multi_gpu.py"]
 starts_from = []
 real_model_links = ["https://github.com/Wan-Video/Wan2.2/blob/main/wan/distributed/fsdp.py"]
 references = ["11. Efficiency: train and sample faster", "14. What training costs", "3. Suggested learning path"]
-last_checked = 2026-12-26
+last_checked = 2026-12-27
 
 [[runs]]
 config = "smoke.toml"

@@ -18,7 +18,7 @@
 | **You will learn to** | check a license, read video files, find cuts, remove bad clips and copies, write captions, and group clips by size |
 | **You need** | the video model (chapter 05) and the scores (chapter 06) |
 | **You do not need** | your own videos. We make a messy folder ourselves, so we know every right answer |
-| **Last checked** | 2026-12-25 |
+| **Last checked** | 2026-12-27 |
 
 | Run | What for | Minutes | Memory of the whole computer, in GB | Cost |
 |---|---|---|---|---|

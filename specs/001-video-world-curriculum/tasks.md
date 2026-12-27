@@ -367,10 +367,10 @@ Trial code stays in `trials/` and never moves into chapters unchanged. Run these
 
 **Independent test**: every "In real models" link works, and the license guide answers a sample question. Quickstart.md check 19 passes once appendix G is released.
 
-- [ ] T201 [US8] Check every "In real models" box in `chapters/*/main.py` against the open code it links to. Fix moved links, and confirm no unlicensed code was copied (FR-013, FR-061)
-- [ ] T202 [US8] Write appendix C, the map of open production models, in `appendices/appC_model_map/README.md`. Mark unknown facts about closed models as unknown (FR-062)
-- [ ] T203 [US8] Choose one open video model with a permissive license that fits a 24 GB GPU, and record it in `flowworld/components.toml` and `appendices/appG_practitioner/README.md`
-- [ ] T204 [US8] Write the fine-tuning recipe and the steps to turn that model into a world model in `appendices/appG_practitioner/`, with a small test that needs no download (FR-050, build or fine-tune guide in `docs/decisions.md`)
+- [X] T201 [US8] Check every "In real models" box in `chapters/*/main.py` against the open code it links to. Fix moved links, and confirm no unlicensed code was copied (FR-013, FR-061)
+- [X] T202 [US8] Write appendix C, the map of open production models, in `appendices/appC_model_map/README.md`. Mark unknown facts about closed models as unknown (FR-062)
+- [X] T203 [US8] Choose one open video model with a permissive license that fits a 24 GB GPU, and record it in `flowworld/components.toml` and `appendices/appG_practitioner/README.md`
+- [X] T204 [US8] Write the fine-tuning recipe and the steps to turn that model into a world model in `appendices/appG_practitioner/`, with a small test that needs no download (FR-050, build or fine-tune guide in `docs/decisions.md`)
 - [ ] T205 [US8] OWNER: decide whether to pay for one run of the appendix G recipe on a 24 GB GPU. If yes, save the time, cost, and result in `results/appG-finetune.json`. If not, list appendix G as "coming" in `README.md`
 - [ ] T206 [US8] OWNER: run `notebooks/cloud_start.ipynb` on a free cloud NVIDIA GPU for the slice 5 chapters: tests marked `gpu`, and smoke runs. Record the GPU name, date, and any failure in `docs/hardware_notes.md`, then fix or document each difference. If no free GPU is available, say so in `CHANGELOG.md`
 - [ ] T207 [US8] OWNER: review slice 5 against the constitution, including SC-010 to SC-014 and no tool built early (FR-059). Release slice 5 after quickstart.md check 17 passes, and check 19 too if appendix G was measured. Update each `chapters/*/chapter.toml` and `appendices/*/chapter.toml`, `CHANGELOG.md`, and `README.md`. The pro capstone tier stays "coming"

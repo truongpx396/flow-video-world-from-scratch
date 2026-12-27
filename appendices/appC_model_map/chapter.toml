@@ -1,0 +1,12 @@
+id = "appC"
+slug = "model_map"
+title = "A map of open production models"
+part = "appendix"
+slice = 5
+status = "draft"
+references = [
+    "7. Video: VAEs, 3D tokens, and full models",
+    "8. Autoregressive video and world models",
+    "15. License traps",
+]
+last_checked = 2026-12-27

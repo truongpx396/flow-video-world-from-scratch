@@ -18,7 +18,7 @@
 | **You will learn to** | measure how fast a world falls apart, train on the model's own past, and remember hidden things with few notes |
 | **You need** | the causal model (chapter 11) and buttons (chapter 12) |
 | **You do not need** | a second, larger model as a teacher |
-| **Last checked** | 2026-12-25 |
+| **Last checked** | 2026-12-27 |
 
 | Run | What for | Minutes | Memory of the whole computer, in GB | Cost |
 |---|---|---|---|---|

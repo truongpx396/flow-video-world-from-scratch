@@ -113,3 +113,11 @@ Good habits that save time, money, and frustration. Each one says when **not** t
 - **Where it is used**: the step cache in chapter 20, and the two specialists in chapter 17.
 - **Measured benefit**: not measured. But in our small tests, neither of these two beat the simple way at first. A smarter cache, the last exercise of chapter 20, did.
 - **When not to use it**: when the trick changes something that the simple way cannot change, such as the memory of one card.
+
+## Translate a foreign model in one place
+
+- **Problem**: an open model counts the time the other way round, or its arrow points to the noise. You fix this in the training, forget it in the sampling, and nothing crashes. The videos are just bad.
+- **Pattern**: write the habits of the model into a small table: the order of the numbers, the direction of the time, and the direction of the arrow. Then put one small adapter around the model. Everything outside follows your own habits.
+- **Where it is used**: appendix G, for the open model Wan 2.1.
+- **Measured benefit**: not measured.
+- **When not to use it**: when you only run the model with its own program. Then its habits do not touch your code.

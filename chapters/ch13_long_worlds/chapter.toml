@@ -17,7 +17,7 @@ exports = ["flowworld/train/self_rollout.py", "flowworld/models/memory.py"]
 starts_from = []
 real_model_links = ["https://github.com/guandeh17/Self-Forcing/blob/main/pipeline/self_forcing_training.py"]
 references = ["8. Autoregressive video and world models", "13. Evaluation", "11. Efficiency: train and sample faster"]
-last_checked = 2026-12-25
+last_checked = 2026-12-27
 
 [[runs]]
 config = "smoke.toml"

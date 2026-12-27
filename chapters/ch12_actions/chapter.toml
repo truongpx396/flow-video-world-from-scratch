@@ -23,7 +23,7 @@ real_model_links = [
     "https://github.com/guandeh17/Self-Forcing/blob/main/utils/scheduler.py",
 ]
 references = ["8. Autoregressive video and world models", "5. Flow matching", "12. Data"]
-last_checked = 2026-12-25
+last_checked = 2026-12-27
 
 [[runs]]
 config = "smoke.toml"

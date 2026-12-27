@@ -1,0 +1,12 @@
+id = "appG"
+slug = "practitioner"
+title = "Fine-tune an open video model, and turn it into a world"
+part = "appendix"
+slice = 5
+status = "draft"
+references = [
+    "7. Video: VAEs, 3D tokens, and full models",
+    "8. Autoregressive video and world models",
+    "11. Efficiency: train and sample faster",
+]
+last_checked = 2026-12-27

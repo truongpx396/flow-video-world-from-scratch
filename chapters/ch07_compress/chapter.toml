@@ -18,7 +18,7 @@ exports = ["flowworld/models/frame_autoencoder.py", "flowworld/data/latent_cache
 starts_from = []
 real_model_links = ["https://github.com/Wan-Video/Wan2.2/blob/main/wan/modules/vae2_2.py"]
 references = ["7. Video: VAEs, 3D tokens, and full models", "11. Efficiency: train and sample faster", "15. License traps"]
-last_checked = 2026-12-25
+last_checked = 2026-12-27
 
 [[runs]]
 config = "smoke.toml"

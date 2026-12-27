@@ -20,7 +20,7 @@ This is milestone 3. At the end, you play in your terminal, and save your game a
 | **You will learn to** | connect buttons with the right frames, train on noisy pasts, practice the moments that decide, and measure if a world obeys |
 | **You need** | the model that makes one frame after the other (chapter 11) |
 | **You do not need** | a real game. Our player presses random buttons |
-| **Last checked** | 2026-12-25 |
+| **Last checked** | 2026-12-27 |
 
 | Run | What for | Minutes | Memory of the whole computer, in GB | Cost |
 |---|---|---|---|---|

@@ -17,7 +17,7 @@ exports = ["flowworld/models/causal_dit.py", "flowworld/flow/rollout.py"]
 starts_from = []
 real_model_links = ["https://github.com/guandeh17/Self-Forcing/blob/main/wan/modules/causal_model.py"]
 references = ["8. Autoregressive video and world models", "6. Diffusion transformers", "11. Efficiency: train and sample faster"]
-last_checked = 2026-12-25
+last_checked = 2026-12-27
 
 [[runs]]
 config = "smoke.toml"

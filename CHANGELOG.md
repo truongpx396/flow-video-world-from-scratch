@@ -62,3 +62,8 @@ All notable changes to the course and its library are listed here. The newest ar
 - New library parts: experts, window attention, training with several workers, small add-on tables (LoRA), tuning with pairs, smaller number formats, and a step cache.
 - A decision guide: build a model from scratch, or tune a finished one? Two more patterns: a second score that the training does not see, and a comparison with the simplest way.
 - Code for trial T10, small checks of these techniques. It has no official result yet.
+- Appendix C: a map of open production models. It shows where each idea of the course lives in real code, and which weights you may use.
+- Appendix G: a recipe that fine-tunes the open model Wan 2.1 on one graphics card, and turns it into a world that looks only back and listens to buttons. It is marked as coming: nobody has done a complete run yet.
+- All boxes "In real models" were checked against the code that they link to. One was out of date: OmniForcing now makes its model causal first.
+- New in the license list: the weights of LingBot-World version 2 are for non-commercial use only.
+- The optional packages now include `accelerate`. Diffusers needs it to load Wan 2.1 with 16 bits.

@@ -22,7 +22,7 @@ You tell the model what you want, such as "yellow triangle", and it draws one fr
 | **You will learn to** | build a small network for pictures, take better steps, ask for what you want, and spot guidance that is too strong |
 | **You need** | flow matching: `mix`, `flow_loss`, and Euler steps (chapter 02) |
 | **You do not need** | a graphics card. The longest step on this page takes about a minute on the processor |
-| **Last checked** | 2026-12-25 |
+| **Last checked** | 2026-12-27 |
 
 | Run | What for | Minutes | Memory of the whole computer, in GB | Cost |
 |---|---|---|---|---|

@@ -20,7 +20,7 @@ At the end, your model draws an object that it had never seen before. You will a
 | **You will learn to** | tune with small add-on tables, learn from little data, tune with pairs, and notice when a model fools the judge |
 | **You need** | the video model (chapter 05) and the scores (chapter 06) |
 | **You do not need** | a large model. The method is the same for our small one |
-| **Last checked** | 2026-12-26 |
+| **Last checked** | 2026-12-27 |
 
 | Run | What for | Minutes | Memory of the whole computer, in GB | Cost |
 |---|---|---|---|---|

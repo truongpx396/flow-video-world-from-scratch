@@ -94,6 +94,17 @@ Laptops without a fast graphics chip can do every quick run. For the longer ones
 | 20 | Smaller, faster, and out of the door | Shrink a model, reuse work, and stream the video | coming |
 | 21 | Capstone | Build the whole world with one command: playable, fast, and with sound | coming |
 
+**Appendices**
+
+| | Appendix | What you gain | Release |
+|---|---|---|---|
+| A | Framework primer | The few PyTorch commands that you need | coming |
+| B | Math refresher | The little math of this course | coming |
+| C | A map of open production models | Find each idea in real code | coming |
+| E | Hardware and cost | Calculate time and money before you start | coming |
+| G | Fine-tune an open video model | Teach a real model something new, and turn it into a world | coming |
+| H | License guide | Know if you may use a model | coming |
+
 ## Set up
 
 You need [uv](https://docs.astral.sh/uv/) and `git`.

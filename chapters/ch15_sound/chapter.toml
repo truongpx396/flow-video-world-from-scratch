@@ -18,7 +18,7 @@ exports = ["flowworld/models/sound_autoencoder.py", "flowworld/models/sound_dit.
 starts_from = []
 real_model_links = ["https://github.com/descriptinc/descript-audio-codec/blob/main/dac/model/dac.py"]
 references = ["9. Joint audio and video", "11. Efficiency: train and sample faster", "15. License traps"]
-last_checked = 2026-12-26
+last_checked = 2026-12-27
 
 [[runs]]
 config = "smoke.toml"

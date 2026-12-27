@@ -205,7 +205,7 @@ Checked on 2026-12-24 from each project's page. All are optional on the laptop t
 | T5-small | Read prompts | Apache-2.0 |
 | DINOv2-small | Pretrained features for faster training (chapter 08 only, not in the capstone) | Apache-2.0 |
 | Feature network for `fvd` | Score the pro tier | Not chosen yet |
-| One open video model | Fine-tuning in appendix G only | Not chosen yet. Must be permissive |
+| Wan 2.1 T2V 1.3B, in the Diffusers format | Fine-tuning in appendix G only | Apache-2.0. Chosen on 2026-12-27: it is small enough for a 24 GB card, and Self Forcing and minWM have already turned it into world models. Wan 2.2 TI2V 5B was the other choice. Its autoencoder is stronger, but its weights alone fill most of the card with 32 bits |
 
 ## What is still open
 

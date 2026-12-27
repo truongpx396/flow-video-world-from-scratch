@@ -17,7 +17,7 @@ exports = ["flowworld/models/world_with_sound.py", "flowworld/train/joint_few_st
 starts_from = []
 real_model_links = ["https://github.com/OmniForcing/OmniForcing"]
 references = ["8. Autoregressive video and world models", "9. Joint audio and video", "14. What training costs"]
-last_checked = 2026-12-26
+last_checked = 2026-12-27
 
 [[runs]]
 config = "smoke.toml"

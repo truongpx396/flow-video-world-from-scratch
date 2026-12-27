@@ -20,7 +20,7 @@ At the end, you have your own **efficiency ledger**: a table that shows what eac
 | **You will learn to** | measure where time goes, use smaller numbers safely, trade time for memory, build the Muon optimizer, average weights, and learn from a trained network |
 | **You need** | the video model (chapter 05), the scores (chapter 06), and latents (chapter 07) |
 | **You do not need** | a graphics card for this page. The laptop run needs a graphics chip and some hours |
-| **Last checked** | 2026-12-25 |
+| **Last checked** | 2026-12-27 |
 
 | Run | What for | Minutes | Memory of the whole computer, in GB | Cost |
 |---|---|---|---|---|

@@ -20,7 +20,7 @@ You will write the part that connects the programs yourself. You do not need two
 | **You will learn to** | share examples and gradients, share a model, calculate the scaling efficiency, and prove that the result is still right |
 | **You need** | the picture model (chapter 04), faster training (chapter 08), and budgets (chapter 17) |
 | **You do not need** | a second graphics card, or any graphics card |
-| **Last checked** | 2026-12-26 |
+| **Last checked** | 2026-12-27 |
 
 | Run | What for | Minutes | Memory of the whole computer, in GB | Cost |
 |---|---|---|---|---|

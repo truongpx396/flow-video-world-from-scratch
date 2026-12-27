@@ -21,7 +21,7 @@ real_model_links = [
     "https://github.com/feizc/DiT-MoE/blob/main/models.py",
 ]
 references = ["10. Mixture-of-Experts", "11. Efficiency: train and sample faster", "14. What training costs"]
-last_checked = 2026-12-26
+last_checked = 2026-12-27
 
 [[runs]]
 config = "smoke.toml"
