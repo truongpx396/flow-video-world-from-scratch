@@ -20,7 +20,7 @@ Your clips now have sound: [here is an example from the real world](media/real.m
 | **You will learn to** | put sound and picture on one clock, connect two models, build a single model for both, and measure the timing in milliseconds |
 | **You need** | the video model that follows prompts (chapter 10), and the sound model (chapter 15) |
 | **You do not need** | the chapters 11 to 14. We make whole clips here |
-| **Last checked** | 2026-12-26 |
+| **Last checked** | 2026-12-27 |
 
 | Run | What for | Minutes | Memory of the whole computer, in GB | Cost |
 |---|---|---|---|---|

@@ -18,7 +18,7 @@
 | **You will learn to** | explain why few steps are hard, train a fast student in three ways, and measure if it still has new ideas |
 | **You need** | samplers (chapter 03), and a world with buttons (chapter 12). Chapter 13 helps |
 | **You do not need** | a larger model as a teacher. Your own slow model is the teacher |
-| **Last checked** | 2026-12-26 |
+| **Last checked** | 2026-12-27 |
 
 | Run | What for | Minutes | Memory of the whole computer, in GB | Cost |
 |---|---|---|---|---|

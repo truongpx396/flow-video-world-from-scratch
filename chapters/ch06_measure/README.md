@@ -22,7 +22,7 @@ These are clips from one healthy and four broken models. By the end of this chap
 | **You will learn to** | score clips with known answers, understand the standard video score and its blind spots, compare by eye without cheating, and report honest ranges |
 | **You need** | the video model and its clips (chapter 05) |
 | **You do not need** | a graphics card, or a finished model from chapter 05 |
-| **Last checked** | 2026-12-25 |
+| **Last checked** | 2026-12-27 |
 
 | Run | What for | Minutes | Memory of the whole computer, in GB | Cost |
 |---|---|---|---|---|

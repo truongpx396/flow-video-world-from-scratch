@@ -24,7 +24,7 @@ This circle is the heart of deep learning. The largest video models in the world
 | **You will learn to** | read the shape of a tensor, measure a loss, calculate a gradient by hand, train a small network, and spot a learning rate that is too high |
 | **You need** | basic Python: functions, lists, and loops |
 | **You do not need** | any knowledge of deep learning, or a graphics card |
-| **Last checked** | 2026-12-25 |
+| **Last checked** | 2026-12-27 |
 
 | Run | What for | Minutes | Memory of the whole computer, in GB | Cost |
 |---|---|---|---|---|

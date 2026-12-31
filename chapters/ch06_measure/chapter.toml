@@ -18,7 +18,7 @@ exports = ["flowworld/train/evaluate.py"]
 starts_from = []
 real_model_links = ["https://github.com/google-research/google-research/blob/master/frechet_video_distance/frechet_video_distance.py"]
 references = ["7. Video: VAEs, 3D tokens, and full models", "8. Autoregressive video and world models", "13. Evaluation"]
-last_checked = 2026-12-25
+last_checked = 2026-12-27
 
 [[runs]]
 config = "smoke.toml"

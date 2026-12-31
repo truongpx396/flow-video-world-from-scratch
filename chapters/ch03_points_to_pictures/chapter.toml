@@ -17,7 +17,7 @@ exports = ["flowworld/flow/guidance.py", "flowworld/flow/samplers.py", "flowworl
 starts_from = []
 real_model_links = ["https://github.com/Wan-Video/Wan2.2/blob/main/wan/text2video.py"]
 references = ["4. Foundations", "5. Flow matching", "6. Diffusion transformers"]
-last_checked = 2026-12-25
+last_checked = 2026-12-27
 
 [[runs]]
 config = "smoke.toml"

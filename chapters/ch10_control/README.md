@@ -20,7 +20,7 @@ This is **milestone 2** of the course: a video model that does what you ask for.
 | **You will learn to** | turn words into numbers, feed them into a model in three ways, start from a picture, and use guidance with prompts |
 | **You need** | the video model (chapter 05), the scores (chapter 06), and the tools for faster training (chapter 08) |
 | **You do not need** | a large language model. Our own text reader is tiny |
-| **Last checked** | 2026-12-25 |
+| **Last checked** | 2026-12-27 |
 
 | Run | What for | Minutes | Memory of the whole computer, in GB | Cost |
 |---|---|---|---|---|

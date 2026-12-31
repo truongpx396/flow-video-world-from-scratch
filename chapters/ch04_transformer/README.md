@@ -22,7 +22,7 @@ The result looks like the one of chapter 03, but the network behind it is comple
 | **You will learn to** | cut pictures into tokens, build attention, tell the model where each piece belongs, and spot missing positions |
 | **You need** | the U-Net, labels, and `generate` (chapter 03) |
 | **You do not need** | a graphics card for this page. For the laptop run, a graphics chip helps a lot |
-| **Last checked** | 2026-12-25 |
+| **Last checked** | 2026-12-27 |
 
 | Run | What for | Minutes | Memory of the whole computer, in GB | Cost |
 |---|---|---|---|---|

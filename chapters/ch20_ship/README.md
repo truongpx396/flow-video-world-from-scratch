@@ -20,7 +20,7 @@ You will write a layer that needs a sixth of the memory. Then you will find out 
 | **You will learn to** | shrink the weights of a model, find its sensitive layers, reuse work between steps, and stream frames |
 | **You need** | the video model (chapter 05), the scores (chapter 06), and the causal model (chapter 11) |
 | **You do not need** | to train again. Everything here happens after the training |
-| **Last checked** | 2026-12-26 |
+| **Last checked** | 2026-12-27 |
 
 | Run | What for | Minutes | Memory of the whole computer, in GB | Cost |
 |---|---|---|---|---|

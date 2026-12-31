@@ -41,3 +41,13 @@ license = "MIT"
 limits = "The weights page shows no license. The project page, https://github.com/descriptinc/descript-audio-codec, states MIT for code and weights"
 taught_in = "ch15"
 scratch_option = "flowworld/models/sound_autoencoder.py"
+
+[[parts]]
+id = "wan21-t2v-1.3b"
+source = "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers"
+revision = "0fad780a534b6463e45facd96134c9f345acfa5b"
+purpose = "practitioner"
+license = "Apache-2.0"
+limits = "Only for appendix G. The model page asks users to follow the law and not to harm others. We found no regional or commercial limit"
+taught_in = "appG"
+scratch_option = "flowworld/models/causal_dit.py"

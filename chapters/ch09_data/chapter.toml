@@ -18,7 +18,7 @@ exports = ["flowworld/data/read_video.py", "flowworld/data/clean.py", "flowworld
 starts_from = []
 real_model_links = ["https://github.com/hpcaitech/Open-Sora/blob/v1.2.0/tools/scene_cut/scene_detect.py"]
 references = ["12. Data", "15. License traps", "7. Video: VAEs, 3D tokens, and full models"]
-last_checked = 2026-12-25
+last_checked = 2026-12-27
 
 [[runs]]
 config = "smoke.toml"

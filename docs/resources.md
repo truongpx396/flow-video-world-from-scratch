@@ -184,7 +184,7 @@ The core idea fits in one line: mix data with noise, `x_t = (1 - t) * noise + t 
 
 **Interactive worlds to study**
 
-- [LingBot-World](https://github.com/Robbyant/lingbot-world) ([paper](https://arxiv.org/abs/2601.20540), Apache 2.0): real-time world model with minute-level memory.
+- [LingBot-World](https://github.com/Robbyant/lingbot-world) ([paper](https://arxiv.org/abs/2601.20540)): real-time world model with minute-level memory. The weights of the first version are Apache 2.0. The [version 2 weights](https://huggingface.co/robbyant/lingbot-world-v2-14b-causal-fast) are CC BY-NC-SA 4.0, so not for commercial use.
 - [Matrix-Game](https://github.com/SkyworkAI/Matrix-Game) (MIT): version 4.0 lets a game engine handle rules and physics while the model handles visuals. A useful contrast to learning everything.
 - [HY-WorldPlay](https://github.com/Tencent-Hunyuan/HY-WorldPlay): Tencent's real-time version. License is restricted by region.
 - [Genie](https://arxiv.org/abs/2402.15391) and [GameNGen](https://arxiv.org/abs/2408.14837): the papers that made this area popular. No official code.
@@ -301,7 +301,7 @@ Not legal advice. Read the license before building on anything below.
 - **No license file:** the MiniWorld, WDDQ, and DiT-MoE code repositories. (MiniWorld's weights are tagged Apache 2.0 on Hugging Face, but that does not clearly cover the code.) Without a license, you have no clear permission to copy the code. Link to it and write your own version, or ask the authors.
 - **Restricted by region:** HunyuanVideo 1.5 and HY-WorldPlay exclude the EU, UK, and South Korea. [MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE) excludes those plus the United States, and needs approval above $20M yearly revenue.
 - **Code and weights differ:** LTX-2 code is Apache 2.0, but the weights use a custom license with commercial terms for companies at $10M or more in yearly revenue. SolarWM code is Apache 2.0, but its LTX and H3 versions carry the base model's terms.
-- **Non-commercial:** Meta's `flow_matching`, DiT, CausVid, and DMD2.
+- **Non-commercial:** Meta's `flow_matching`, DiT, CausVid, and DMD2. Also the weights of LingBot-World version 2 (checked on 2026-12-27), although the first version is Apache 2.0.
 - **Safest base for a public course:** Wan 2.1 or 2.2, SiT, TorchCFM, minRF, Self Forcing, Causal Forcing, and FastVideo. All are MIT or Apache 2.0.
 
 ## 16. Gaps this guide can fill

@@ -18,7 +18,7 @@ exports = ["flowworld/models/joint_dit.py", "flowworld/models/joint_single.py"]
 starts_from = []
 real_model_links = ["https://github.com/Lightricks/LTX-2/blob/main/packages/ltx-core/src/ltx_core/model/transformer/transformer.py"]
 references = ["9. Joint audio and video", "12. Data", "13. Evaluation"]
-last_checked = 2026-12-26
+last_checked = 2026-12-27
 
 [[runs]]
 config = "smoke.toml"

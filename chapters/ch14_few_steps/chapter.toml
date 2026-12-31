@@ -18,7 +18,7 @@ exports = ["flowworld/flow/few_step.py", "flowworld/train/distill.py", "flowworl
 starts_from = []
 real_model_links = ["https://github.com/guandeh17/Self-Forcing/blob/main/model/dmd.py"]
 references = ["8. Autoregressive video and world models", "11. Efficiency: train and sample faster", "13. Evaluation"]
-last_checked = 2026-12-26
+last_checked = 2026-12-27
 
 [[runs]]
 config = "smoke.toml"

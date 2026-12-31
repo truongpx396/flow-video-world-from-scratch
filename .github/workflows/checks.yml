@@ -64,6 +64,10 @@ jobs:
         timeout-minutes: 30
         run: uv run flowworld capstone --tier smoke --device cpu
 
+      - name: Tests of appendix G, with the optional packages
+        if: ${{ !cancelled() && matrix.part == 'pages and capstone' }}
+        run: uv run --locked --group compare pytest appendices -m "not gpu and not network"
+
       - name: Tests of the library and the tools
         if: ${{ matrix.part == 'library' }}
         run: uv run pytest tests --ignore=tests/chapters -m "not gpu and not network"

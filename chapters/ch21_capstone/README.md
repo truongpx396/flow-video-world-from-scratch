@@ -20,7 +20,7 @@ At the end, you have a world of your own: you press a key, the ball moves, and y
 | **You will learn to** | give a playable world its sound, make picture and sound fast together, and run a long project in stages that can stop and go on |
 | **You need** | the world with buttons and memory (chapters 12 and 13), fast worlds (chapter 14), and linked streams (chapter 16) |
 | **You do not need** | any trained model from the earlier chapters. The command trains all parts itself |
-| **Last checked** | 2026-12-26 |
+| **Last checked** | 2026-12-27 |
 
 | Run | What for | Minutes | Memory of the whole computer, in GB | Cost |
 |---|---|---|---|---|
@@ -828,7 +828,7 @@ the fingerprints are equal: False
 [OmniForcing](https://github.com/OmniForcing/OmniForcing) does the same with a very large model. It starts from LTX-2, which makes whole clips with sound. Then it turns this model into one that streams picture and sound in real time. Its page describes the stages.
 
 - **The same:** a mask over time for both streams, notes about the past, and a last stage in which the fast model learns on its own videos with sound. There, it is called "Joint Self-Forcing", with Distribution Matching Distillation (DMD), as in chapter 14.
-- **Different:** it follows a text, and not buttons. It also makes the model fast first, and causal later. We do it the other way round, because our world must be steerable before we make it fast.
+- **Different:** it follows a text, and not buttons. Its first recipe made the model fast before it was causal. The authors now recommend a shorter one, which starts with the causal part, as we do.
 
 The published model has the license of LTX-2, with its own limits. Read it before you use the model.
 

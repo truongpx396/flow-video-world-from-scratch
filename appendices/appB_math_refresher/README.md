@@ -14,8 +14,8 @@ The **length** of an arrow comes from the rule of Pythagoras. The arrow (3, 4) h
 import torch
 
 a, b = torch.tensor([1.0, 2.0]), torch.tensor([3.0, 1.0])
-print(a + b)                                # tensor([4., 3.])
-print(torch.tensor([3.0, 4.0]).norm())      # tensor(5.)
+print(a + b)  # tensor([4., 3.])
+print(torch.tensor([3.0, 4.0]).norm())  # tensor(5.)
 ```
 
 ## 2. Dot product: how similar are two arrows?
@@ -27,8 +27,8 @@ The result is large and positive when both arrows point the same way. It is 0 wh
 ```python
 import torch
 
-print(torch.tensor([1.0, 2.0]) @ torch.tensor([3.0, 1.0]))   # tensor(5.)
-print(torch.tensor([1.0, 0.0]) @ torch.tensor([0.0, 1.0]))   # tensor(0.)
+print(torch.tensor([1.0, 2.0]) @ torch.tensor([3.0, 1.0]))  # tensor(5.)
+print(torch.tensor([1.0, 0.0]) @ torch.tensor([0.0, 1.0]))  # tensor(0.)
 ```
 
 ## 3. Matrices: many dot products at once
@@ -41,7 +41,7 @@ By hand, with the rows (1, 0) and (2, 3) and the vector (4, 5): the first row gi
 import torch
 
 table = torch.tensor([[1.0, 0.0], [2.0, 3.0]])
-print(table @ torch.tensor([4.0, 5.0]))   # tensor([ 4., 23.])
+print(table @ torch.tensor([4.0, 5.0]))  # tensor([ 4., 23.])
 ```
 
 The sizes must fit: the table has as many columns as the vector has numbers.
@@ -56,7 +56,7 @@ In words: take a share of `a` and a share of `b`, and both shares add up to 1. W
 
 ```python
 a, b, t = 2.0, 6.0, 0.25
-print((1 - t) * a + t * b)   # 3.0
+print((1 - t) * a + t * b)  # 3.0
 ```
 
 This one line is the heart of flow matching. There, `a` is noise and `b` is a video.
@@ -69,9 +69,9 @@ If you know where you are and how fast you move, you can guess where you will be
 
 ```python
 place, speed = 3.0, 4.0
-for _ in range(5):          # 5 steps of 0.1 seconds
+for _ in range(5):  # 5 steps of 0.1 seconds
     place = place + 0.1 * speed
-print(round(place, 6))      # 5.0
+print(round(place, 6))  # 5.0
 ```
 
 ## 6. Slope: the direction that makes things better
@@ -84,9 +84,9 @@ When a result depends on many numbers, each number has its own slope. All slopes
 import torch
 
 x = torch.tensor(3.0, requires_grad=True)
-(x ** 2).backward()
-print(x.grad)                               # tensor(6.)
-print(round((3.01 ** 2 - 9) / 0.01, 2))     # 6.01
+(x**2).backward()
+print(x.grad)  # tensor(6.)
+print(round((3.01**2 - 9) / 0.01, 2))  # 6.01
 ```
 
 ## 7. Averages and spread
@@ -99,8 +99,8 @@ For the values 1, 3, and 5, the mean is 3. The distances are −2, 0, and 2, so 
 import torch
 
 x = torch.tensor([1.0, 3.0, 5.0])
-print(x.mean())                    # tensor(3.)
-print(x.std(correction=0))         # tensor(1.6330)
+print(x.mean())  # tensor(3.)
+print(x.std(correction=0))  # tensor(1.6330)
 ```
 
 ## 8. Random numbers and normal noise
@@ -112,8 +112,8 @@ import torch
 
 torch.manual_seed(0)
 noise = torch.randn(100_000)
-print(round(noise.mean().item(), 1))                      # 0.0 or -0.0
-print(round(noise.std().item(), 1))                       # 1.0
+print(round(noise.mean().item(), 1))  # 0.0 or -0.0
+print(round(noise.std().item(), 1))  # 1.0
 print(round((noise.abs() < 1).float().mean().item(), 1))  # 0.7
 ```
 
@@ -127,8 +127,8 @@ A **distribution** says which values are possible, and how likely each one is. A
 import torch
 
 shares = torch.softmax(torch.tensor([1.0, 2.0, 3.0]), dim=0)
-print(shares)         # tensor([0.0900, 0.2447, 0.6652])
-print(shares.sum())   # tensor(1.)
+print(shares)  # tensor([0.0900, 0.2447, 0.6652])
+print(shares.sum())  # tensor(1.)
 ```
 
 **Sigmoid** turns any number into a value between 0 and 1. For 0, it gives exactly 0.5.
@@ -136,7 +136,7 @@ print(shares.sum())   # tensor(1.)
 ```python
 import torch
 
-print(torch.sigmoid(torch.tensor([-2.0, 0.0, 2.0])))   # tensor([0.1192, 0.5000, 0.8808])
+print(torch.sigmoid(torch.tensor([-2.0, 0.0, 2.0])))  # tensor([0.1192, 0.5000, 0.8808])
 ```
 
 ## 10. Sine and cosine: numbers that repeat
@@ -146,8 +146,8 @@ Both functions go up and down between −1 and 1, like a point on a turning whee
 ```python
 import math
 
-print(math.sin(0), math.cos(0))              # 0.0 1.0
-print(round(math.sin(math.pi / 2), 6))       # 1.0
+print(math.sin(0), math.cos(0))  # 0.0 1.0
+print(round(math.sin(math.pi / 2), 6))  # 1.0
 ```
 
 ## Learn more

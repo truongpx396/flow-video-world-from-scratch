@@ -24,7 +24,7 @@ This is **milestone 1** of the course: your own video model, trained from nothin
 | **You will learn to** | cut clips into tokens, turn arrows to mark positions, make attention cheaper, train a video model, and spot missing time |
 | **You need** | tokens, attention, and the transformer block (chapter 04) |
 | **You do not need** | a graphics card for this page. The laptop run needs a graphics chip and a night |
-| **Last checked** | 2026-12-25 |
+| **Last checked** | 2026-12-27 |
 
 | Run | What for | Minutes | Memory of the whole computer, in GB | Cost |
 |---|---|---|---|---|

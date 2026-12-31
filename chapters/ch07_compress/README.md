@@ -22,7 +22,7 @@ The clips now have 64 × 64 pixels, four times as many as before. Still, the vid
 | **You will learn to** | build a frame autoencoder, measure what is lost, bring compressed values to a normal range, save compressed clips, and explain time compression |
 | **You need** | the video model (chapter 05) and the scores (chapter 06) |
 | **You do not need** | a graphics card for this page. The laptop run needs a graphics chip and some hours |
-| **Last checked** | 2026-12-25 |
+| **Last checked** | 2026-12-27 |
 
 | Run | What for | Minutes | Memory of the whole computer, in GB | Cost |
 |---|---|---|---|---|

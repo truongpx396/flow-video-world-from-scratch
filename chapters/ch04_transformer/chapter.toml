@@ -18,7 +18,7 @@ exports = ["flowworld/models/attention.py", "flowworld/models/dit.py"]
 starts_from = []
 real_model_links = ["https://github.com/facebookresearch/DiT/blob/main/models.py"]
 references = ["4. Foundations", "6. Diffusion transformers", "11. Efficiency: train and sample faster"]
-last_checked = 2026-12-25
+last_checked = 2026-12-27
 
 [[runs]]
 config = "smoke.toml"

@@ -827,7 +827,7 @@ plt.show()
 # [OmniForcing](https://github.com/OmniForcing/OmniForcing) does the same with a very large model. It starts from LTX-2, which makes whole clips with sound. Then it turns this model into one that streams picture and sound in real time. Its page describes the stages.
 #
 # - **The same:** a mask over time for both streams, notes about the past, and a last stage in which the fast model learns on its own videos with sound. There, it is called "Joint Self-Forcing", with Distribution Matching Distillation (DMD), as in chapter 14.
-# - **Different:** it follows a text, and not buttons. It also makes the model fast first, and causal later. We do it the other way round, because our world must be steerable before we make it fast.
+# - **Different:** it follows a text, and not buttons. Its first recipe made the model fast before it was causal. The authors now recommend a shorter one, which starts with the causal part, as we do.
 #
 # The published model has the license of LTX-2, with its own limits. Read it before you use the model.
 #

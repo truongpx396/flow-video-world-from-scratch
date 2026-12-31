@@ -19,7 +19,7 @@ exports = ["flowworld/models/rope.py", "flowworld/models/video_dit.py"]
 starts_from = []
 real_model_links = ["https://github.com/Wan-Video/Wan2.2/blob/main/wan/modules/model.py"]
 references = ["6. Diffusion transformers", "7. Video: VAEs, 3D tokens, and full models", "11. Efficiency: train and sample faster"]
-last_checked = 2026-12-25
+last_checked = 2026-12-27
 
 [[runs]]
 config = "smoke.toml"

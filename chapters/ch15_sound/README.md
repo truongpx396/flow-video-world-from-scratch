@@ -21,7 +21,7 @@ Listen first: here are [three sounds of our world](media/original.wav), and [the
 | **You will learn to** | read a waveform and a spectrogram, shrink sound, train a sound model, and measure its pitch |
 | **You need** | the video model (chapter 05) and the frame autoencoder (chapter 07) |
 | **You do not need** | to know music, or the chapters 11 to 14 |
-| **Last checked** | 2026-12-26 |
+| **Last checked** | 2026-12-27 |
 
 | Run | What for | Minutes | Memory of the whole computer, in GB | Cost |
 |---|---|---|---|---|

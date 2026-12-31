@@ -20,7 +20,7 @@ At the end, you can take a budget such as "24 hours on one card", and defend a p
 | **You will learn to** | calculate the work of a training, predict a long run from short ones, build experts by token and by noise, and limit attention to a window |
 | **You need** | the video model (chapter 05), the scores (chapter 06), and faster training (chapter 08) |
 | **You do not need** | a large computer. This page runs on a laptop, and it is about how to think |
-| **Last checked** | 2026-12-26 |
+| **Last checked** | 2026-12-27 |
 
 | Run | What for | Minutes | Memory of the whole computer, in GB | Cost |
 |---|---|---|---|---|

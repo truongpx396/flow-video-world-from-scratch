@@ -24,7 +24,7 @@ This is the engine inside many modern video models. A video is just a point with
 | **You will learn to** | mix noise and data, train a model to predict velocity, turn noise into new points, and spot a flipped sign |
 | **You need** | basic Python, and the ideas of a tensor, a loss, and a training step (chapter 01) |
 | **You do not need** | a graphics card. Every step on this page runs on the processor |
-| **Last checked** | 2026-12-25 |
+| **Last checked** | 2026-12-27 |
 
 | Run | What for | Minutes | Memory of the whole computer, in GB | Cost |
 |---|---|---|---|---|
