@@ -396,11 +396,11 @@ Trial code stays in `trials/` and never moves into chapters unchanged. Run these
 
 ## Phase 12: Polish and later work
 
-- [ ] T212 Run every check in quickstart.md on a clean copy, and record any difference in `CHANGELOG.md`
-- [ ] T213 [P] Compare feedback answers with SC-001 to SC-004 in `docs/feedback_log.md`. Show "not yet measured" until 10 learners, including 5 beginners, have answered
-- [ ] T214 [P] Try the website and the demo with a screen reader and without color, and fix problems in `flowworld/play/page.html` and `zensical.toml` (FR-065)
-- [ ] T215 [P] Check that `docs/patterns.md` covers all ten patterns in FR-048 and `docs/decisions.md` covers all six guides in FR-050
-- [ ] T216 Write `flowworld/capstone/tiers/pro.toml` and the CoinRun action score in `flowworld/capstone/game_score.py`, both marked as not released. Choose a network with a clear license for `fvd`, and record it in `flowworld/components.toml` (FR-052)
+- [ ] T212 Run every check in quickstart.md on a clean copy, and record any difference in `CHANGELOG.md`. (A first pass was done on 2026-12-31. It must be repeated when the open checks can run)
+- [ ] T213 [P] Compare feedback answers with SC-001 to SC-004 in `docs/feedback_log.md`. Show "not yet measured" until 10 learners, including 5 beginners, have answered. The page is written. The comparison waits for the first answers (T079)
+- [ ] T214 [P] Try the website and the demo with a screen reader and without color, and fix problems in `flowworld/play/page.html` and `zensical.toml` (FR-065). (The demo page is checked with the keyboard, in gray, and by what the browser tells a screen reader, and is fixed. Open: a person with a real screen reader, and the website, which waits for T074)
+- [X] T215 [P] Check that `docs/patterns.md` covers all ten patterns in FR-048 and `docs/decisions.md` covers all six guides in FR-050
+- [X] T216 Write `flowworld/capstone/tiers/pro.toml` and the CoinRun action score in `flowworld/capstone/game_score.py`, both marked as not released. Choose a network with a clear license for `fvd`, and record it in `flowworld/components.toml` (FR-052)
 
 ---
 

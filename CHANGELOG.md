@@ -69,3 +69,18 @@ All notable changes to the course and its library are listed here. The newest ar
 - The optional packages now include `accelerate`. Diffusers needs it to load Wan 2.1 with 16 bits.
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to send a fix, share a result, or write a chapter. Each pull request now starts with a form that asks about the rules of the project.
 - `tools/new_chapter.py`: starts a chapter from the template with one command, and lists what is still missing. The list now names each unfinished part of a chapter, not only the file.
+- Fix: the arrow buttons of the live demo did nothing when they were used with the Enter key or a screen reader. Now they work. The page also tells a screen reader which button is pressed, and does not read the same text twice.
+- [docs/feedback_log.md](docs/feedback_log.md): our goals next to the answers of learners. There are no answers yet, so every goal says "not yet measured".
+- The plan of the pro tier, and a score that reads the buttons back from videos of a recorded game. Both are **not released**: `--tier pro` still only says that it is coming.
+- The network for the score `fvd` of the pro tier is chosen: I3D, with an Apache-2.0 license. Its use is not built yet.
+- A test that the handbook has all ten patterns and all six decision guides of the spec.
+
+### Quickstart check, 2026-12-31
+
+We went through the 19 checks of the quickstart guide, mostly on a clean copy of the project, on an Apple M4 Pro. These are the differences:
+
+- **Checks 1 and 2 fail.** The commands `flowworld doctor` and `flowworld clip` do not exist yet. They come with chapter 00, which waits for the first trained video model.
+- **Checks 3, 4, 10, 17, 18, and 19 pass.** For the pro tier and appendix G, the right answer is still "coming".
+- **Check 14 passes** in the automatic checks on Linux, macOS, and Windows. We did not repeat it by hand.
+- **Check 12 passes in part.** The demo reacts to keys with 10 frames per second. But this was the real Practice World, not a trained model.
+- **Checks 5, 6, 7, 8, 9, 11, 13, 15, and 16 were not tried.** Most of them need long training runs or a rented graphics card.

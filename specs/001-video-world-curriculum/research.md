@@ -127,7 +127,7 @@ Three lessons came out of it:
 - **Decision**: [`p-doom/coinrun-dataset`](https://huggingface.co/datasets/p-doom/coinrun-dataset). *Cited*: CC0, 50 million 64×64 frames with actions, 63.6 GB. Learners download only a part of it.
 - **Rationale**: it has actions, a clear license, and small frames that suit the budget.
 - **Limits**: the recordings come from random play, so skilled behavior is missing. The dataset page mentions no sound, which FR-052 allows. The game's art has its own terms (CC0 and CC BY in the part we read), so the dataset card must give credit.
-- **Scoring**: this world has no known answers. A small network trained on real clips guesses the action between two frames. Its accuracy on real clips is shown beside the `action` score. Picture quality uses `fvd`, a standard video score. Its pretrained scoring network is not chosen yet. The choice needs a clear license, and belongs to the pro tier only.
+- **Scoring**: this world has no known answers. A small network trained on real clips guesses the walking direction (left, still, right) from three frames: only a third frame shows if the figure gets faster. Jumps are left out, because that button does nothing in the air. Its accuracy on real clips is shown beside the `action` score. Picture quality uses `fvd`, a standard video score. Its pretrained scoring network is I3D (see the table of reused parts).
 - **Alternatives**:
   - [OpenAI VPT](https://github.com/openai/Video-Pre-Training) Minecraft recordings: the code is MIT, but we found no stated license for the recordings. **Not used.**
   - [`p-doom/doom-dataset`](https://huggingface.co/datasets/p-doom/doom-dataset): CC0, but which game assets were used is unconfirmed. Possible second world.
@@ -204,7 +204,7 @@ Checked on 2026-12-24 from each project's page. All are optional on the laptop t
 | Descript Audio Codec | Compress sound | MIT |
 | T5-small | Read prompts | Apache-2.0 |
 | DINOv2-small | Pretrained features for faster training (chapter 08 only, not in the capstone) | Apache-2.0 |
-| Feature network for `fvd` | Score the pro tier | Not chosen yet |
+| [I3D](https://github.com/piergiaj/pytorch-i3d), the feature network for `fvd` | Score the pro tier only | Apache-2.0, for the original by DeepMind and for this PyTorch copy. Chosen on 2026-12-31: the [paper that introduced this score](https://arxiv.org/abs/1812.01717) uses I3D. V-JEPA 2 (marked MIT) was the other choice. A [later paper](https://arxiv.org/abs/2404.12391) finds that I3D looks more at single frames than at motion. So `fvd` never stands alone: `action` is next to it |
 | Wan 2.1 T2V 1.3B, in the Diffusers format | Fine-tuning in appendix G only | Apache-2.0. Chosen on 2026-12-27: it is small enough for a 24 GB card, and Self Forcing and minWM have already turned it into world models. Wan 2.2 TI2V 5B was the other choice. Its autoencoder is stronger, but its weights alone fill most of the card with 32 bits |
 
 ## What is still open

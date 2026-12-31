@@ -1,6 +1,6 @@
 # Quickstart and Validation Guide
 
-These checks prove that each release slice works. They follow [contracts/cli.md](./contracts/cli.md). Nothing here exists yet: this guide describes the finished slices.
+These checks prove that each release slice works. They follow [contracts/cli.md](./contracts/cli.md). They describe the finished slices, so some of them cannot pass yet. The [changelog](../../CHANGELOG.md) says which ones, under "Quickstart check".
 
 ## Before you start
 

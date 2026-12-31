@@ -834,7 +834,7 @@ plt.show()
 # ## Scale-up path
 #
 # - **10 times larger:** the baseline tier. The frames are larger, so we compress them first, and train on a GPU. The stages stay the same.
-# - **100 times larger:** the pro tier, with recorded games. Then nobody knows the true answer any more, so we need other scores. And one GPU is not enough. Chapters 17 and 18 will show how to plan such a run.
+# - **100 times larger:** the pro tier, with recorded games. Then nobody knows the true answer any more, so we need other scores. For example, a small network that knows real recordings can read the buttons back from our videos. And one GPU is not enough. Chapters 17 and 18 will show how to plan such a run.
 #
 # ## Recap
 #

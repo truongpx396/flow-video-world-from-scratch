@@ -128,7 +128,7 @@ The last command opens a small world in your browser. Steer the white ball with 
 - [Failure gallery](docs/failure_gallery.md), [expected results](docs/targets.md), and the [efficiency ledger](docs/ledger.md): they fill up as chapters are released
 - [Resources](docs/resources.md): the best papers, courses, and code we found
 - [Responsible use](docs/responsible_use.md): please read it before you share clips or models
-- [Feedback](docs/feedback.md): tell us what was unclear
+- [Feedback](docs/feedback.md): tell us what was unclear. The [feedback log](docs/feedback_log.md) shows what we learned from it
 - [How to contribute](CONTRIBUTING.md): fix something, share a result, or write a chapter
 
 ## License

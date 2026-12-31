@@ -51,3 +51,13 @@ license = "Apache-2.0"
 limits = "Only for appendix G. The model page asks users to follow the law and not to harm others. We found no regional or commercial limit"
 taught_in = "appG"
 scratch_option = "flowworld/models/causal_dit.py"
+
+[[parts]]
+id = "i3d-kinetics"
+source = "https://github.com/piergiaj/pytorch-i3d"
+revision = "05783d11f9632b25fe3d50395a9c9bb51f848d6d"
+purpose = "evaluation"
+license = "Apache-2.0"
+limits = "NOT RELEASED: only for the score fvd of the pro tier, never to train or to make videos. The file is models/rgb_imagenet.pt, 51 MB. It learned from the pictures of ImageNet and from Kinetics, a collection of YouTube videos of people. We did not check the rights to those. Papers use other copies of this network, so our numbers cannot be compared with theirs"
+taught_in = "ch21"
+scratch_option = "flowworld/train/evaluate.py"

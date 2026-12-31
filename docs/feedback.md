@@ -49,4 +49,4 @@ Please answer in your own words, without looking back.
 | At least 90% find each chapter clear, and 80% finish the core exercises with at most one look at the solution (SC-003) | 5, 6, 8 |
 | At least 85% can explain the three main ideas (SC-004) | 12, 13, 14 |
 
-These goals show "not yet measured" until at least 10 learners have answered, including 5 beginners. People who choose to answer may not represent everyone, and we will say so next to the results.
+The [feedback log](feedback_log.md) shows the results. These goals show "not yet measured" until at least 10 learners have answered, including 5 beginners. People who choose to answer may not represent everyone, and we will say so next to the results.
