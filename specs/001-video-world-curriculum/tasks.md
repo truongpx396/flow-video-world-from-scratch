@@ -385,10 +385,10 @@ Trial code stays in `trials/` and never moves into chapters unchanged. Run these
 
 **Independent test**: a filled copy of the template passes. Removing its quiz or a text description fails, and the message names the missing part.
 
-- [ ] T208 [P] [US9] Write failing tests in `tests/tools/test_new_chapter.py`: a new chapter folder is created, it fails the checks at first, and the message lists every missing part
-- [ ] T209 [US9] Adapt Omni's `tools/new_chapter.py` to copy `templates/chapter/` until T208 passes (FR-056)
-- [ ] T210 [P] [US9] Write `CONTRIBUTING.md`: the spec-driven flow, chapter steps, licenses, the Definition of Done, optional bonus sections (FR-014), and how to share a measured result or report card
-- [ ] T211 [P] [US9] Add `.github/pull_request_template.md` with the constitution checks
+- [X] T208 [P] [US9] Write failing tests in `tests/tools/test_new_chapter.py`: a new chapter folder is created, it fails the checks at first, and the message lists every missing part
+- [X] T209 [US9] Adapt Omni's `tools/new_chapter.py` to copy `templates/chapter/` until T208 passes (FR-056)
+- [X] T210 [P] [US9] Write `CONTRIBUTING.md`: the spec-driven flow, chapter steps, licenses, the Definition of Done, optional bonus sections (FR-014), and how to share a measured result or report card
+- [X] T211 [P] [US9] Add `.github/pull_request_template.md` with the constitution checks
 
 **Checkpoint**: a new contributor gets a clear pass or a list of missing parts.
 

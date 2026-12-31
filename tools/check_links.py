@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GONE = (404, 410)
-PAGES = ("README.md", "docs/*.md", "leaderboard/README.md")
+PAGES = ("README.md", "CONTRIBUTING.md", "docs/*.md", "leaderboard/README.md")
 PAGES += ("chapters/*/README.md", "appendices/*/README.md")
 
 

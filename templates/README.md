@@ -2,12 +2,24 @@
 
 This template has the structure, tone, and depth of the pilot, [chapter 02](../chapters/ch02_flow_points/README.md). Read the pilot first. When in doubt, do what it does.
 
-1. Copy the folder `templates/chapter` to `chapters/ch05_video`, with your own number and short name.
-2. In all files of the copy, replace `chNN` with `ch05`, and `my_topic` with `video`.
-3. Run `uv run python tools/build_chapters.py`, then `uv run python tools/check_chapters.py`. The second command lists everything that is still missing.
-4. Write the tests first. Then replace each `TODO` and the small example, which only doubles a number.
-5. Make the pictures with the chapter's own code, as `media/make_media.py` of the pilot does.
-6. Commit, then measure with `uv run python tools/measure.py ch05 laptop`. Build again, and set `status = "ready"`.
+1. Make the folder. Use your own number, short name, and title:
+
+   ```bash
+   uv run python tools/new_chapter.py ch05 video --title "From pictures to video"
+   ```
+
+   The command copies `templates/chapter`, fills in the names, builds the page, and lists everything that is still missing.
+2. Write the tests first. Then replace each `TODO` and the small example, which only doubles a number.
+3. Build and check as often as you like. The second command shows the list again:
+
+   ```bash
+   uv run python tools/build_chapters.py
+   uv run python tools/check_chapters.py
+   ```
+
+4. Make the pictures with the chapter's own code, as `media/make_media.py` of the pilot does.
+5. Commit, then measure with `uv run python tools/measure.py ch05 laptop`, and the same with `smoke`. Build again, and set `status = "ready"`.
+6. Open a pull request. [CONTRIBUTING.md](../CONTRIBUTING.md) explains the way there.
 
 ## What made the pilot clear
 

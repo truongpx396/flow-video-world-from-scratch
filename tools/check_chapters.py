@@ -149,14 +149,29 @@ def check_parts(cells: list[Cell], chapter_id: str) -> list[str]:
     return problems
 
 
+def unfinished_parts(source: str) -> list[str]:
+    """Names of the parts of `main.py` that still contain the mark TODO, in order."""
+    part, found = "title", []
+    for line in source.splitlines():
+        if line.startswith("# ## "):
+            part = line[5:].split("TODO")[0].strip(" .")
+            part = f"section {part.split('.')[0]}" if part[:1].isdigit() else part
+        if "TODO" in line and part not in found:
+            found.append(part)
+    return found
+
+
 def check_unfinished(folder: Path) -> list[str]:
     """Files that still contain the mark TODO. Generated files repeat their source, so skip them."""
     files = [p for kind in ("*.py", "*.toml") for p in folder.rglob(kind) if p.name != "summary.py"]
-    return [
-        f"unfinished text: TODO in {path.relative_to(folder).as_posix()}"
-        for path in sorted(files)
-        if "TODO" in path.read_text(encoding="utf-8")
-    ]
+    problems = []
+    for path in sorted(files):
+        text = path.read_text(encoding="utf-8")
+        if "TODO" in text:
+            name = path.relative_to(folder).as_posix()
+            where = f" ({', '.join(unfinished_parts(text))})" if name == "main.py" else ""
+            problems.append(f"unfinished text: TODO in {name}{where}")
+    return problems
 
 
 def prints_something(source: str) -> bool:
@@ -273,7 +288,8 @@ def check_one_chapter(chapter, root: Path, status: dict, today: datetime.date) -
     text = "\n\n".join(c.source for c in chapter.cells if c.kind == "markdown")
     questions = read_toml(folder / "quiz.toml") if (folder / "quiz.toml").is_file() else {}
     quiz = [str(v) for q in questions.get("questions", []) for v in q.values() if type(v) is str]
-    problems += check_text("\n\n".join([text, *quiz]), read_glossary(root))
+    running = "\n\n".join([text, *quiz]).replace("TODO", "")  # the next check names those
+    problems += check_text(running, read_glossary(root))
     problems += check_unfinished(folder)
     problems += check_links(text, folder, root, status)
     images = [p.read_text(encoding="utf-8") for p in folder.glob("media/*.svg")]
@@ -321,7 +337,8 @@ def check_course(root: Path, today: datetime.date | None = None) -> list[Problem
         add(f"appendices/{name}", found, status[name])
 
     glossary = read_glossary(root)
-    pages = [root / "README.md", *root.glob("docs/*.md"), *root.glob("leaderboard/README.md")]
+    pages = [root / "README.md", root / "CONTRIBUTING.md", root / "leaderboard" / "README.md"]
+    pages += root.glob("docs/*.md")
     pages += root.glob("appendices/*/README.md")
     for path in sorted(p for p in pages if p.exists()):
         name = path.relative_to(root).as_posix()
