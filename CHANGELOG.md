@@ -67,3 +67,5 @@ All notable changes to the course and its library are listed here. The newest ar
 - All boxes "In real models" were checked against the code that they link to. One was out of date: OmniForcing now makes its model causal first.
 - New in the license list: the weights of LingBot-World version 2 are for non-commercial use only.
 - The optional packages now include `accelerate`. Diffusers needs it to load Wan 2.1 with 16 bits.
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to send a fix, share a result, or write a chapter. Each pull request now starts with a form that asks about the rules of the project.
+- `tools/new_chapter.py`: starts a chapter from the template with one command, and lists what is still missing. The list now names each unfinished part of a chapter, not only the file.
