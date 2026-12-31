@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Play in a generated world</title>
 <style>
-  :root { color-scheme: light dark; --line: #8888; --strong: #0072b2; }
+  :root { color-scheme: light dark; --line: #767676; --strong: #0072b2; }
   body { font: 16px/1.5 system-ui, sans-serif; max-width: 60rem; margin: 0 auto; padding: 1rem; }
   h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
   main { display: flex; flex-wrap: wrap; gap: 1.5rem; }
@@ -18,7 +18,7 @@
   .keys { display: grid; grid-template-columns: repeat(3, 3.5rem); gap: .4rem; margin: 0 0 1rem; }
   button { font: inherit; padding: .5rem; border: 1px solid var(--line); border-radius: .4rem;
            background: transparent; color: inherit; cursor: pointer; touch-action: none; }
-  button.on { background: var(--strong); color: #fff; }
+  button.on { background: var(--strong); color: #fff; outline: 3px double; outline-offset: -5px; }
   #note { min-height: 3rem; }
   canvas.impact { border-color: #e69f00; box-shadow: 0 0 0 6px #e69f00; }
   #impact { visibility: hidden; } #impact.now { visibility: visible; }
@@ -28,14 +28,16 @@
 <h1>Play in a generated world</h1>
 <p>Steer the white ball with the arrow keys, or with W, A, S, and D.</p>
 <main>
-  <canvas id="view" width="32" height="32" tabindex="0" role="img"
-          aria-label="The world. The text next to it says what can be seen."></canvas>
+  <!-- With the role "application", a screen reader passes the arrow keys on to the game. -->
+  <canvas id="view" width="32" height="32" tabindex="0" role="application"
+          aria-label="The world. Hold an arrow key to steer the white ball."
+          aria-describedby="scene"></canvas>
   <section>
     <div class="keys" role="group" aria-label="Buttons">
-      <span></span><button data-action="up" aria-label="up">↑</button><span></span>
-      <button data-action="left" aria-label="left">←</button>
-      <button data-action="down" aria-label="down">↓</button>
-      <button data-action="right" aria-label="right">→</button>
+      <span></span><button data-action="up" aria-label="up" aria-pressed="false">↑</button><span></span>
+      <button data-action="left" aria-label="left" aria-pressed="false">←</button>
+      <button data-action="down" aria-label="down" aria-pressed="false">↓</button>
+      <button data-action="right" aria-label="right" aria-pressed="false">→</button>
     </div>
     <dl>
       <dt>Your button</dt><dd id="action">none</dd>
@@ -43,7 +45,7 @@
       <dt>Response delay</dt><dd id="delay">press a button</dd>
       <dt>Time of the model</dt><dd id="model">–</dd>
       <dt>World</dt><dd id="world">–</dd>
-      <dt>Sound</dt><dd><span id="sound">–</span> <strong id="impact">♪ impact</strong></dd>
+      <dt>Sound</dt><dd><span id="sound">–</span> <strong id="impact" aria-hidden="true">♪ impact</strong></dd>
     </dl>
     <p><strong>What you can see:</strong> <span id="scene" aria-live="polite">–</span></p>
     <p><button id="reset">New world</button>
@@ -68,7 +70,10 @@ let drawing = Promise.resolve();    // frames are drawn in order
 let rate = null, speaker = null;    // sound: samples per second, and the audio player
 let next = 0, last = 0, mark = 0;   // when the next piece starts, how loud the last one ended
 
-function say(text) { $("note").textContent = text; }
+function write(name, text) {        // a screen reader reads a new text aloud, so skip equal ones
+  if ($(name).textContent !== text) $(name).textContent = text;
+}
+function say(text) { write("note", text); }
 
 function choose() {                 // the newest key that is still held down
   const action = held.length ? held[held.length - 1] : "none";
@@ -78,8 +83,10 @@ function choose() {                 // the newest key that is still held down
   waiting = { id, since: performance.now() };
   socket.send(JSON.stringify({ type: "action", id, action }));
   $("action").textContent = action;
-  for (const button of document.querySelectorAll("[data-action]"))
+  for (const button of document.querySelectorAll("[data-action]")) {
     button.classList.toggle("on", button.dataset.action === action);
+    button.setAttribute("aria-pressed", button.dataset.action === action);
+  }
 }
 function press(action) { wake(); held = held.filter(a => a !== action).concat(action); choose(); }
 function release(action) { held = held.filter(a => a !== action); choose(); }
@@ -100,6 +107,11 @@ for (const button of document.querySelectorAll("[data-action]")) {
   button.addEventListener("pointerdown", () => press(action));
   for (const end of ["pointerup", "pointerleave", "pointercancel"])
     button.addEventListener(end, () => release(action));
+  button.addEventListener("click", event => {  // the Enter key, or the click of a screen reader
+    if (event.detail !== 0) return;            // a real pointer: it is handled above
+    press(action);
+    setTimeout(() => release(action), 500);
+  });
 }
 $("mute").addEventListener("change", wake);
 $("reset").addEventListener("click", () => {
@@ -173,7 +185,7 @@ function read(message) {
     $("model").textContent = `${message.model_ms.toFixed(0)} ms for each frame`;
     const now = performance.now();
     if (now - spoken > ($("quiet").checked ? 10000 : 2000)) {
-      $("scene").textContent = message.scene;
+      write("scene", message.scene);
       spoken = now;
     }
     say(message.fps < 0.9 * target

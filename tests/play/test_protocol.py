@@ -3,7 +3,9 @@
 import asyncio
 import io
 import json
+import re
 import struct
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -11,6 +13,7 @@ from aiohttp import WSMsgType
 from aiohttp.test_utils import TestClient, TestServer
 from PIL import Image
 
+import flowworld.play
 from flowworld.core.config import WorldSettings
 from flowworld.play.server import (
     HEADER,
@@ -222,6 +225,18 @@ def test_the_page_is_one_file_without_links_to_other_sites():
     assert "http://" not in page and "https://" not in page
     for part in ('lang="en"', "aria-live", "<canvas", "role="):
         assert part in page
+
+
+def test_the_page_works_without_a_mouse_and_without_color():
+    """What a program can check of FR-065. A person with a screen reader must try the rest."""
+    page = Path(flowworld.play.__file__).with_name("page.html").read_text("utf-8")
+    canvas = re.search(r"<canvas[^>]*>", page)[0]
+    assert 'role="application"' in canvas and 'tabindex="0"' in canvas  # the arrow keys arrive
+    assert 'aria-label="' in canvas and 'aria-describedby="scene"' in canvas
+    for action in ("up", "down", "left", "right"):
+        assert f'data-action="{action}" aria-label="{action}" aria-pressed="false"' in page
+    assert 'addEventListener("click", event' in page  # Enter, Space, and screen readers
+    assert "outline" in re.search(r"button\.on \{[^}]*\}", page)[0]  # not only another color
 
 
 def test_the_frame_rate_is_the_average_over_five_seconds():

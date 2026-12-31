@@ -1,0 +1,50 @@
+# NOT RELEASED. `flowworld capstone --tier pro` only says that this tier is coming.
+# These are planning targets. Nobody has run them. The size comes from `flowworld plan --hours 50
+# --gpu h100`. Trial T8 will show if the plan works. Before that, three parts are missing:
+# the stage `data` for recordings (data/cards/coinrun.md), a world with 15 buttons instead of 5,
+# and the network for the score `fvd` (i3d-kinetics-400 in flowworld/components.toml).
+[run]
+seed = 0
+max_hours = 46.0               # the limit for the training stages. 4 hours stay for the rest
+
+[world]
+features = ["actions"]         # a recorded game: no true answers, and no sound
+size = 64                      # pixels per side, as in the recordings
+frames = 32                    # frames per clip, and the reach of the memory
+
+[model]
+width = 768                    # numbers per token
+depth = 16                     # blocks: eight for space, eight for time
+heads = 12                     # questions that each token asks at once
+patch = 2                      # latents per side of a patch
+causal = true                  # no frame looks at a later one
+space = "latent"               # the frame autoencoder of chapter 07 makes frames 4 times smaller
+conditions = ["image", "action"] # a starting picture, and a button for each frame
+sound = "none"                 # the recordings have no sound
+
+[flow]
+time_sampling = "logit-normal" # which flow times to practice: uniform | logit-normal
+frame_noise = "per-frame"      # each frame has its own flow time
+steps = 5                      # Heun steps per frame of the slow world
+
+[train]
+batch = 32                     # clips per training step
+optimizer = "muon+adamw"       # adamw | muon+adamw (chapter 08)
+lr = 6e-4                      # learning rate: how far each step changes the model
+
+[plan]
+clips = 330000                 # clips from the recordings, about 20 GB
+sound_codec_steps = 0          # no sound
+picture_codec_steps = 40000
+base_steps = 500000
+world_steps = 450000
+sound_steps = 0
+fast_steps = 30000
+base_hours = 21.0              # each training stage stops cleanly at its limit
+world_hours = 19.0
+sound_hours = 0.0
+fast_hours = 6.0
+fast_batch = 8                 # the last stage runs three models at once
+draw_steps = 2                 # steps per frame of the finished world
+exam_clips = 256               # test videos
+play_seconds = 60              # how long we measure the speed
