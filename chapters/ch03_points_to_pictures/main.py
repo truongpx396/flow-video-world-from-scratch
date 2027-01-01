@@ -524,6 +524,8 @@ def main(argv=None):
 # uv run python chapters/ch03_points_to_pictures/summary.py --config chapters/ch03_points_to_pictures/configs/smoke.toml
 # ```
 #
+# The quick run trains for only a few steps. So its pictures are only colored blobs. That is normal. This run only shows that everything works.
+#
 # Then use `laptop.toml` for the pictures at the top. A graphics chip is much faster here. Without one, start with a shorter run, for example with `train.steps=2000` at the end of the line.
 #
 # ## Break it on purpose

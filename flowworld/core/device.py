@@ -90,6 +90,9 @@ def hardware() -> str:
     if sys.platform == "darwin":
         command = ["/usr/sbin/sysctl", "-n", "machdep.cpu.brand_string"]
         name = subprocess.check_output(command, text=True).strip()
+    elif sys.platform == "linux":  # here, Python only knows a family such as `x86_64`
+        found = re.search(r"^model name\s*:\s*(.+)$", Path("/proc/cpuinfo").read_text(), re.M)
+        name = found[1].strip() if found else name
     return f"{name}, {total_memory_gb():.0f} GB"
 
 

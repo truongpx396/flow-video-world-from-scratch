@@ -20,7 +20,7 @@ No camera filmed these clips, and no program drew the objects one by one. A mode
 |---|---|
 | **Reading time** | about 15 minutes, without the download |
 | **You will learn to** | install the course, choose a track, make a clip, explain how noise becomes a clip, and spot a clip that was made with too few steps |
-| **You need** | basic Python, and about 5 GB of free disk space |
+| **You need** | basic Python, and about 6 GB of free disk space |
 | **You do not need** | any knowledge of deep learning, a graphics card, or an account |
 | **Last checked** | 2027-01-01 |
 
@@ -281,7 +281,8 @@ With small steps, this problem goes away. Each step makes a few of the possible 
 | `uv: command not found`, or `uv` is not recognized | The terminal does not know the new program yet | Close the terminal, and open a new one |
 | `Failed to spawn: flowworld` | The terminal is in another folder | Go to the course with `cd flow-video-world-from-scratch` |
 | The download stops | A weak connection | Run `uv sync` again. It keeps what it already has |
-| `No space left on device` | PyTorch is large | Make room for about 5 GB, and run `uv sync` again |
+| `No space left on device` | PyTorch is large | Make room for about 6 GB, and run `uv sync` again |
+| `Key backend: ... is not a valid value for backend` | You work in a Colab notebook. It has its own way to show pictures, and our programs do not know it | Run `%env MPLBACKEND=agg` in a cell, and try again |
 | No window opens | The computer has no browser, for example a rented one | Copy the file named after `Saved:` to your own computer, and open it there |
 | The doctor reports a wrong answer | The graphics driver has a problem | Add `--device cpu` to the commands, and update the driver |
 

@@ -32,6 +32,14 @@ def test_memory_in_use_is_between_zero_and_the_machine_size():
     assert 0.1 < d.memory_in_use_gb() < d.total_memory_gb() < 5000
 
 
+def test_linux_names_the_processor(monkeypatch):
+    info = "processor\t: 0\nmodel name\t: Some Processor @ 2.20GHz\nflags\t\t: fpu\n"
+    monkeypatch.setattr(d.sys, "platform", "linux")
+    monkeypatch.setattr(d.Path, "read_text", lambda self: info)
+    monkeypatch.setattr(d, "total_memory_gb", lambda: 12.7)
+    assert d.hardware() == "Some Processor @ 2.20GHz, 13 GB"
+
+
 def test_apple_memory_counts_programs_but_not_cached_files(monkeypatch):
     report = """Mach Virtual Memory Statistics: (page size of 16384 bytes)
 Pages active:                            400000.

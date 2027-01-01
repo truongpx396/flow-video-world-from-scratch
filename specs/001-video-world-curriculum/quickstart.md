@@ -4,7 +4,7 @@ These checks prove that each release slice works. They follow [contracts/cli.md]
 
 ## Before you start
 
-- Python 3.12, `uv`, `git`, and about 5 GB of free disk space for slice 1
+- Python 3.12, `uv`, `git`, and about 6 GB of free disk space for slice 1
 - Slices 1 to 4: the reference laptop named in the spec, or a similar one with at least 16 GB. Others may be slower
 - Baseline and pro checks: one 24 GB GPU, or one data-center GPU
 

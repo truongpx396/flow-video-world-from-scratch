@@ -516,6 +516,8 @@ def main(argv=None):
 # uv run python chapters/ch10_control/summary.py --config chapters/ch10_control/configs/smoke.toml
 # ```
 #
+# The quick run trains for only a few steps. So its movie still shows colored noise. That is normal. This run only shows that everything works.
+#
 # Then start the long run with `laptop.toml` in the evening. In the morning, open `movie.gif` next to `prompts.txt`.
 #
 # On the reference laptop, the `prompt` score was {{result:ch10-laptop.prompt}}. Scored against the prompts of other clips, it was only {{result:ch10-laptop.prompt_of_another_clip}}. So the model really listens.

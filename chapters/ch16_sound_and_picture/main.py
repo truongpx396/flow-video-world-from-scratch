@@ -691,6 +691,8 @@ def main(argv=None):
 # uv run python chapters/ch16_sound_and_picture/summary.py --config chapters/ch16_sound_and_picture/configs/smoke.toml
 # ```
 #
+# The quick run trains for only a few steps. So its videos still show colored noise. That is normal. This run only shows that everything works.
+#
 # Then start the long run in the evening, with the charger plugged in. With your own model from chapter 10, add its folder:
 #
 # ```bash

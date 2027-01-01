@@ -534,6 +534,8 @@ Try it in a terminal, from the project folder:
 uv run python chapters/ch05_video/summary.py --config chapters/ch05_video/configs/smoke.toml
 ```
 
+The quick run trains for only a few steps. So its movie still shows colored noise. That is normal. This run only shows that everything works.
+
 Then start the real run in the evening, with the charger plugged in:
 
 ```bash

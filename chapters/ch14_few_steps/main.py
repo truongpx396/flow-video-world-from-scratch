@@ -656,6 +656,8 @@ def main(argv=None):
 # uv run python chapters/ch14_few_steps/summary.py --config chapters/ch14_few_steps/configs/smoke.toml
 # ```
 #
+# The quick run trains for only a few steps. So its movies still show colored noise. That is normal. This run only shows that everything works.
+#
 # Then start the long run with `laptop.toml`. When it is done, look at the movies in `runs/ch14/samples/`. These were the results on the reference laptop:
 #
 # | World | Frames per second | `shape` | `action` | `variety` | `travel` | Training, in minutes |
