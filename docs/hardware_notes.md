@@ -4,7 +4,7 @@ What happened when we ran the course on other hardware than our own laptop: what
 
 ## NVIDIA T4, on Kaggle
 
-**Tested on 1 January 2027**, with two Tesla T4 cards (15 GB each), 4 processor cores, Linux, Python 3.12, and PyTorch 2.16 for CUDA 13.2. A new Kaggle notebook is free, and gives you the same machine with *Accelerator > GPU T4 x2*.
+**Tested on 1 January 2027**, with two Tesla T4 cards (15 GB each), 4 processor cores, Linux, Python 3.12, and PyTorch 2.16. A new Kaggle notebook is free, and gives you the same machine with *Accelerator > GPU T4 x2*.
 
 | What we ran | Result |
 |---|---|
@@ -21,7 +21,7 @@ What happened when we ran the course on other hardware than our own laptop: what
 
 ### How long do the long runs take?
 
-These are **estimates**. Each run measured a few of its own steps and calculated the rest. Nobody has finished these trainings yet, except chapter 18. Saving, scoring, and making samples come on top.
+These are **estimates**. Each run measured a few of its own steps and calculated the rest. Nobody has finished these trainings yet, except chapter 18. Saving, scoring, and making samples come on top. Two programs shared the machine during most of these measurements, so your run can be a little faster.
 
 | Chapter | Training on one T4 | Memory of the card |
 |---|---|---|
@@ -30,8 +30,8 @@ These are **estimates**. Each run measured a few of its own steps and calculated
 | 04 | 30 minutes | 0.5 GB |
 | 05 | 5 hours 30 minutes to 6 hours | 1.8 GB |
 | 06 | 4 minutes | 0.1 GB |
-| 07 | CH07 | CH07M |
-| 08 | CH08 | not shown |
+| 07 | 7 minutes to prepare, then 1 hour 35 minutes | 2.0 GB |
+| 08 | 20 minutes for the first of its 10 models. The others differ a lot, so the total is not known | not shown |
 | 09 | 15 minutes to prepare, then 2 times 73 minutes | not shown |
 | 10 | 7 hours 50 minutes | 2.2 GB |
 | 11 | 2 hours 10 minutes | 3.3 GB |
@@ -48,9 +48,9 @@ These are **estimates**. Each run measured a few of its own steps and calculated
 
 - **Chapters 07, 08, and 09 first work without showing a time.** They prepare clips, mostly on the processor, and that is slow on a free machine.
 - **Chapters 10, 16, and 21 may need two sessions.** A cloud job pauses after 8 hours. Run the same job again to continue.
-- **Most long runs use one card only.** The second T4 is idle, except in chapter 18.
+- **Only chapter 18 uses both cards.** In all other runs, the second T4 is idle.
 
 ## Not tried yet
 
 - The long runs from start to end, except chapter 18.
-- Cards with 24 GB or more, and cards from AMD.
+- Cards with 24 GB or more, and cards from other companies than NVIDIA.
