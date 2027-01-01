@@ -881,6 +881,7 @@ plt.show()
 
 | What you see | Why | What to do |
 |---|---|---|
+| `Illegal instruction` on Windows, and the program is gone | Some Intel processors have special commands for 16-bit matrices, called AMX. There, they stopped PyTorch | In this course, we switch them off. In your own project, set the environment variable `ONEDNN_MAX_CPU_ISA` to `AVX512_CORE_BF16` before you start Python |
 | 16 bits are slower than 32 bits | Your processor or chip only imitates them | Use `precision = "auto"` |
 | The time per step looks impossibly short | The clock did not wait for the graphics chip | Use `Stopwatch`, or call `loss.item()` before you stop the clock |
 | The first step takes a minute | The model is being compiled | This is normal. It pays off only in long runs |

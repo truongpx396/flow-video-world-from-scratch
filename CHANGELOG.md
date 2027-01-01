@@ -78,6 +78,7 @@ All notable changes to the course and its library are listed here. The newest ar
 - `uv run flowworld clip`: makes a clip with a small model that comes with the course, without internet. The model comes from a short run of chapter 05, with a tenth of the planned training steps, so some objects still jump or fade. The full run will replace it.
 - `uv run flowworld doctor`: looks at the computer, suggests a track, and says what will not run there.
 - `uv run flowworld world` saves a clip of the Practice World with all its facts. `uv run flowworld score` shows the scores of a run or a clip, next to what we expect.
+- Fix: on Windows computers with some Intel processors, chapter 08 stopped with "Illegal instruction". The course now switches off the processor commands that cause it (AMX).
 
 ### Quickstart check, 2026-12-31
 
