@@ -195,7 +195,7 @@ def run(job, session_minutes=SESSION_MINUTES, python=None, store=None, inputs="/
         shutil.rmtree(runs, ignore_errors=True)
     elif group == "trials":
         restore([store, *Path(inputs).rglob("flow-video-world/trials")], runs)
-    log, finished = new_log(runs / "logs", job), True
+    log, finished, failed = new_log(runs / "logs", job), True, []
     with copying(lambda: copy_new(runs, store), COPY_EVERY):
         for command in JOBS[job]:
             words = split(command)
@@ -207,14 +207,26 @@ def run(job, session_minutes=SESSION_MINUTES, python=None, store=None, inputs="/
                         finished = False
                         break
                     words += ["--session-minutes", f"{left:.1f}"]
-            finished &= stream([python, *words], log, environment(TRIAL_RUNS=str(runs)))
+            if not stream([python, *words], log, environment(TRIAL_RUNS=str(runs))):
+                failed.append(command)
         if job in CHAPTERS:
             for folder in (ROOT / "runs").glob(f"ch{job[-2:]}*"):
                 copy_new(folder, runs / folder.name)
     paused = [f["name"] for _, f in summaries(runs) if not f.get("finished")]
+    if failed:
+        return report_error(failed)
     finished = finished and not paused
     print("\nFINISHED" if finished else "\nNOT FINISHED. Run the same job again to continue it.")
     return finished
+
+
+def report_error(commands):
+    """Say clearly at the end that something broke. Nobody reads all the lines above."""
+    print("\nFAILED. Look for the error above, in the output of:")
+    for command in commands:
+        print(f"  {command}")
+    print("What was saved is kept. Run the same job again to try once more.")
+    return False
 
 
 def new_log(folder, job):
@@ -251,16 +263,18 @@ def run_long(job, session_minutes, python=None, store=None, inputs="/kaggle/inpu
 
     with copying(copy, COPY_LONG_EVERY):
         left = session_minutes - (time.monotonic() - start) / 60
-        stream([python, *words], log, environment(), work, left)
+        worked = stream([python, *words], log, environment(), work, left)
     if is_finished(run):
         print("\nFINISHED")
         return True
+    if not worked:
+        return report_error([command])
     print("\nNOT FINISHED. Run the same job again to continue it, also on another day.")
     return False
 
 
 def stream(command, log, env, folder=None, minutes=None):
-    """Run a command, and show and save what it prints. True when it ended without an error."""
+    """Run a command, and show and save what it prints. False when it ended with an error."""
     print("\n$ python " + " ".join(command[1:]), flush=True)
     options = {"stdout": subprocess.PIPE, "stderr": subprocess.STDOUT, "text": True}
     with (
@@ -288,7 +302,7 @@ def stream(command, log, env, folder=None, minutes=None):
         print("The time of this session is over. The run goes on from its last save.")
     elif process.returncode:
         print(f"This command stopped with an error (code {process.returncode}).")
-    return process.returncode == 0
+    return over or process.returncode == 0
 
 
 def table(store=None):
