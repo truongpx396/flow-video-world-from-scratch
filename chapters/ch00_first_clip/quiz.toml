@@ -1,0 +1,23 @@
+[[questions]]
+question = "What does the model start with when it makes a clip?"
+options = ["A real clip from its training", "Random numbers", "A black picture"]
+answer = 2
+explanation = "It starts with noise, which means random numbers. In small steps, it turns them into a clip that nobody has seen before."
+
+[[questions]]
+question = "You found a very funny clip and want to show exactly the same one tomorrow. What do you write down?"
+options = ["Only the label", "The label, the seed, and the number of steps", "The time of day"]
+answer = 2
+explanation = "The seed gives the same noise again. With the same label and the same number of steps, the model then does exactly the same calculation."
+
+[[questions]]
+question = "A clip shows only a dark, soft cloud in the right color. What is the most likely reason?"
+options = ["Too few steps", "The wrong seed", "The label is wrong"]
+answer = 1
+explanation = "With too few steps, the model answers with the average of many possible clips. An average of balls in many places is a cloud."
+
+[[questions]]
+question = "Which part of our first clips is the hardest for this model?"
+options = ["The color", "The shape", "The motion"]
+answer = 3
+explanation = "Colors and shapes can be right in every single frame. Motion is only right if all frames fit together, and a short training is not enough for that."
