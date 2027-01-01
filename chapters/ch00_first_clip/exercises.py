@@ -19,7 +19,7 @@ from flowworld.world.scores import score_asked
 # Do this in the terminal.
 #
 # 1. Make a white triangle with the seeds 1, 2, and 3.
-# 2. Which one moves best? Which mistakes can you see?
+# 2. Which one looks best? Which mistakes can you see, also in that one?
 # 3. Make the best one again, and compare it with the first time.
 #
 # Hint: `uv run flowworld clip --help` lists all options.

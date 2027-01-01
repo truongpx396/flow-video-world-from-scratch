@@ -13,5 +13,6 @@ def test_solutions():
     assert abs(shape[10] - shape[20]) < 0.1  # more steps hardly help
     assert names["scores"][20]["motion"] < 0.9  # the motion stays wrong
     triangle = names["LABELS"].index("white triangle")
-    motion = [score_asked(clip[None], [triangle])["motion"] for clip in names["triangles"]]
-    assert motion[1] == max(motion)
+    first, second, third = (score_asked(clip[None], [triangle]) for clip in names["triangles"])
+    assert second["steady"] > max(first["steady"], third["steady"])
+    assert second["motion"] < 0.5  # it flies in a curve

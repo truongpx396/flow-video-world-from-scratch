@@ -22,8 +22,10 @@ model = first_model()
 # uv run flowworld clip white triangle --seed 3
 # ```
 #
-# The triangle with the seed 2 moves best. With the seeds 1 and 3, it shrinks to almost nothing and
-# goes on at another place. The same seed always gives the same clip.
+# With the seeds 1 and 3, the triangle shrinks to almost nothing and goes on at another place. With
+# the seed 2, it keeps its size and never jumps, so this clip looks best. But look again: it flies
+# in a curve. Real objects in this world fly straight, until they hit a wall. Mistakes in the motion
+# are easy to miss, and that is why we also measure it. The same seed always gives the same clip.
 
 # %%
 triangles = np.stack([draw_clips(model, ["white triangle"], seed=seed)[0] for seed in (1, 2, 3)])
