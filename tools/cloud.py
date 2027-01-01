@@ -18,13 +18,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SESSION_MINUTES = 480  # pause before the service stops the session
 COPY_EVERY = 20  # minutes between copies to the storage
+# What `pack` takes: everything but the large models.
+SMALL = set(".json .jsonl .txt .npy .npz .gif .png .mp4 .wav".split())
 CHECK_GPU = (
     "import numpy, PIL, flowworld.world, torch; x = torch.ones(64, 64, device='cuda'); "
     "assert (x @ x)[0, 0].item() == 64; print(torch.__version__, torch.cuda.get_device_name())"
 )
+CHECK_ANY = (  # enough for the quick run of a chapter
+    "import numpy, PIL, flowworld.world, torch; "
+    "card = torch.cuda.is_available() and torch.cuda.get_device_name(); "
+    "print(torch.__version__, card or 'no graphics card, so this runs on the processor')"
+)
 
 T1, T4 = "trials/t01_base_video/run.py", "trials/t04_actions/run.py"
 T5, T6 = "trials/t05_few_steps/run.py", "trials/t06_sound/run.py"
+CHAPTERS = {f"chapter {path.name[2:4]}": path for path in sorted(ROOT.glob("chapters/ch[0-9]*"))}
 # Each job is a list of commands. Trials get --resume and the time that is left in the session.
 JOBS = {
     "quick check": [
@@ -44,10 +52,11 @@ JOBS = {
     "T1 split": [f"{T1} --attention split --minutes 600 --batch 16"],
     "T1 full": [f"{T1} --attention full --minutes 600 --batch 16"],
     "T5 after T1": [f"{T5} --method dmd --minutes 30", f"{T5} --method shortcut --minutes 30"],
-    "chapter 02": [
-        "chapters/ch02_flow_points/summary.py --config chapters/ch02_flow_points/configs/smoke.toml"
-    ],
     "course tests": ["-m pytest -q -m 'not network'"],
+    **{
+        name: [f"chapters/{path.name}/summary.py --config chapters/{path.name}/configs/smoke.toml"]
+        for name, path in CHAPTERS.items()
+    },
 }
 
 
@@ -115,14 +124,14 @@ def restore(places, runs):
             print(f"Brought back {name}, {facts['minutes']} minutes")
 
 
-def find_python():
-    """A Python whose PyTorch really computes on this graphics card."""
+def find_python(check=None):
+    """A Python whose PyTorch works here. Without `check`, it must compute on a graphics card."""
     locked = ROOT / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     errors = []
     for python in (str(locked), sys.executable):
         try:
             test = subprocess.run(
-                [python, "-c", CHECK_GPU],
+                [python, "-c", check or CHECK_GPU],
                 cwd=ROOT,
                 env=environment(),
                 capture_output=True,
@@ -132,9 +141,11 @@ def find_python():
             errors.append(f"{python}: {error}")
             continue
         if test.returncode == 0:
-            print("PyTorch and graphics card:", test.stdout.strip())
+            print("PyTorch:", test.stdout.strip())
             return python
         errors.append(f"{python}: {(test.stderr.strip().splitlines() or ['no message'])[-1]}")
+    if check:
+        raise SystemExit("No Python here can run the course.\n" + "\n".join(errors))
     raise SystemExit(
         "No Python here can use a graphics card.\n" + "\n".join(errors) + "\n"
         "Colab: Runtime > Change runtime type > T4 GPU. "
@@ -143,7 +154,9 @@ def find_python():
 
 
 def environment(**more):
-    return {**os.environ, "PYTHONPATH": str(ROOT), "PYTHONUNBUFFERED": "1", **more}
+    """The settings for our programs. Colab's own MPLBACKEND stops every program that draws."""
+    ours = {"PYTHONPATH": str(ROOT), "PYTHONUNBUFFERED": "1", "MPLBACKEND": "agg"}
+    return {**os.environ, **ours, **more}
 
 
 def split(command):
@@ -156,13 +169,13 @@ def run(job, session_minutes=SESSION_MINUTES, python=None, store=None, inputs="/
     if job not in JOBS:
         raise SystemExit(f"Unknown job {job!r}. Choose one of: {', '.join(JOBS)}")
     start = time.monotonic()
-    python = python or find_python()
-    group = "quick-check" if job == "quick check" else "trials"
+    python = python or find_python(CHECK_ANY if job in CHAPTERS else None)
+    group = "quick-check" if job == "quick check" else "chapters" if job in CHAPTERS else "trials"
     store = Path(store or storage()) / group
     runs = ROOT / "runs" / "cloud-work" / group
     if job == "quick check":  # always starts from nothing
         shutil.rmtree(runs, ignore_errors=True)
-    else:
+    elif group == "trials":
         restore([store, *Path(inputs).rglob("flow-video-world/trials")], runs)
     logs = runs / "logs"
     logs.mkdir(parents=True, exist_ok=True)
@@ -192,6 +205,9 @@ def run(job, session_minutes=SESSION_MINUTES, python=None, store=None, inputs="/
                         break
                     words += ["--session-minutes", f"{left:.1f}"]
             finished &= stream([python, *words], log, environment(TRIAL_RUNS=str(runs)))
+        if job in CHAPTERS:
+            for folder in (ROOT / "runs").glob(f"ch{job[-2:]}*"):
+                copy_new(folder, runs / folder.name)
     finally:  # also after an error, or when the learner presses Stop
         stop.set()
         copier.join()
@@ -241,7 +257,7 @@ def pack(store=None):
     target = store / "results.zip"
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as file:
         for path in sorted(store.rglob("*")):
-            if path.is_file() and path.suffix in (".json", ".jsonl", ".txt", ".npy", ".npz"):
+            if path.is_file() and path.suffix in SMALL:
                 file.write(path, path.relative_to(store).as_posix())
     print(f"{target}: {target.stat().st_size / 1e6:.1f} MB")
     return target

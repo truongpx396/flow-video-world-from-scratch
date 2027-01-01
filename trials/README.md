@@ -43,8 +43,8 @@ uv run python trials/t01_base_video/run.py --attention split --minutes 600 --res
 
 [cloud_start.ipynb](../notebooks/cloud_start.ipynb) runs the trials on Google Colab or Kaggle and saves the results:
 
-- [Open it in Colab](https://colab.research.google.com/github/truongpx396/flow-video-world-from-scratch/blob/001-cloud-trials/notebooks/cloud_start.ipynb)
-- [Open it in Kaggle](https://www.kaggle.com/kernels/welcome?src=https://github.com/truongpx396/flow-video-world-from-scratch/blob/001-cloud-trials/notebooks/cloud_start.ipynb)
+- [Open it in Colab](https://colab.research.google.com/github/truongpx396/flow-video-world-from-scratch/blob/main/notebooks/cloud_start.ipynb)
+- [Open it in Kaggle](https://www.kaggle.com/kernels/welcome?src=https://github.com/truongpx396/flow-video-world-from-scratch/blob/main/notebooks/cloud_start.ipynb)
 
 **What a cloud run can answer:** the scores of T1 and of the early passes of T4, T5, and T6. **What it cannot answer:** whether T1 fits into 10 hours and 16 GB on the laptop. For the time, multiply the steps that the cloud run needed by the seconds per step on the laptop. Use the same batch size for both. The memory must be measured on the laptop.
 

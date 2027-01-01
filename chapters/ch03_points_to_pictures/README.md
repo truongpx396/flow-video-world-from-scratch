@@ -18,7 +18,7 @@ You tell the model what you want, such as "yellow triangle", and it draws one fr
 
 | | |
 |---|---|
-| **Reading time** | about 20 minutes |
+| **Reading time** | about 25 minutes |
 | **You will learn to** | build a small network for pictures, take better steps, ask for what you want, and spot guidance that is too strong |
 | **You need** | flow matching: `mix`, `flow_loss`, and Euler steps (chapter 02) |
 | **You do not need** | a graphics card. The longest step on this page takes about a minute on the processor |
@@ -579,6 +579,8 @@ Try it in a terminal, from the project folder:
 ```bash
 uv run python chapters/ch03_points_to_pictures/summary.py --config chapters/ch03_points_to_pictures/configs/smoke.toml
 ```
+
+The quick run trains for only a few steps. So its pictures are only colored blobs. That is normal. This run only shows that everything works.
 
 Then use `laptop.toml` for the pictures at the top. A graphics chip is much faster here. Without one, start with a shorter run, for example with `train.steps=2000` at the end of the line.
 

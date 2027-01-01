@@ -572,6 +572,8 @@ def main(argv=None):
 # uv run python chapters/ch15_sound/summary.py --config chapters/ch15_sound/configs/smoke.toml
 # ```
 #
+# The quick run trains for only a few steps. So its sounds are nearly silent. That is normal. This run only shows that everything works.
+#
 # Then start the real run, with the charger plugged in:
 #
 # ```bash

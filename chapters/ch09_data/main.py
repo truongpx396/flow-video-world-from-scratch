@@ -653,6 +653,8 @@ def main(argv=None):
 # uv run python chapters/ch09_data/summary.py --config chapters/ch09_data/configs/smoke.toml
 # ```
 #
+# The quick run trains for only a few steps. So its movies still show colored noise. That is normal. This run only shows that everything works.
+#
 # Then do the real run with `laptop.toml`. Open `report.json` in the run folder, and read a few lines.
 #
 # On the reference laptop, the share of new clips with a jump was {{result:ch09-laptop.clean_share_with_jump}} after training on clean clips, and {{result:ch09-laptop.messy_share_with_jump}} after training on messy clips.

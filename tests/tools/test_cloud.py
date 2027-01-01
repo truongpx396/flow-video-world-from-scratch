@@ -125,4 +125,31 @@ def test_the_notebook_is_clean_and_its_code_is_valid():
         ast.parse("".join(cell["source"]))
         assert cell["outputs"] == [] and cell["execution_count"] is None
     text = "".join("".join(cell["source"]) for cell in book["cells"])
-    assert all(f"| `{job}` |" in text for job in cloud.JOBS)
+    assert all(f"| `{job}` |" in text for job in cloud.JOBS if job not in cloud.CHAPTERS)
+    assert f"| `{min(cloud.CHAPTERS)}` to `{max(cloud.CHAPTERS)}` |" in text
+
+
+def test_the_notebook_installs_the_newest_course():
+    assert "--branch" not in NOTEBOOK.read_text("utf-8")
+
+
+def test_our_programs_can_draw_on_colab(monkeypatch):
+    monkeypatch.setenv("MPLBACKEND", "module://matplotlib_inline.backend_inline")
+    assert cloud.environment()["MPLBACKEND"] == "agg"
+
+
+def test_a_chapter_runs_without_a_graphics_card_and_keeps_its_results(root, monkeypatch):
+    job = "chapter 05"
+    (root / "trials" / "demo.py").write_text(
+        "import pathlib\n"
+        "for name in ('ch05', 'ch06'):\n"
+        "    folder = pathlib.Path('runs', name)\n"
+        "    folder.mkdir(parents=True)\n"
+        "    (folder / 'result.json').write_text('{}')\n"
+    )
+    monkeypatch.setattr(cloud, "JOBS", {job: ["trials/demo.py"]})
+    monkeypatch.setattr(cloud, "CHECK_GPU", "raise RuntimeError('no card')")
+    monkeypatch.setattr(cloud, "CHECK_ANY", "print('fine')")
+    assert cloud.run(job, store=root / "drive", inputs=root / "none")
+    saved = [path.parent.name for path in (root / "drive").rglob("result.json")]
+    assert saved == ["ch05"]

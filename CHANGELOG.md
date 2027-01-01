@@ -89,3 +89,14 @@ We went through the 19 checks of the quickstart guide, mostly on a clean copy of
 - **Check 14 passes** in the automatic checks on Linux, macOS, and Windows. We did not repeat it by hand.
 - **Check 12 passes in part.** The demo reacts to keys with 10 frames per second. But this was the real Practice World, not a trained model.
 - **Checks 5, 6, 7, 8, 9, 11, 13, 15, and 16 were not tried.** Most of them need long training runs or a rented graphics card.
+
+### Walk through the course on Google Colab, 2027-01-01
+
+We went through chapters 00 to 21 on a free Colab machine with 2 processors, 13 GB of memory, and no graphics card.
+
+- **All 22 pages** give the output that they promise, and **all 22 quick runs** end without an error. The pages also run as notebooks in Jupyter.
+- We compared the pictures with the ones in the book by eye. One chart had another scale, in chapter 13.
+- **Fixed:** the cloud notebook installed an old version of the course. Its jobs for chapter 02 and for the tests could not draw on Colab. It had no jobs for the other chapters.
+- **Fixed:** on Linux, `flowworld doctor` showed `x86_64` instead of the name of the processor. The course needs about 6 GB of disk space there, not 5 GB.
+- **Clearer:** in 11 chapters, the quick run ends in noise, blurry spots, or near silence. The pages now say that this is normal.
+- **Not tried:** anything on an NVIDIA graphics card, the long runs, and the step that connects Google Drive. Kaggle refused a graphics card to our new account.

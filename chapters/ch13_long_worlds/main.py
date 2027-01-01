@@ -476,6 +476,8 @@ def main(argv=None):
 # uv run python chapters/ch13_long_worlds/summary.py --config chapters/ch13_long_worlds/configs/smoke.toml
 # ```
 #
+# The quick run trains for only a few steps. So its movies still show colored noise. That is normal. This run only shows that everything works.
+#
 # Then start the long run with `laptop.toml`. When it is done, open `quality.png`, and watch the movies side by side.
 #
 # Do not expect the large difference of the dot world. In our short test of this run, the three curves were much closer together. Single scores even changed places. So compare several seeds before you call a winner.
@@ -512,7 +514,7 @@ figure, axis = plt.subplots(figsize=(7, 2.8))
 for (name, curve), style in zip(curves.items(), ("o:", "^-"), strict=True):
     axis.plot(range(5, 128, 10), curve[:120].view(12, 10).mean(1).tolist() + [curve[120:].mean()],
               style, label=name)  # fmt: skip
-axis.set(xlabel="new frame", ylabel="share of lost pictures")
+axis.set(xlabel="new frame", ylabel="share of lost pictures", ylim=(0, 1))
 axis.legend()
 plt.tight_layout()
 plt.show()

@@ -517,6 +517,8 @@ def main(argv=None):
 # uv run python chapters/ch11_causal/summary.py --config chapters/ch11_causal/configs/smoke.toml
 # ```
 #
+# The quick run trains for only a few steps. So its movie still shows colored noise. That is normal. This run only shows that everything works.
+#
 # Then start the long run with `laptop.toml`.
 #
 # On the reference laptop, the `shape` score was {{result:ch11-laptop.shape}} for the first 16 frames. For the last 16 of 48 frames, it was {{result:ch11-laptop.shape_late}}. The second number tells how well the model lives on its own pictures. Chapter 13 is all about this difference.

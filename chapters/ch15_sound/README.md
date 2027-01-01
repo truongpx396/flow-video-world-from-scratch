@@ -17,7 +17,7 @@ Listen first: here are [three sounds of our world](media/original.wav), and [the
 
 | | |
 |---|---|
-| **Reading time** | about 20 minutes |
+| **Reading time** | about 25 minutes |
 | **You will learn to** | read a waveform and a spectrogram, shrink sound, train a sound model, and measure its pitch |
 | **You need** | the video model (chapter 05) and the frame autoencoder (chapter 07) |
 | **You do not need** | to know music, or the chapters 11 to 14 |
@@ -639,6 +639,8 @@ Try it in a terminal, from the project folder:
 ```bash
 uv run python chapters/ch15_sound/summary.py --config chapters/ch15_sound/configs/smoke.toml
 ```
+
+The quick run trains for only a few steps. So its sounds are nearly silent. That is normal. This run only shows that everything works.
 
 Then start the real run, with the charger plugged in:
 

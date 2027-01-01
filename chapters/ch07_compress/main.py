@@ -575,6 +575,8 @@ def main(argv=None):
 # uv run python chapters/ch07_compress/summary.py --config chapters/ch07_compress/configs/smoke.toml
 # ```
 #
+# The quick run trains for only a few steps. So its movie shows only blurry spots. That is normal. This run only shows that everything works.
+#
 # Then start the real run, with the charger plugged in:
 #
 # ```bash

@@ -532,6 +532,8 @@ def main(argv=None):
 # uv run python chapters/ch04_transformer/summary.py --config chapters/ch04_transformer/configs/smoke.toml
 # ```
 #
+# The quick run trains for only a few steps. So its pictures still show colored noise. That is normal. This run only shows that everything works.
+#
 # Then use `laptop.toml`. Both chapters use the same pictures and the same score, so we can compare the two networks. The table shows the lowest and highest of 3 seeds:
 #
 # | Network | Minutes | Right object |
