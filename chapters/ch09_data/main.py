@@ -630,7 +630,9 @@ def run_chapter(argv):
     with run.meter:
         folder = run.folder / "messy"
         shutil.rmtree(folder, ignore_errors=True)  # a stopped run may have left half of it
-        make_messy_folder(folder, max(40, config.train.steps // 5), length, config.run.seed)
+        count = max(40, config.train.steps // 5)
+        print(f"Making {count} videos with mistakes, then cleaning them ...", flush=True)
+        make_messy_folder(folder, count, length, config.run.seed)
         clean, report = clean_folder(folder, length)
         (run.folder / "report.json").write_text(json.dumps(report, indent=1))
         metrics |= report_facts(report, clean)

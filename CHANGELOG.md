@@ -101,6 +101,15 @@ We went through chapters 00 to 21 on a free Colab machine with 2 processors, 13 
 - **Clearer:** in 11 chapters, the quick run ends in noise, blurry spots, or near silence. The pages now say that this is normal.
 - **Not tried:** anything on an NVIDIA graphics card, the long runs, and the step that connects Google Drive. Kaggle refused a graphics card to our new account.
 
+### First test on an NVIDIA graphics card, 2027-01-01
+
+- **Checked:** on two free Tesla T4 cards at Kaggle, the quick runs of chapters 00 to 21 work, and their pages print what they promise. A stopped long run of chapter 05 continued there. [docs/hardware_notes.md](docs/hardware_notes.md) has the details, and an estimate of the time of each long run.
+- **Checked:** the long run of chapter 18 on two real graphics cards. They reached 82% of a perfect speed-up, in one run.
+- **Fixed:** trial T1 stopped with an error at its first score, on every computer. So the job `quick check` failed too.
+- **Fixed:** if a command of a cloud job breaks, the last lines now say `FAILED`, and name the command.
+- **Changed:** chapter 09 says what it does while it makes its videos. Before, it printed nothing for up to 15 minutes.
+- **Changed:** the cloud notebook explains when Kaggle keeps your results.
+
 ### Long runs on a free cloud GPU, 2027-01-01
 
 - **New:** the cloud notebook has a job for the long run of each chapter from 02 to 21, such as `chapter 05 long`. It copies the run to your storage every 5 minutes. In the next session, the same job goes on from there.
@@ -110,4 +119,4 @@ We went through chapters 00 to 21 on a free Colab machine with 2 processors, 13 
 - **New:** `python -m flowworld` does the same as the command `flowworld`.
 - **Checked:** we stopped the quick run of each chapter from 02 to 20 halfway, without a warning, and then continued it. All scores were the same as without a stop, except for measured times. Chapters 07, 09, and 19 and the capstone also ran through the cloud job. Three of these four were cut off twice, and we deleted the work folder after each session. One score of chapter 07 changed a little there (2.178 instead of 2.183). Its first session ended before the first save of the training, so the training started again with other random numbers.
 - **Checked on a real Google Drive:** we trained chapter 05 on a free Colab machine and deleted the machine in the middle of the training. A new, empty machine brought the run back from Google Drive, and continued at the last save, step 1604. None of our files were in the trash.
-- **Not tried:** the long runs themselves, and an NVIDIA graphics card.
+- **Not tried:** the long runs from start to end.
