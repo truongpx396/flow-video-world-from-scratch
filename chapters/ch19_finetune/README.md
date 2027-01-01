@@ -556,7 +556,8 @@ def run_chapter(argv):
             minutes = 2 * seconds * steps / 60  # half of it for the experiments
             print(f"Expected time: roughly {in_words(minutes)}", flush=True)
             teach(model, config, device, steps, config.train.lr)
-            torch.save(model.state_dict(), run.folder / "first.pt")
+            torch.save(model.state_dict(), run.folder / "first.new")
+            (run.folder / "first.new").replace(run.folder / "first.pt")  # never half a file
         for name in ("first", "lora", "all_weights", "fair_pairs", "random_pairs"):
             if name not in done and run.minutes > 60 * config.run.max_hours:
                 print("Time limit reached. Everything is saved. Continue with --resume")

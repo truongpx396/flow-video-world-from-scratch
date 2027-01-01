@@ -100,13 +100,13 @@ class MemoryMeter:
     """Record the highest memory use while a block of code runs.
 
     On a GPU machine this is GPU memory. On a laptop it is all memory in use, including the
-    system, because the graphics chip and the programs share it.
+    system, because the graphics chip and the programs share it. A block inside another block,
+    or after it, adds to the same measurement.
     """
 
     def __init__(self, device: torch.device, every_seconds: float = 1.0):
         self.device, self.every_seconds, self.peak_gb = device, every_seconds, 0.0
-        self._stop = threading.Event()
-        self._thread = threading.Thread(target=self._watch, daemon=True)
+        self._stop, self._thread, self._blocks = threading.Event(), None, 0
 
     def look(self) -> None:
         """Take one measurement now."""
@@ -121,13 +121,19 @@ class MemoryMeter:
             self.look()
 
     def __enter__(self) -> "MemoryMeter":
-        if self.device.type == "cuda":
-            torch.cuda.reset_peak_memory_stats(self.device)
+        self._blocks += 1
+        if self._blocks == 1:
+            if self.device.type == "cuda":
+                torch.cuda.reset_peak_memory_stats(self.device)
+            self._stop.clear()
+            self._thread = threading.Thread(target=self._watch, daemon=True)
+            self._thread.start()
         self.look()
-        self._thread.start()
         return self
 
     def __exit__(self, *_) -> None:
-        self._stop.set()
-        self._thread.join()
+        self._blocks -= 1
+        if not self._blocks:
+            self._stop.set()
+            self._thread.join()
         self.look()

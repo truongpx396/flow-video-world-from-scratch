@@ -99,11 +99,16 @@ class Run:
         """Training time so far, including the time before a resume."""
         return (self._earlier + self.clock() - self._started) / 60
 
-    def steps(self, model, optimizer) -> Iterator[int]:
-        """Count the training steps. Save regularly, resume, and stop at the time limit."""
-        first = 0
-        if self.resume and (self.folder / "checkpoints" / "last").exists():
-            progress = load_training(self.folder / "checkpoints" / "last", model, optimizer)
+    def steps(self, model, optimizer, part: str = "") -> Iterator[int]:
+        """Count the training steps. Save regularly, resume, and stop at the time limit.
+
+        A run that trains several models, one after the other, gives each `part` its own name.
+        """
+        first, last = 0, self.folder / "checkpoints" / part / "last"
+        if self.resume and not last.exists() and last.with_name("new").exists():
+            os.replace(last.with_name("new"), last)  # it stopped between the two renames of a save
+        if self.resume and last.exists():
+            progress = load_training(last, model, optimizer)
             first, self._earlier = progress["next_step"], progress["seconds"]
             self._trim_log(first)
         self._last_save = self.minutes
@@ -111,16 +116,15 @@ class Run:
             for step in range(first, self.config.train.steps):
                 yield step
                 self.hit_time_limit = self.minutes >= self.config.run.max_hours * 60
-                last = self.hit_time_limit or step + 1 == self.config.train.steps
-                if last or self.minutes - self._last_save >= self.config.log.save_every_minutes:
-                    self._save(model, optimizer, step + 1)
+                end = self.hit_time_limit or step + 1 == self.config.train.steps
+                if end or self.minutes - self._last_save >= self.config.log.save_every_minutes:
+                    self._save(last, model, optimizer, step + 1)
                 if self.hit_time_limit:
                     print(f"Time limit reached after step {step}. Everything is saved.")
                     return
 
-    def _save(self, model, optimizer, next_step: int) -> None:
+    def _save(self, last: Path, model, optimizer, next_step: int) -> None:
         """Write the new checkpoint completely before the old one is replaced."""
-        last = self.folder / "checkpoints" / "last"
         new, old = last.with_name("new"), last.with_name("old")
         for leftover in (new, old):
             shutil.rmtree(leftover, ignore_errors=True)

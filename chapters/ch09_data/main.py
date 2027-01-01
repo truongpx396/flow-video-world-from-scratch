@@ -534,6 +534,7 @@ print("one clip:", list(fit_to_bucket(film, (16, 24, 40)).shape))
 
 # %% tags=["summary"]
 import json
+import shutil
 from collections import Counter
 
 import torch
@@ -571,11 +572,12 @@ def report_facts(report, clips):
     return facts | {"share_with_caption": float(np.mean([bool(text) for text in captions]))}
 
 # %% [markdown]
-# The training loop is the one from chapter 05, without labels.
+# The training loop is the one from chapter 05, without labels. `run.steps` counts the steps and saves the model every few minutes. Each of the two models has its own place for that, so a run that was stopped can go on with `--resume`.
 
 # %% tags=["summary"]
-def train_on(clips, config, device):
-    """Train one video model on a fixed set of clips."""
+def train_on(clips, run, name):
+    """Train one video model on a fixed set of clips. It is saved under its name."""
+    config, device = run.config, run.device
     size, train = config.model, config.train
     torch.manual_seed(config.run.seed)
     model = VideoDiT(
@@ -593,7 +595,7 @@ def train_on(clips, config, device):
         optimizer.step()
         return loss.item()
 
-    for step in range(train.steps):
+    for step in run.steps(model, optimizer, name):
         optimizer.param_groups[0]["lr"] = train.lr * min(
             1, (step + 1) / 100, 5 * (1 - step / train.steps)
         )
@@ -620,20 +622,24 @@ def look_at_new_clips(model, config, device, count=48):
 # %% tags=["summary"]
 def run_chapter(argv):
     """Clean a messy folder. Then train on clean and on messy clips, and compare."""
-    config, device, _ = parse_command(argv)
-    run = Run(config, "ch09", device=device, data="practice-world-1")
+    config, device, resume = parse_command(argv)
+    run = Run(config, "ch09", device=device, resume=resume, data="practice-world-1")
     print(f"Device: {device.type} | seed: {config.run.seed} | folder: {run.folder}")
     print("Expected time: shown before each model | download: none | cost: none", flush=True)
     length, metrics = config.world.frames, {}
     with run.meter:
         folder = run.folder / "messy"
+        shutil.rmtree(folder, ignore_errors=True)  # a stopped run may have left half of it
         make_messy_folder(folder, max(40, config.train.steps // 5), length, config.run.seed)
         clean, report = clean_folder(folder, length)
         (run.folder / "report.json").write_text(json.dumps(report, indent=1))
         metrics |= report_facts(report, clean)
         print(f"{len(clean)} clean clips. The reasons are in {run.folder / 'report.json'}")
         for name, clips in (("clean", clean), ("messy", careless_clips(folder, length))):
-            model = train_on(clips, config, device)
+            model = train_on(clips, run, name)
+            if run.hit_time_limit:
+                print("Continue with --resume and a higher run.max_hours")
+                return
             made, scores = look_at_new_clips(model, config, device)
             metrics |= {f"{name}_{key}": value for key, value in scores.items()}
             save_gif(run.samples / f"{name}.gif", grid(made[:12], columns=6))
@@ -655,7 +661,7 @@ def main(argv=None):
 #
 # The quick run trains for only a few steps. So its movies still show colored noise. That is normal. This run only shows that everything works.
 #
-# Then do the real run with `laptop.toml`. Open `report.json` in the run folder, and read a few lines.
+# Then do the real run with `laptop.toml`. If you must stop it, add `--resume` to the same command later. Open `report.json` in the run folder, and read a few lines.
 #
 # On the reference laptop, the share of new clips with a jump was {{result:ch09-laptop.clean_share_with_jump}} after training on clean clips, and {{result:ch09-laptop.messy_share_with_jump}} after training on messy clips.
 #
