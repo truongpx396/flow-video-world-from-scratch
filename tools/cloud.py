@@ -18,7 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SESSION_MINUTES = 480  # pause before the service stops the session
 COPY_EVERY = 20  # minutes between copies to the storage
-SMALL = (".json", ".jsonl", ".txt", ".npy", ".npz", ".gif", ".png", ".mp4", ".wav")  # what `pack` takes
+# What `pack` takes: everything but the large models.
+SMALL = set(".json .jsonl .txt .npy .npz .gif .png .mp4 .wav".split())
 CHECK_GPU = (
     "import numpy, PIL, flowworld.world, torch; x = torch.ones(64, 64, device='cuda'); "
     "assert (x @ x)[0, 0].item() == 64; print(torch.__version__, torch.cuda.get_device_name())"
