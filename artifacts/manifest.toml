@@ -12,3 +12,13 @@
 # urls = ["https://..."]
 #
 # A `[[data]]` entry has the same fields, but `card` instead of `result`.
+
+# Files that are already in the repository, so nobody downloads them.
+[[bundled]]
+id = "ch00/first-clip"
+file = "flowworld/assets/first_clip/model.safetensors"
+made_by = "ch05"
+note = "A short run of chapter 05 with seed 0: 12,000 of the 120,000 steps of laptop.toml. Saved with 16 bits. The full run will replace it."
+license = "Apache-2.0"
+bytes = 8177200
+sha256 = "abb0ffafc16bab79051dbc5061899e210d5284d4ebf2275c3a74b8430b4ebec7"
