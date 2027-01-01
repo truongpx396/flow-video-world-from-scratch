@@ -10,10 +10,10 @@ python chapters/ch05_video/summary.py --config chapters/ch05_video/configs/lapto
 
 | Command | Purpose | Slice |
 |---|---|---|
-| `flowworld doctor` | Check the machine, suggest a track, and say plainly what will not run here | 1 |
-| `flowworld clip` | Generate the first clip with the model bundled in the repository. Works offline | 1 |
-| `flowworld world [--features LIST]` | Save and describe a Practice World clip. Without a list, one bouncing object. New features arrive with later slices | 1 |
-| `flowworld score RUN_OR_CLIP` | Print scores next to the expected range | 1 |
+| `flowworld doctor [--device NAME]` | Check the machine, suggest a track, and say plainly what will not run here. Exit code 3 means that a small test calculation gave a wrong answer | 1 |
+| `flowworld clip [COLOR SHAPE] [--steps N] [--seed N] [--device NAME] [--no-open]` | Generate the first clip with the model bundled in the repository, save it in `runs/clips/`, and open it. Works offline, and uses the processor unless told otherwise | 1 |
+| `flowworld world [--features LIST] [--seed N] [--no-open]` | Save and describe a Practice World clip. Without a list, one bouncing object. With `sound`, it is a movie (MP4), otherwise a GIF | 1 |
+| `flowworld score RUN_OR_CLIP` | Print scores next to the expected range. A run is compared with our result for exactly the same settings, or it says "not yet measured". A clip is a GIF with one object, and is compared with real clips | 1 |
 | `flowworld fetch ID` | Download a checkpoint and verify its checksum | 2 |
 | `flowworld ledger [--config {laptop,smoke}] [--resume] [--save]` | Measure each efficiency technique on this machine. `--save` is for authors and writes to `results/` | 2 |
 | `flowworld play [CHECKPOINT] [--host HOST] [--port N] [--fps N] [--no-browser]` | Open the live world in a browser ([live-demo.md](./live-demo.md)). `CHECKPOINT` is a run folder or a file. Without it, the real Practice World opens | 3 |

@@ -74,12 +74,16 @@ All notable changes to the course and its library are listed here. The newest ar
 - The plan of the pro tier, and a score that reads the buttons back from videos of a recorded game. Both are **not released**: `--tier pro` still only says that it is coming.
 - The network for the score `fvd` of the pro tier is chosen: I3D, with an Apache-2.0 license. Its use is not built yet.
 - A test that the handbook has all ten patterns and all six decision guides of the spec.
+- Chapter 00 (setup and your first generated clip), as a draft. It is not measured yet.
+- `uv run flowworld clip`: makes a clip with a small model that comes with the course, without internet. The model comes from a short run of chapter 05, with a tenth of the planned training steps, so some objects still jump or fade. The full run will replace it.
+- `uv run flowworld doctor`: looks at the computer, suggests a track, and says what will not run there.
+- `uv run flowworld world` saves a clip of the Practice World with all its facts. `uv run flowworld score` shows the scores of a run or a clip, next to what we expect.
 
 ### Quickstart check, 2026-12-31
 
 We went through the 19 checks of the quickstart guide, mostly on a clean copy of the project, on an Apple M4 Pro. These are the differences:
 
-- **Checks 1 and 2 fail.** The commands `flowworld doctor` and `flowworld clip` do not exist yet. They come with chapter 00, which waits for the first trained video model.
+- **Checks 1 and 2 failed on that day.** The commands `flowworld doctor` and `flowworld clip` did not exist yet. Since 2027-01-01 they do, and both work on a clean copy without internet. The 30 minutes from clone to clip are not measured, because our packages were already downloaded.
 - **Checks 3, 4, 10, 17, 18, and 19 pass.** For the pro tier and appendix G, the right answer is still "coming".
 - **Check 14 passes** in the automatic checks on Linux, macOS, and Windows. We did not repeat it by hand.
 - **Check 12 passes in part.** The demo reacts to keys with 10 frames per second. But this was the real Practice World, not a trained model.

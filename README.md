@@ -113,9 +113,12 @@ You need [uv](https://docs.astral.sh/uv/) and `git`.
 git clone https://github.com/truongpx396/flow-video-world-from-scratch.git
 cd flow-video-world-from-scratch
 uv sync
-uv run flowworld --version
+uv run flowworld doctor
+uv run flowworld clip
 uv run flowworld play
 ```
+
+`doctor` looks at your computer and suggests a track. `clip` makes a short clip with a small model that comes with the course. It had only a short training, so some of its objects still jump or fade.
 
 The last command opens a small world in your browser. Steer the white ball with the arrow keys, and turn on your speakers. This one is the real Practice World, the model answer for all world models of this course. Later, you play in a world that your own model draws.
 

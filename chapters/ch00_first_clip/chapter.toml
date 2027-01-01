@@ -1,0 +1,26 @@
+id = "ch00"
+slug = "first_clip"
+title = "Setup and your first generated clip"
+part = "0"
+slice = 1
+status = "draft"
+goals = [
+    "Install the course",
+    "Choose a track that fits your computer",
+    "Make a clip with a finished model",
+    "Explain how noise becomes a clip",
+    "Spot a clip that was made with too few steps",
+]
+ideas = ["model", "noise", "sampling", "label", "seed"]
+needs = []
+tracks = { laptop = "required", single_gpu = "required", scale_up = "required", practitioner = "required" }
+exports = []
+starts_from = []
+real_model_links = ["https://github.com/Wan-Video/Wan2.2/blob/main/generate.py"]
+references = ["1. The short version", "2. What the field really looks like", "3. Suggested learning path"]
+last_checked = 2027-01-01
+
+[[runs]]
+config = "smoke.toml"
+hardware = "any laptop"
+result = "ch00-smoke"

@@ -1,0 +1,7 @@
+# Twelve clips from the finished model. Nothing is trained here.
+[run]
+seed = 0                   # the noise that the clips start from
+
+[flow]
+steps = 10                 # steps from noise to clip
+guidance = 1.5             # how strongly to follow the label

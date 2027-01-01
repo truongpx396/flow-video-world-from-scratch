@@ -3,9 +3,13 @@
 import argparse
 from importlib.metadata import version
 
-from flowworld.cli import capstone, fetch, ledger, plan, play
+from flowworld.cli import capstone, clip, doctor, fetch, ledger, plan, play, score, world
 
 COMMANDS = {
+    "doctor": (doctor.main, "look at this computer, and suggest a track"),
+    "clip": (clip.main, "make your first clip with a small finished model"),
+    "world": (world.main, "save a clip of the Practice World, with all its facts"),
+    "score": (score.main, "score a run or a clip"),
     "capstone": (capstone.main, "build a playable world with sound, from zero"),
     "fetch": (fetch.main, "download a published file, and check that it is the right one"),
     "ledger": (ledger.main, "measure each efficiency technique on this computer"),

@@ -1,0 +1,8 @@
+[[failures]]
+id = "ch00-one-step"
+title = "One step instead of many"
+bug = "draw_clips(model, [\"red ball\"], steps=1)"
+looks_like = { text = "A dark, soft cloud in the right color, without an edge", preview = "media/one_step.png" }
+loss_looks = "normal"
+caught_by = "test_one_step_is_not_enough, and a `shape` score near 0"
+fix = "Take more steps from noise to clip. Or train the model for few steps, as in chapter 14."

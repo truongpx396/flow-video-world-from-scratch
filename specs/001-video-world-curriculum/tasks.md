@@ -141,7 +141,7 @@ Trial code stays in `trials/` and never moves into chapters unchanged. Run these
 - [X] T055 [US1] Build `chapters/ch05_video/main.py` and `configs/`: space-time patches, three-axis positions, and full against split attention. Export `flowworld/models/rope.py` and `flowworld/models/video_dit.py` (FR-036)
 - [X] T056 [US1] Write the remaining parts of `chapters/ch05_video/`, milestone 1 (FR-006). Planned bug: remove the positions in time
 - [ ] T057 [US1] Run `chapters/ch05_video/configs/laptop.toml` with 3 seeds, up to 10 hours each. Save `results/ch05-laptop.json` and the model, and set the chapter to `ready` (FR-028)
-- [ ] T058 [US1] Bundle a small copy of the chapter 05 model in `flowworld/assets/first_clip/`, and list it in `artifacts/manifest.toml` with its result, license, and checksum. Chapter 06 starts from it (FR-007). Depends on T057
+- [ ] T058 [US1] Bundle a small copy of the chapter 05 model in `flowworld/assets/first_clip/`, and list it in `artifacts/manifest.toml` with its result, license, and checksum. Chapter 06 starts from it (FR-007). Depends on T057. (A model from a short run, with 12,000 of the 120,000 steps, is bundled and listed for now, so that chapter 00 works. Open: replace it with the model of T057, and add its result)
 - [X] T059 [P] [US1] Write failing tests in `chapters/ch06_measure/tests/`: the feature distance is zero for equal sets, the small feature network memorizes one batch, and each broken model is caught by its planned score
 - [X] T060 [US1] Build `chapters/ch06_measure/main.py` and `configs/`: known-answer scores, the standard video score and its weaknesses, using a small feature network trained in the chapter (research.md D18), side-by-side comparison, and honest ranges. Export `flowworld/train/evaluate.py` (FR-045)
 - [X] T061 [US1] Write the remaining parts of `chapters/ch06_measure/` with at least four small broken models, including one that is frozen, and their entries in `failures.toml` (FR-012)
@@ -149,9 +149,9 @@ Trial code stays in `trials/` and never moves into chapters unchanged. Run these
 
 ### Commands and chapter 00
 
-- [ ] T063 [P] [US1] Write failing tests in `tests/cli/test_slice1.py` for `doctor`, `clip`, `world`, and `score`, including `clip` with the network blocked
-- [ ] T064 [US1] Implement those four commands in `flowworld/cli/main.py`, `flowworld/cli/doctor.py`, `flowworld/cli/clip.py`, `flowworld/cli/world.py`, and `flowworld/cli/score.py` until T063 passes
-- [ ] T065 [US1] Build and write `chapters/ch00_first_clip/` with its smoke test: setup, choosing a track, and a first clip. Planned bug: one sampling step instead of many. Time it from a clean copy, save `results/ch00-smoke.json`, and set the chapter to `ready`
+- [X] T063 [P] [US1] Write failing tests in `tests/cli/test_slice1.py` for `doctor`, `clip`, `world`, and `score`, including `clip` with the network blocked
+- [X] T064 [US1] Implement those four commands in `flowworld/cli/main.py`, `flowworld/cli/doctor.py`, `flowworld/cli/clip.py`, `flowworld/cli/world.py`, and `flowworld/cli/score.py` until T063 passes
+- [ ] T065 [US1] Build and write `chapters/ch00_first_clip/` with its smoke test: setup, choosing a track, and a first clip. Planned bug: one sampling step instead of many. Time it from a clean copy, save `results/ch00-smoke.json`, and set the chapter to `ready`. (The chapter, its tests, and its planned bug are written. Open: the measured time, and `ready`)
 
 ### Appendices, website, and release
 
@@ -166,7 +166,7 @@ Trial code stays in `trials/` and never moves into chapters unchanged. Run these
 - [ ] T074 [US1] Configure the website in `zensical.toml` and `.github/workflows/site.yml`, and check that sound, video, and text descriptions work.
 - [ ] T075 [US1] OWNER: turn on GitHub Pages for `.github/workflows/site.yml`, and confirm that the public address in `README.md` opens
 - [X] T076 [US1] Add `.github/workflows/weekly.yml`: all smoke runs on three systems, external links, and chapters not checked for 6 months (FR-055, SC-013, SC-014)
-- [ ] T077 [US1] Write `notebooks/cloud_start.ipynb`: install the course on a free cloud notebook, run a chosen chapter or the GPU tests, and save the outputs before the session ends. Link it from `chapters/ch00_first_clip/main.py` for learners without graphics acceleration
+- [ ] T077 [US1] Write `notebooks/cloud_start.ipynb`: install the course on a free cloud notebook, run a chosen chapter or the GPU tests, and save the outputs before the session ends. Link it from `chapters/ch00_first_clip/main.py` for learners without graphics acceleration. (Chapter 00 links to it. Open: a job for each chapter, not only for chapter 02)
 - [ ] T078 [US1] OWNER: run `notebooks/cloud_start.ipynb` on a free cloud NVIDIA GPU for the slice 1 chapters: tests marked `gpu`, and smoke runs. Record the GPU name, date, and any failure in `docs/hardware_notes.md`, then fix or document each difference. If no free GPU is available, say so in `CHANGELOG.md`
 - [ ] T079 [US1] OWNER: review slice 1 against the constitution, including SC-010 to SC-014 and no tool built early (FR-059). Release slice 1 after quickstart.md checks 1 to 7 pass. Then set chapters 00 to 06 and appendices A, B, D, and F to `released` in `chapters/*/chapter.toml` and `appendices/*/chapter.toml`, and update `CHANGELOG.md` and `README.md`
 

@@ -4,6 +4,17 @@
 
 Does your result look wrong? Find the picture that looks most like it. Every bug here was made on purpose in a chapter.
 
+## One step instead of many
+
+![A dark, soft cloud in the right color, without an edge](../chapters/ch00_first_clip/media/one_step.png)
+
+- **Looks like:** A dark, soft cloud in the right color, without an edge
+- **Loss:** normal
+- **The bug:** `draw_clips(model, ["red ball"], steps=1)`
+- **Caught by:** test_one_step_is_not_enough, and a `shape` score near 0
+- **Fix:** Take more steps from noise to clip. Or train the model for few steps, as in chapter 14.
+- **Chapter:** 00
+
 ## The learning rate is far too high
 
 ![The whole picture has a single flat color instead of a face](../chapters/ch01_just_enough/media/too_fast.png)

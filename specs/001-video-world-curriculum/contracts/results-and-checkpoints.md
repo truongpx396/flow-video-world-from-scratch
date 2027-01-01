@@ -40,5 +40,6 @@ urls = ["https://huggingface.co/…"]
 
 - Weights use `safetensors` only, because it cannot run code when loaded.
 - The chapter 00 model is bundled in the repository so the first clip needs no download. All other checkpoints are downloaded.
+- A bundled file has a `[[bundled]]` entry with `id`, `file`, `made_by`, `note`, `license`, `bytes`, and `sha256`. A test compares the entry with the file. `flowworld fetch` does not list it. Until the chapter 05 laptop run is measured, `note` says which shorter run made the model, and `result` is missing.
 - A checkpoint named in any settings file must exist in the manifest.
 - A download with the wrong checksum is deleted and reported.
