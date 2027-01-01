@@ -13,11 +13,15 @@ import sys
 import threading
 import time
 import zipfile
+from contextlib import contextmanager
 from pathlib import Path
+
+from tools.long_runs import bring_back, copy_new, keep_run
 
 ROOT = Path(__file__).resolve().parents[1]
 SESSION_MINUTES = 480  # pause before the service stops the session
-COPY_EVERY = 20  # minutes between copies to the storage
+COPY_EVERY = 20  # minutes between copies of the trials to the storage
+COPY_LONG_EVERY = 5  # the same for the long runs of the chapters. They save as often
 # What `pack` takes: everything but the large models.
 SMALL = set(".json .jsonl .txt .npy .npz .gif .png .mp4 .wav".split())
 CHECK_GPU = (
@@ -58,6 +62,13 @@ JOBS = {
         for name, path in CHAPTERS.items()
     },
 }
+# The long runs: the name of the run folder, and the command.
+LONG = {
+    f"{name} long": (path.name[:4], f"{path}/summary.py --config {path}/configs/laptop.toml")
+    for name, path in CHAPTERS.items()
+    if (path / "configs" / "laptop.toml").exists()
+}
+LONG["chapter 21 long"] = "capstone-laptop", "-m flowworld capstone --tier laptop"
 
 
 def service():
@@ -80,21 +91,26 @@ def storage(where=None):
     return folders[where]
 
 
-def copy_new(source, target):
-    """Copy files that are new or changed. A stopped copy never leaves half a file."""
-    for path in sorted(source.rglob("*")):
-        if not path.is_file() or path.suffix == ".tmp":
-            continue
-        other = target / path.relative_to(source)
-        facts = path.stat()
-        if other.exists():
-            old = other.stat()
-            if old.st_size == facts.st_size and old.st_mtime >= facts.st_mtime - 2:
-                continue
-        other.parent.mkdir(parents=True, exist_ok=True)
-        temporary = other.with_name(other.name + ".tmp")
-        shutil.copy2(path, temporary)
-        os.replace(temporary, other)
+@contextmanager
+def copying(copy, minutes):
+    """Call `copy` every few minutes, and once more at the end, also after an error or Stop."""
+    stop = threading.Event()
+
+    def keep_copying():
+        while not stop.wait(minutes * 60):
+            try:
+                copy()
+            except OSError as error:  # the training must go on, and the next copy may work
+                print(f"Could not copy the results: {error}", flush=True)
+
+    copier = threading.Thread(target=keep_copying, daemon=True)
+    copier.start()
+    try:
+        yield
+    finally:
+        stop.set()
+        copier.join()
+        copy()
 
 
 def summaries(folder):
@@ -166,8 +182,10 @@ def split(command):
 
 def run(job, session_minutes=SESSION_MINUTES, python=None, store=None, inputs="/kaggle/input"):
     """Run one job, copying its results to the storage. Returns True when it is finished."""
+    if job in LONG:
+        return run_long(job, session_minutes, python, store, inputs)
     if job not in JOBS:
-        raise SystemExit(f"Unknown job {job!r}. Choose one of: {', '.join(JOBS)}")
+        raise SystemExit(f"Unknown job {job!r}. Choose one of: {', '.join([*JOBS, *LONG])}")
     start = time.monotonic()
     python = python or find_python(CHECK_ANY if job in CHAPTERS else None)
     group = "quick-check" if job == "quick check" else "chapters" if job in CHAPTERS else "trials"
@@ -177,23 +195,8 @@ def run(job, session_minutes=SESSION_MINUTES, python=None, store=None, inputs="/
         shutil.rmtree(runs, ignore_errors=True)
     elif group == "trials":
         restore([store, *Path(inputs).rglob("flow-video-world/trials")], runs)
-    logs = runs / "logs"
-    logs.mkdir(parents=True, exist_ok=True)
-    log = logs / f"{time.strftime('%Y%m%d-%H%M%S')}-{job.replace(' ', '-')}.txt"
-
-    stop = threading.Event()
-
-    def keep_copying():
-        while not stop.wait(COPY_EVERY * 60):
-            try:
-                copy_new(runs, store)
-            except OSError as error:  # the training must go on, and the next copy may work
-                print(f"Could not copy the results: {error}", flush=True)
-
-    copier = threading.Thread(target=keep_copying, daemon=True)
-    copier.start()
-    finished = True
-    try:
+    log, finished = new_log(runs / "logs", job), True
+    with copying(lambda: copy_new(runs, store), COPY_EVERY):
         for command in JOBS[job]:
             words = split(command)
             if words[0].startswith("trials/"):
@@ -208,24 +211,67 @@ def run(job, session_minutes=SESSION_MINUTES, python=None, store=None, inputs="/
         if job in CHAPTERS:
             for folder in (ROOT / "runs").glob(f"ch{job[-2:]}*"):
                 copy_new(folder, runs / folder.name)
-    finally:  # also after an error, or when the learner presses Stop
-        stop.set()
-        copier.join()
-        copy_new(runs, store)
     paused = [f["name"] for _, f in summaries(runs) if not f.get("finished")]
     finished = finished and not paused
     print("\nFINISHED" if finished else "\nNOT FINISHED. Run the same job again to continue it.")
     return finished
 
 
-def stream(command, log, env):
+def new_log(folder, job):
+    """A new file for everything that a job prints."""
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder / f"{time.strftime('%Y%m%d-%H%M%S')}-{job.replace(' ', '-')}.txt"
+
+
+def is_finished(run):
+    """A chapter ends with result.json, and the capstone with its report card."""
+    return any((run / name).exists() for name in ("result.json", "report-card.md"))
+
+
+def run_long(job, session_minutes, python=None, store=None, inputs="/kaggle/input"):
+    """Start or continue the long run of a chapter. Returns True when it is finished."""
+    start = time.monotonic()
+    name, command = LONG[job]
+    store = Path(store or storage()) / "long"
+    work = ROOT / "runs" / "cloud-work" / "long"  # apart from the quick runs
+    run, known = work / "runs" / name, {}
+    if bring_back([store / name, *Path(inputs).rglob(f"flow-video-world/long/{name}")], run):
+        print(f"Brought back {name} from an earlier session")
+    if is_finished(run):
+        keep_run(run, store / name, known)
+        print(f"\n{name} is already FINISHED. To train it again, first rename {store / name}")
+        return True
+    python = python or find_python()
+    words = [*split(command), *(["--resume"] if run.exists() else [])]
+    log = new_log(work / "logs", job)
+
+    def copy():
+        keep_run(run, store / name, known)
+        copy_new(work / "logs", store / "logs")
+
+    with copying(copy, COPY_LONG_EVERY):
+        left = session_minutes - (time.monotonic() - start) / 60
+        stream([python, *words], log, environment(), work, left)
+    if is_finished(run):
+        print("\nFINISHED")
+        return True
+    print("\nNOT FINISHED. Run the same job again to continue it, also on another day.")
+    return False
+
+
+def stream(command, log, env, folder=None, minutes=None):
     """Run a command, and show and save what it prints. True when it ended without an error."""
     print("\n$ python " + " ".join(command[1:]), flush=True)
     options = {"stdout": subprocess.PIPE, "stderr": subprocess.STDOUT, "text": True}
     with (
         open(log, "a", encoding="utf-8") as file,
-        subprocess.Popen(command, cwd=ROOT, env=env, encoding="utf-8", **options) as process,
+        subprocess.Popen(
+            command, cwd=folder or ROOT, env=env, encoding="utf-8", **options
+        ) as process,
     ):
+        alarm = threading.Timer(60 * minutes if minutes else 1e6, process.terminate)
+        alarm.daemon = True
+        alarm.start()
         file.write("$ python " + " ".join(command[1:]) + "\n")
         try:
             for line in process.stdout:
@@ -235,7 +281,12 @@ def stream(command, log, env):
         except BaseException:
             process.terminate()
             raise
-    if process.returncode:
+        finally:
+            over = alarm.finished.is_set()
+            alarm.cancel()
+    if over:
+        print("The time of this session is over. The run goes on from its last save.")
+    elif process.returncode:
         print(f"This command stopped with an error (code {process.returncode}).")
     return process.returncode == 0
 
@@ -249,6 +300,19 @@ def table(store=None):
         print(f"{folder.parent.name}/{folder.name}: {state}")
         print(f"   {facts['minutes']} minutes, {facts.get('step')} steps, {speed}")
         print(f"   {facts['scores']}")
+    for group in ("chapters", "long"):
+        for path in sorted((Path(store or storage()) / group).glob("*/result.json")):
+            facts = json.loads(path.read_text("utf-8"))
+            print(f"{group}/{path.parent.name}: {facts['minutes']} minutes on {facts['device']}")
+            print("  ", {name: round(x, 3) for name, x in facts["metrics"].items()})
+
+
+def pictures(store=None):
+    """The moving pictures of the chapters, without those from the middle of a training."""
+    for group in ("chapters", "long"):
+        for path in sorted((Path(store or storage()) / group).rglob("*.gif")):
+            if not path.name.startswith("step_"):
+                yield path
 
 
 def pack(store=None):

@@ -229,6 +229,7 @@ def bucket_batches(shapes, buckets, batch, seed=0):
 
 
 import json
+import shutil
 from collections import Counter
 
 import torch
@@ -266,8 +267,9 @@ def report_facts(report, clips):
     return facts | {"share_with_caption": float(np.mean([bool(text) for text in captions]))}
 
 
-def train_on(clips, config, device):
-    """Train one video model on a fixed set of clips."""
+def train_on(clips, run, name):
+    """Train one video model on a fixed set of clips. It is saved under its name."""
+    config, device = run.config, run.device
     size, train = config.model, config.train
     torch.manual_seed(config.run.seed)
     model = VideoDiT(
@@ -285,7 +287,7 @@ def train_on(clips, config, device):
         optimizer.step()
         return loss.item()
 
-    for step in range(train.steps):
+    for step in run.steps(model, optimizer, name):
         optimizer.param_groups[0]["lr"] = train.lr * min(
             1, (step + 1) / 100, 5 * (1 - step / train.steps)
         )
@@ -309,20 +311,24 @@ def look_at_new_clips(model, config, device, count=48):
 
 def run_chapter(argv):
     """Clean a messy folder. Then train on clean and on messy clips, and compare."""
-    config, device, _ = parse_command(argv)
-    run = Run(config, "ch09", device=device, data="practice-world-1")
+    config, device, resume = parse_command(argv)
+    run = Run(config, "ch09", device=device, resume=resume, data="practice-world-1")
     print(f"Device: {device.type} | seed: {config.run.seed} | folder: {run.folder}")
     print("Expected time: shown before each model | download: none | cost: none", flush=True)
     length, metrics = config.world.frames, {}
     with run.meter:
         folder = run.folder / "messy"
+        shutil.rmtree(folder, ignore_errors=True)  # a stopped run may have left half of it
         make_messy_folder(folder, max(40, config.train.steps // 5), length, config.run.seed)
         clean, report = clean_folder(folder, length)
         (run.folder / "report.json").write_text(json.dumps(report, indent=1))
         metrics |= report_facts(report, clean)
         print(f"{len(clean)} clean clips. The reasons are in {run.folder / 'report.json'}")
         for name, clips in (("clean", clean), ("messy", careless_clips(folder, length))):
-            model = train_on(clips, config, device)
+            model = train_on(clips, run, name)
+            if run.hit_time_limit:
+                print("Continue with --resume and a higher run.max_hours")
+                return
             made, scores = look_at_new_clips(model, config, device)
             metrics |= {f"{name}_{key}": value for key, value in scores.items()}
             save_gif(run.samples / f"{name}.gif", grid(made[:12], columns=6))

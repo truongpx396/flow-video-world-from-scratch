@@ -121,3 +121,36 @@ def test_command_line_is_shared_by_every_run(tmp_path):
     argv = ["--config", str(path), "--device", "cpu", "--resume", "train.steps=9"]
     config, device, resume = parse_command(argv)
     assert (config.train.steps, device.type, resume) == (9, "cpu", True)
+
+
+def test_two_models_in_one_run_resume_each_from_its_own_save(config, tmp_path):
+    def both(run, stop_after=None):
+        weights = []
+        for part in ("one", "two"):
+            torch.manual_seed(1)
+            model = torch.nn.Linear(2, 1)
+            optimizer = torch.optim.AdamW(model.parameters(), lr=0.1)
+            with run.meter:  # a block inside a block
+                for step in run.steps(model, optimizer, part):
+                    loss = (model(torch.randn(4, 2)) ** 2).mean()
+                    optimizer.zero_grad()
+                    loss.backward()
+                    optimizer.step()
+                    if (part, step) == stop_after:
+                        return None
+            weights += [p.detach().clone() for p in model.parameters()]
+        return weights
+
+    expected = both(Run(config, "whole", root=tmp_path, device="cpu"))
+    assert both(Run(config, "halves", root=tmp_path, device="cpu"), ("two", 3)) is None
+    actual = both(Run(config, "halves", root=tmp_path, device="cpu", resume=True))
+    assert all(torch.equal(a, b) for a, b in zip(actual, expected, strict=True))
+
+
+def test_a_stop_between_the_two_renames_of_a_save_loses_nothing(config, tmp_path):
+    train(Run(config, "demo", root=tmp_path, device="cpu"), stop_after=3)
+    saves = tmp_path / "demo" / "checkpoints"
+    (saves / "last").rename(saves / "new")
+    run = Run(config, "demo", root=tmp_path, device="cpu", resume=True)
+    train(run)
+    assert list(losses(run)) == list(range(6)) and not (saves / "new").exists()
