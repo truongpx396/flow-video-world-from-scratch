@@ -109,4 +109,5 @@ We went through chapters 00 to 21 on a free Colab machine with 2 processors, 13 
 - **Fixed:** a run could start from zero again, or not start at all, if the computer stopped in the middle of a save.
 - **New:** `python -m flowworld` does the same as the command `flowworld`.
 - **Checked:** we stopped the quick run of each chapter from 02 to 20 halfway, without a warning, and then continued it. All scores were the same as without a stop, except for measured times. Chapters 07, 09, and 19 and the capstone also ran through the cloud job. Three of these four were cut off twice, and we deleted the work folder after each session. One score of chapter 07 changed a little there (2.178 instead of 2.183). Its first session ended before the first save of the training, so the training started again with other random numbers.
-- **Not tried:** the long runs themselves, an NVIDIA graphics card, and a real Google Drive. A normal folder took its place.
+- **Checked on a real Google Drive:** we trained chapter 05 on a free Colab machine and deleted the machine in the middle of the training. A new, empty machine brought the run back from Google Drive, and continued at the last save, step 1604. None of our files were in the trash.
+- **Not tried:** the long runs themselves, and an NVIDIA graphics card.
