@@ -3,7 +3,6 @@
 import argparse
 import sys
 from pathlib import Path
-from types import SimpleNamespace
 
 import numpy as np
 import torch
@@ -24,7 +23,7 @@ from flowworld.core.device import MemoryMeter, pick_device  # noqa: E402
 from flowworld.world.clip import make_clip  # noqa: E402
 from flowworld.world.colors import COLORS  # noqa: E402
 from flowworld.world.render import SHAPES  # noqa: E402
-from flowworld.world.scores import score  # noqa: E402
+from flowworld.world.scores import score_asked  # noqa: E402
 
 LABELS = len(SHAPES) * len(COLORS)
 BAR = {"shape": 0.9, "steady": 0.9, "motion": 0.9}
@@ -64,12 +63,7 @@ def sample(model, label, steps=20, guidance=1.5, seed=0):
 
 def grade(frames, label):
     """Average scores against the object that was asked for."""
-    rows = []
-    for clip, wanted in zip(frames, label.tolist(), strict=True):
-        thing = {"shape": SHAPES[wanted // 4], "color": list(COLORS)[wanted % 4]}
-        average_speed = np.array([[[1.75, 0.0]]])
-        rows.append(score(clip, SimpleNamespace(objects=[thing], velocities=average_speed)))
-    return {k: round(float(np.mean([r[k] for r in rows])), 3) for k in rows[0]}
+    return {name: round(value, 3) for name, value in score_asked(frames, label.cpu()).items()}
 
 
 def main():

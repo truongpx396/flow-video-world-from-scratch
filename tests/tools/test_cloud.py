@@ -63,9 +63,13 @@ def test_kaggle_continues_from_an_earlier_output(root):
     assert session(root, "input")
 
 
-def test_a_failed_command_is_not_called_finished(root):
-    (root / "trials" / "demo.py").write_text("raise SystemExit(3)")
+def test_a_failed_command_is_named_at_the_end(root, capsys):
+    """The commands after it still run, so its own error is far above the last line."""
+    (root / "trials" / "broken.py").write_text("raise SystemExit(3)")
+    cloud.JOBS["demo"].insert(0, "trials/broken.py")
     assert not session(root)
+    end = capsys.readouterr().out.split("FAILED")[1]
+    assert "trials/broken.py" in end and "trials/demo.py" not in end
 
 
 def test_results_are_saved_when_the_job_is_stopped(root, monkeypatch):

@@ -59,7 +59,7 @@ def scores(root):
 
 def test_a_long_run_continues_on_a_new_machine(root, capsys):
     assert not session(root)
-    assert "NOT FINISHED" in capsys.readouterr().out
+    assert "FAILED" in capsys.readouterr().out
     shutil.rmtree(root / "runs")
     assert session(root)
     assert scores(root) == {"first": 3.0, "last": 5.0}  # step 3 was not saved, so it runs again
@@ -103,7 +103,8 @@ def test_kaggle_takes_the_newest_of_its_inputs(root):
 def test_the_job_pauses_when_the_session_is_over(root, capsys):
     (root / "chapter.py").write_text("import time\nprint('start', flush=True)\ntime.sleep(60)\n")
     assert not session(root, session_minutes=0.05)
-    assert "session is over" in capsys.readouterr().out
+    shown = capsys.readouterr().out
+    assert "session is over" in shown and "FAILED" not in shown
 
 
 def checkpoint(run, number):
