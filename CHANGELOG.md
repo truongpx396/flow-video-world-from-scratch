@@ -103,6 +103,10 @@ We went through chapters 00 to 21 on a free Colab machine with 2 processors, 13 
 - **Clearer:** in 11 chapters, the quick run ends in noise, blurry spots, or near silence. The pages now say that this is normal.
 - **Not tried:** anything on an NVIDIA graphics card, the long runs, and the step that connects Google Drive. Kaggle refused a graphics card to our new account.
 
+### How much time does the course take? 2027-01-02
+
+- **New:** the page [Time plan](docs/time_plan.md) shows your own time and the time of a free T4 card for each chapter. The front page has a short version for each part. Your own time is a guess until learners tell us theirs. A tool builds both from the chapters and the results, so a measured time replaces its estimate by itself.
+
 ### First long runs on a graphics card, 2027-01-01
 
 - **Measured:** the long runs of chapters 02, 03, 04, 06, 07, 15, 17, 18, 19, and 20, with 3 seeds each, on free Tesla T4 cards at Kaggle. The results are in `results/` and on the page [Expected results](docs/targets.md). The chapters stay drafts, because they promise numbers of a laptop.
