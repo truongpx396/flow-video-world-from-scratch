@@ -6,7 +6,7 @@ import time
 
 from flowworld.core.results import check_result
 from tools import measure_cloud
-from tools.measure_cloud import Job, collect, keep, make_jobs, work_through
+from tools.measure_cloud import Job, collect, keep, make_jobs, train, work_through
 
 
 def job(name, minutes):
@@ -49,8 +49,17 @@ def test_the_long_trials_are_known_and_need_no_three_seeds(tmp_path):
     names = list(measure_cloud.LONG_TRIALS)
     for name, one in zip(names, make_jobs(names, "laptop", [0, 1, 2], tmp_path), strict=True):
         assert one.chapter == name and one.minutes > 200
-        assert (measure_cloud.ROOT / one.command[0]).exists()
+        assert all((measure_cloud.ROOT / command[0]).exists() for command in one.commands)
     assert collect(names, "laptop", [0, 1, 2], tmp_path, "t4") == []
+
+
+def test_a_trial_stops_at_the_first_command_that_fails(tmp_path, capsys):
+    good, bad = ["-c", "print('made it')"], ["-c", "raise SystemExit(3)"]
+    later = ["-c", "print('too late')"]
+    one = Job("t10", 0, [good, bad, later], 1)
+    train(one, "all", tmp_path / "out", tmp_path / "work", time.monotonic() + 60)
+    printed = capsys.readouterr().out
+    assert "made it" in printed and "too late" not in printed and "exit code 3" in printed
 
 
 def test_only_a_chapter_with_all_seeds_gets_a_result(tmp_path, capsys):

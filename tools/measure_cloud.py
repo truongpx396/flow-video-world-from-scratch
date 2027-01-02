@@ -40,11 +40,19 @@ MINUTES = {
 ALL_CARDS = ("ch18",)  # measures how two cards share their work
 NOT_KEPT = ("training.safetensors", "latents.safetensors")  # only needed to go on training
 SHORT_TRIALS = "from tools import cloud; cloud.run('short trials', store={!r}, inputs='none')"
-LONG_TRIALS = {  # minutes of training, and the command. Each one can have a card for itself
-    "t1-split": (600, "trials/t01_base_video/run.py --attention split --batch 16"),
-    "t1-full": (600, "trials/t01_base_video/run.py --attention full --batch 16"),
-    "t6-whole": (240, "trials/t06_sound/run.py"),
-    "t6-causal": (240, "trials/t06_sound/run.py --causal"),
+T1, T6 = "trials/t01_base_video/run.py --batch 16", "trials/t06_sound/run.py"
+T10 = "trials/t10_pro/run.py --what"
+LONG_TRIALS = {  # the commands of one card, one after another, each with its minutes of training
+    "t1-split": {f"{T1} --attention split": 600},
+    "t1-full": {f"{T1} --attention full": 600},
+    "t6": {T6: 180, f"{T6} --causal": 180},
+    "t10": {
+        f"{T10} base": 180,
+        f"{T10} object": 50,
+        f"{T10} judge": 50,
+        f"{T10} judge --random-pairs": 50,
+        f"{T10} bits": 1,
+    },
 }
 TRIALS = ("trials", *LONG_TRIALS)
 
@@ -55,7 +63,7 @@ class Job:
 
     chapter: str
     seed: int
-    command: list[str]
+    commands: list[list[str]]
     minutes: float
 
     @property
@@ -73,16 +81,17 @@ def make_jobs(names: list[str], config: str, seeds: list[int], out: Path) -> lis
     jobs = []
     for name in names:
         if name == "trials":
-            jobs.append(Job(name, 0, ["-c", SHORT_TRIALS.format(str(out))], MINUTES[name]))
+            jobs.append(Job(name, 0, [["-c", SHORT_TRIALS.format(str(out))]], MINUTES[name]))
             continue
         if name in LONG_TRIALS:
-            minutes, command = LONG_TRIALS[name]
-            words = [*command.split(), "--minutes", str(minutes)]
-            jobs.append(Job(name, 0, words, minutes + 20))  # 20 for scores and saving
+            parts = LONG_TRIALS[name].items()
+            commands = [[*command.split(), "--minutes", str(minutes)] for command, minutes in parts]
+            total = sum(minutes for _, minutes in parts)
+            jobs.append(Job(name, 0, commands, total + 20))  # 20 for scores and saving
             continue
         settings = script(name).parent / "configs" / f"{config}.toml"
         words = [str(script(name)), "--config", str(settings)]
-        jobs += [Job(name, s, [*words, f"run.seed={s}"], MINUTES.get(name, 60)) for s in seeds]
+        jobs += [Job(name, s, [[*words, f"run.seed={s}"]], MINUTES.get(name, 60)) for s in seeds]
     return jobs
 
 
@@ -107,18 +116,23 @@ def train(job: Job, card: str, out: Path, work: Path, end: float) -> None:
     place = {"CUDA_VISIBLE_DEVICES": card} if card != "all" else {}
     trial_runs = {"TRIAL_RUNS": str(out / "trials")} if job.chapter in LONG_TRIALS else {}
     with open(log, "w", encoding="utf-8") as file:
-        process = subprocess.Popen(
-            [sys.executable, *job.command],
-            cwd=ROOT if job.chapter in TRIALS else folder,
-            env=environment(**place, **trial_runs),
-            stdout=file,
-            stderr=subprocess.STDOUT,
-        )
-        try:
-            code = process.wait(max(1, end - time.monotonic()))
-        except subprocess.TimeoutExpired:
-            process.terminate()
-            code = f"no time left, {process.wait()}"
+        for command in job.commands:
+            process = subprocess.Popen(
+                [sys.executable, *command],
+                cwd=ROOT if job.chapter in TRIALS else folder,
+                env=environment(**place, **trial_runs),
+                stdout=file,
+                stderr=subprocess.STDOUT,
+            )
+            try:
+                code = process.wait(max(1, end - time.monotonic()))
+            except subprocess.TimeoutExpired:
+                process.terminate()
+                code = f"no time left, {process.wait()}"
+            if code != 0:
+                break  # the next command may need the result of this one
+    if job.chapter in TRIALS:  # a trial has no result file, so show its scores here
+        print(log.read_text(encoding="utf-8"), flush=True)
     for result in folder.glob("runs/*/result.json"):
         if "Time limit reached" in log.read_text(encoding="utf-8"):
             code = "stopped by its own time limit, so its result does not count"

@@ -247,7 +247,7 @@ def main():
     facts = {"check": args.what, "minutes": round((time.monotonic() - start) / 60, 2)}
     facts |= {"peak_memory_gb": round(meter.peak_gb, 1), **scores}
     print(json.dumps(facts, indent=2))
-    folder = RUNS / f"t10-{args.what}"
+    folder = RUNS / f"t10-{args.what}{'-random' if args.random_pairs else ''}"
     folder.mkdir(parents=True, exist_ok=True)
     write_safely(folder / "result.json", lambda p: p.write_text(json.dumps(facts, indent=2)))
 
