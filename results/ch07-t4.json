@@ -1,0 +1,81 @@
+{
+  "id": "ch07-t4",
+  "owner": "ch07",
+  "command": "python chapters/ch07_compress/summary.py --config chapters/ch07_compress/configs/laptop.toml",
+  "settings_sha": "02995cd4cdb316769543f5abfa3918c256081413875f5c751ceb4ec1fe256fbd",
+  "git_commit": "439513bbce73cd9dcbbab248847b6e136b914b37",
+  "hardware": "Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards",
+  "kind": "reference",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "torch": "2.16.0+cu132",
+  "date": "2027-01-01",
+  "metrics": {
+    "shape": {
+      "low": 0.964,
+      "high": 0.973,
+      "unit": "0-1"
+    },
+    "steady": {
+      "low": 0.947,
+      "high": 0.958,
+      "unit": "0-1"
+    },
+    "motion": {
+      "low": 0.522,
+      "high": 0.662,
+      "unit": "0-1"
+    },
+    "speed_ratio": {
+      "low": 0.756,
+      "high": 0.88,
+      "unit": "0-1"
+    },
+    "rebuilt_shape": {
+      "low": 1.0,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "rebuilt_steady": {
+      "low": 1.0,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "rebuilt_motion": {
+      "low": 1.0,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "rebuilt_speed_ratio": {
+      "low": 0.985,
+      "high": 0.986,
+      "unit": "0-1"
+    },
+    "shape_with_1": {
+      "low": 0.999,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "shape_with_4": {
+      "low": 1.0,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "shape_with_16": {
+      "low": 1.0,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "pixels_step_time": {
+      "low": 3.947,
+      "high": 4.039,
+      "unit": "0-1"
+    }
+  },
+  "minutes": 144.7,
+  "peak_memory_gb": 3.1,
+  "cost_usd": 0
+}

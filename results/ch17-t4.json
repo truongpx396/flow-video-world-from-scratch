@@ -1,0 +1,121 @@
+{
+  "id": "ch17-t4",
+  "owner": "ch17",
+  "command": "python chapters/ch17_scale/summary.py --config chapters/ch17_scale/configs/laptop.toml",
+  "settings_sha": "5f15ee9577d751750bf2ad85ff3555f51357802254e3985ea366bc664684ddac",
+  "git_commit": "439513bbce73cd9dcbbab248847b6e136b914b37",
+  "hardware": "Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards",
+  "kind": "reference",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "torch": "2.16.0+cu132",
+  "date": "2027-01-01",
+  "metrics": {
+    "quarter_error": {
+      "low": 0.076,
+      "high": 0.079,
+      "unit": "0-1"
+    },
+    "quarter_seconds_per_step": {
+      "low": 0.041,
+      "high": 0.042,
+      "unit": "0-1"
+    },
+    "half_error": {
+      "low": 0.06,
+      "high": 0.062,
+      "unit": "0-1"
+    },
+    "half_seconds_per_step": {
+      "low": 0.039,
+      "high": 0.041,
+      "unit": "0-1"
+    },
+    "baseline_error": {
+      "low": 0.046,
+      "high": 0.051,
+      "unit": "0-1"
+    },
+    "baseline_seconds_per_step": {
+      "low": 0.04,
+      "high": 0.04,
+      "unit": "0-1"
+    },
+    "token-experts_error": {
+      "low": 0.043,
+      "high": 0.045,
+      "unit": "0-1"
+    },
+    "token-experts_seconds_per_step": {
+      "low": 0.052,
+      "high": 0.057,
+      "unit": "0-1"
+    },
+    "token-experts_largest_share": {
+      "low": 0.265,
+      "high": 0.274,
+      "unit": "0-1"
+    },
+    "not-balanced_error": {
+      "low": 0.046,
+      "high": 0.047,
+      "unit": "0-1"
+    },
+    "not-balanced_seconds_per_step": {
+      "low": 0.051,
+      "high": 0.057,
+      "unit": "0-1"
+    },
+    "not-balanced_largest_share": {
+      "low": 1.0,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "noise-experts_error": {
+      "low": 0.045,
+      "high": 0.046,
+      "unit": "0-1"
+    },
+    "noise-experts_seconds_per_step": {
+      "low": 0.041,
+      "high": 0.042,
+      "unit": "0-1"
+    },
+    "full-attention_error": {
+      "low": 0.046,
+      "high": 0.052,
+      "unit": "0-1"
+    },
+    "full-attention_seconds_per_step": {
+      "low": 0.085,
+      "high": 0.087,
+      "unit": "0-1"
+    },
+    "window_error": {
+      "low": 0.046,
+      "high": 0.05,
+      "unit": "0-1"
+    },
+    "window_seconds_per_step": {
+      "low": 0.094,
+      "high": 0.098,
+      "unit": "0-1"
+    },
+    "predicted_error": {
+      "low": 0.047,
+      "high": 0.049,
+      "unit": "0-1"
+    },
+    "prediction_off_by": {
+      "low": -0.065,
+      "high": 0.064,
+      "unit": "0-1"
+    }
+  },
+  "minutes": 54.0,
+  "peak_memory_gb": 1.4,
+  "cost_usd": 0
+}

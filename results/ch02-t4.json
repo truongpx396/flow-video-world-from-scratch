@@ -1,0 +1,46 @@
+{
+  "id": "ch02-t4",
+  "owner": "ch02",
+  "command": "python chapters/ch02_flow_points/summary.py --config chapters/ch02_flow_points/configs/laptop.toml",
+  "settings_sha": "2e62750781481088f1969659ca453fb33c46e19918181e19abefb19e4e400f6c",
+  "git_commit": "439513bbce73cd9dcbbab248847b6e136b914b37",
+  "hardware": "Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards",
+  "kind": "reference",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "torch": "2.16.0+cu132",
+  "date": "2027-01-01",
+  "metrics": {
+    "on_shape": {
+      "low": 0.971,
+      "high": 0.981,
+      "unit": "0-1"
+    },
+    "covered": {
+      "low": 1.0,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "on_shape_1_step": {
+      "low": 0.0,
+      "high": 0.001,
+      "unit": "0-1"
+    },
+    "on_shape_4_steps": {
+      "low": 0.428,
+      "high": 0.44,
+      "unit": "0-1"
+    },
+    "on_shape_100_steps": {
+      "low": 0.989,
+      "high": 0.996,
+      "unit": "0-1"
+    }
+  },
+  "minutes": 1.1,
+  "peak_memory_gb": 0.0,
+  "cost_usd": 0
+}

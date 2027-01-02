@@ -1,0 +1,51 @@
+{
+  "id": "ch04-t4",
+  "owner": "ch04",
+  "command": "python chapters/ch04_transformer/summary.py --config chapters/ch04_transformer/configs/laptop.toml",
+  "settings_sha": "1210d8edef97ca2c29e7f14f14aeb16c84a744d30a5d1dfedea331afd158ce08",
+  "git_commit": "439513bbce73cd9dcbbab248847b6e136b914b37",
+  "hardware": "Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards",
+  "kind": "reference",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "torch": "2.16.0+cu132",
+  "date": "2027-01-01",
+  "metrics": {
+    "right_color": {
+      "low": 0.992,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "right_shape": {
+      "low": 0.992,
+      "high": 0.996,
+      "unit": "0-1"
+    },
+    "right_object": {
+      "low": 0.992,
+      "high": 0.996,
+      "unit": "0-1"
+    },
+    "right_object_euler_19": {
+      "low": 0.988,
+      "high": 0.996,
+      "unit": "0-1"
+    },
+    "right_object_guidance_2": {
+      "low": 0.988,
+      "high": 0.996,
+      "unit": "0-1"
+    },
+    "simple_attention_time": {
+      "low": 0.997,
+      "high": 1.144,
+      "unit": "0-1"
+    }
+  },
+  "minutes": 24.0,
+  "peak_memory_gb": 0.7,
+  "cost_usd": 0
+}

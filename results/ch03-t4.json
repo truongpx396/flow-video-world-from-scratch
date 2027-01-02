@@ -1,0 +1,61 @@
+{
+  "id": "ch03-t4",
+  "owner": "ch03",
+  "command": "python chapters/ch03_points_to_pictures/summary.py --config chapters/ch03_points_to_pictures/configs/laptop.toml",
+  "settings_sha": "19790d9b6d147ab68b5d94f03aabd1b3ff546bce77f56ed829b7c084691276f9",
+  "git_commit": "439513bbce73cd9dcbbab248847b6e136b914b37",
+  "hardware": "Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards",
+  "kind": "reference",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "torch": "2.16.0+cu132",
+  "date": "2027-01-01",
+  "metrics": {
+    "right_color": {
+      "low": 1.0,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "right_shape": {
+      "low": 1.0,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "right_object": {
+      "low": 1.0,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "right_object_euler_5": {
+      "low": 0.892,
+      "high": 0.963,
+      "unit": "0-1"
+    },
+    "right_object_heun_3": {
+      "low": 0.908,
+      "high": 0.958,
+      "unit": "0-1"
+    },
+    "right_object_euler_19": {
+      "low": 0.979,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "right_object_guidance_2": {
+      "low": 0.992,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "right_object_guidance_10": {
+      "low": 0.8,
+      "high": 0.95,
+      "unit": "0-1"
+    }
+  },
+  "minutes": 6.1,
+  "peak_memory_gb": 0.7,
+  "cost_usd": 0
+}

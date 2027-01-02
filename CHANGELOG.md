@@ -101,6 +101,13 @@ We went through chapters 00 to 21 on a free Colab machine with 2 processors, 13 
 - **Clearer:** in 11 chapters, the quick run ends in noise, blurry spots, or near silence. The pages now say that this is normal.
 - **Not tried:** anything on an NVIDIA graphics card, the long runs, and the step that connects Google Drive. Kaggle refused a graphics card to our new account.
 
+### First long runs on a graphics card, 2027-01-01
+
+- **Measured:** the long runs of chapters 02, 03, 04, 06, 07, 15, 17, 18, 19, and 20, with 3 seeds each, on free Tesla T4 cards at Kaggle. The results are in `results/` and on the page [Expected results](docs/targets.md). The chapters stay drafts, because they promise numbers of a laptop.
+- **Trials:** the early passes of T4 and of one method of T5 met their bars. T6, sound that matches the picture, missed its bar. [trials/README.md](trials/README.md#status) has the numbers.
+- **Not as hoped:** chapters 19 and 20 start from a weak model, and two tricks did not help. [docs/hardware_notes.md](docs/hardware_notes.md#what-do-the-scores-say) lists them.
+- **New:** `tools/measure_cloud.py` measures many chapters in one cloud session, with one training per card.
+
 ### First test on an NVIDIA graphics card, 2027-01-01
 
 - **Checked:** on two free Tesla T4 cards at Kaggle, the quick runs of chapters 00 to 21 work, and their pages print what they promise. A stopped long run of chapter 05 continued there. [docs/hardware_notes.md](docs/hardware_notes.md) has the details, and an estimate of the time of each long run.
