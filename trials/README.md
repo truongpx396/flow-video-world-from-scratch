@@ -50,7 +50,7 @@ uv run python trials/t01_base_video/run.py --attention split --minutes 600 --res
 
 ## Status
 
-All outcomes are still **open**. Two early bars have been met, and no full bar.
+All outcomes are still **open**. Two early bars have been met, and no full bar. T10 has met most parts of its bar.
 
 - **T1, split attention**: one try, on battery and with other programs open. It ended after 52 minutes at `shape` 0.77, `steady` 0.49, `motion` 0.14. (Earlier, this page said 0.15, 0.26, and 0.05. Those scores were wrong: they counted a haze of 1 out of 255 on the black background, which nobody can see. The scores now ignore light below 12 out of 255. The saved clips were scored again. The pass bars did not change.) The first 8 minutes gave 2,804 steps, but the next 44 only 950, so the run was disturbed. It says nothing about the 10-hour question. It must be repeated under the conditions above.
 - **The model of all trials now starts with small label and action numbers** (`std=0.02`, as in the original DiT code). Before, they were 50 times larger. The gates of the blocks then opened too fast, and the model learned almost nothing at first. In a small test on one clip, the loss after 200 steps was 0.70 instead of 1.04. The T1 try above used the old start, so start T1 again without `--resume`.
@@ -60,5 +60,19 @@ All outcomes are still **open**. Two early bars have been met, and no full bar.
 - **T1 with full attention, T2, and T3**: only quick tests that the code runs.
 - **T7**: only quick tests that the code runs. It has not learned anything yet. One speed test, on battery and with other programs open, predicted 7 hours and 51 frames per second for the laptop tier. The whole computer used 18.1 GB, which is above the limit of 16 GB, but other programs were part of it. The test counts for nothing until it is repeated under the conditions above.
 - **T9**: planned, but not approved and not run. Its [trial.toml](t09_baseline_capstone/trial.toml) has the command and the limits. Nobody rents a machine before the owner approves the cost.
-- **T10**: only quick tests that the code runs. They already found a mistake: new layers landed on the processor while the model was on the graphics chip. Run `--what base` first, because three of the other checks start from its model.
+- **T10: four of five checks have run** on 2 January 2027, on a free T4 card, with one seed. The bars are in its [trial.toml](t10_pro/trial.toml).
+
+  | Check | Result | Bar | Met? |
+  |---|---|---|---|
+  | The first model | `motion` 0.797 after 50,342 steps and 140 minutes | at most 3 hours | yes |
+  | A new object from 200 clips | `shape` of the triangles 0.938, after 20 minutes | at least 0.8 | yes |
+  | Tuning with a judge | `motion` rose by 0.113 | at least 0.02 | yes |
+  | The same tuning | `speed_ratio` fell from 0.861 to 0.559 | at least 0.8 | **no** |
+  | 8 bits per weight | 29% of the memory, and scores at most 0.2% lower | 50%, and 5% | yes |
+  | 4 bits per weight, with care | 18% of the memory, and scores up to 6.3% lower | 50%, and 5% | **no** |
+  | Experts | not run yet | | |
+
+  - **Training longer helps a lot.** `motion` was 0.143 after 7,247 steps, 0.31 after 14,458, and 0.677 after 32,422. So chapters 19 and 20 now train for 32,000 steps instead of 8,000.
+  - **The model forgot the old objects completely.** Their `shape` fell from 0.96 to 0. Chapter 19 now has an experiment that mixes old clips in.
+  - **Fair pairs slow the harm down, but do not stop it.** After 5 rounds, `speed_ratio` was 0.749 with fair pairs and 0.672 with random ones. After 10 rounds with fair pairs, it was 0.559. So stopping early matters, too.
 - T5 needs a finished T1 model and a finished T4 model as teachers, so run those first.
