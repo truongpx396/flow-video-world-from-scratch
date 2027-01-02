@@ -567,7 +567,18 @@ def main(argv=None):
 # | 8 bits everywhere | {{result:ch20-laptop.8_bits_mb}} | {{result:ch20-laptop.8_bits_seconds}} | {{result:ch20-laptop.8_bits_shape}} | {{result:ch20-laptop.8_bits_motion}} | {{result:ch20-laptop.8_bits_flicker}} |
 # | 4 bits, with care | {{result:ch20-laptop.4_bits_mb}} | {{result:ch20-laptop.4_bits_seconds}} | {{result:ch20-laptop.4_bits_shape}} | {{result:ch20-laptop.4_bits_motion}} | {{result:ch20-laptop.4_bits_flicker}} |
 # | step cache, limit 5% | {{result:ch20-laptop.cache_5_mb}} | {{result:ch20-laptop.cache_5_seconds}} | {{result:ch20-laptop.cache_5_shape}} | {{result:ch20-laptop.cache_5_motion}} | {{result:ch20-laptop.cache_5_flicker}} |
+# | step cache, limit 10% | {{result:ch20-laptop.cache_10_mb}} | {{result:ch20-laptop.cache_10_seconds}} | {{result:ch20-laptop.cache_10_shape}} | {{result:ch20-laptop.cache_10_motion}} | {{result:ch20-laptop.cache_10_flicker}} |
 # | half of the steps | {{result:ch20-laptop.half_the_steps_mb}} | {{result:ch20-laptop.half_the_steps_seconds}} | {{result:ch20-laptop.half_the_steps_shape}} | {{result:ch20-laptop.half_the_steps_motion}} | {{result:ch20-laptop.half_the_steps_flicker}} |
+#
+# **A flicker of 0 in the rows of the step cache is a warning.** It means that the cache never reused a step, so it saved nothing. This happened on a free graphics card (a T4) with the limit of 5%. This limit was fine for the tiny model above, so the right limit depends on the model. With 10%, the cache did help there:
+#
+# | On a T4 | Seconds | Flicker |
+# |---|---|---|
+# | original | {{result:ch20-t4.original_seconds}} | 0 |
+# | step cache, limit 10% | {{result:ch20-t4.cache_10_seconds}} | {{result:ch20-t4.cache_10_flicker}} |
+# | half of the steps | {{result:ch20-t4.half_the_steps_seconds}} | {{result:ch20-t4.half_the_steps_flicker}} |
+#
+# But simply using half of the steps was faster, and its flicker was not stronger. So the simple way wins again.
 #
 # With streaming, the first frame comes after {{result:ch20-laptop.stream_first_ms}} ms, and the last one after {{result:ch20-laptop.stream_last_ms}} ms.
 #
@@ -627,6 +638,7 @@ plt.show()
 # | The small model is slower than the large one | The weights are turned back into normal numbers at each step | Use a library with special programs, or accept it, if memory was the problem |
 # | The model file is small, but the memory is still full | The tokens inside the model need memory, too, and they are not smaller | Use smaller batches, or shorter videos |
 # | The first video is fine, and the second one is strange | The step cache still knows the last video | Call `start_again` before each new video |
+# | The cache never reuses anything | The limit is too low for this model | Raise it step by step, and watch `cache.reused` and the flicker |
 # | With guidance, the cache never reuses anything | It compares the question with a label to the one without | Use two caches |
 # | The stream stops again and again | The model needs longer for a frame than the viewer watches it | Use fewer steps, or show fewer frames per second |
 #

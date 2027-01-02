@@ -591,6 +591,8 @@ The results of the laptop settings. For the new object:
 | LoRA | not yet measured | not yet measured |
 | all weights | not yet measured | not yet measured |
 
+**Forgetting less can still mean forgetting nearly everything.** On a free graphics card (a T4), the `shape` of the old objects fell from [0.639 to 0.708](../../results/ch19-t4.json) to [0.026 to 0.087](../../results/ch19-t4.json) with LoRA, and to [0 to 0.007](../../results/ch19-t4.json) with all weights. Both trainings see only triangles. But with LoRA, nothing is lost: keep the small tables separate, and leave them out when you want the old objects.
+
 For the judge, all three rows show the old objects:
 
 | | `motion` | `speed_ratio` |
@@ -598,6 +600,8 @@ For the judge, all three rows show the old objects:
 | before | not yet measured | not yet measured |
 | fair pairs | not yet measured | not yet measured |
 | random pairs | not yet measured | not yet measured |
+
+**Do fair and random pairs look the same?** They did on a T4 card: `motion` rose from [0.155 to 0.19](../../results/ch19-t4.json) to [0.24 to 0.324](../../results/ch19-t4.json) with fair pairs, and to [0.253 to 0.318](../../results/ch19-t4.json) with random ones. This run has only 4 rounds, and its first model is still weak. So it shows that tuning pleases the judge, but not what can go wrong. The next section shows that, with 20 rounds.
 
 ## Break it on purpose
 

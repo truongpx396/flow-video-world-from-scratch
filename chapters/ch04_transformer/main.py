@@ -209,6 +209,8 @@ print("simple and fast agree:", torch.allclose(fast(x), simple(x), atol=1e-5))
 #
 # How much faster is it? The laptop run measures this with its own model size: the simple version takes {{result:ch04-laptop.simple_attention_time}} times as long.
 #
+# **Do not expect much here.** On a free graphics card (a T4), the simple version took {{result:ch04-t4.simple_attention_time}} times as long, so both were about equally fast. A picture has only 64 tokens in this chapter. The fast version pays off when there are many more tokens, as in long videos.
+#
 # ## 3. Positions: where does each piece belong?
 #
 # **The idea.** Attention has a surprising gap: **it does not know the order of the tokens.** It only compares queries with keys. If you shuffle all patches, each patch still gets exactly the same answer. For attention, a picture is just a bag of pieces.

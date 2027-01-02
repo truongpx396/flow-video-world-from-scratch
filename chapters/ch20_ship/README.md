@@ -16,7 +16,7 @@ You will write a layer that needs a sixth of the memory. Then you will find out 
 
 | | |
 |---|---|
-| **Reading time** | about 20 minutes |
+| **Reading time** | about 25 minutes |
 | **You will learn to** | shrink the weights of a model, find its sensitive layers, reuse work between steps, and stream frames |
 | **You need** | the video model (chapter 05), the scores (chapter 06), and the causal model (chapter 11) |
 | **You do not need** | to train again. Everything here happens after the training |
@@ -568,7 +568,18 @@ The results of the laptop settings. The time is for 16 videos:
 | 8 bits everywhere | not yet measured | not yet measured | not yet measured | not yet measured | not yet measured |
 | 4 bits, with care | not yet measured | not yet measured | not yet measured | not yet measured | not yet measured |
 | step cache, limit 5% | not yet measured | not yet measured | not yet measured | not yet measured | not yet measured |
+| step cache, limit 10% | not yet measured | not yet measured | not yet measured | not yet measured | not yet measured |
 | half of the steps | not yet measured | not yet measured | not yet measured | not yet measured | not yet measured |
+
+**A flicker of 0 in the rows of the step cache is a warning.** It means that the cache never reused a step, so it saved nothing. This happened on a free graphics card (a T4) with the limit of 5%. This limit was fine for the tiny model above, so the right limit depends on the model. With 10%, the cache did help there:
+
+| On a T4 | Seconds | Flicker |
+|---|---|---|
+| original | [1.211 to 1.213](../../results/ch20-t4.json) | 0 |
+| step cache, limit 10% | [0.809 to 0.868](../../results/ch20-t4.json) | [0.011 to 0.015](../../results/ch20-t4.json) |
+| half of the steps | [0.605 to 0.606](../../results/ch20-t4.json) | [0.009 to 0.011](../../results/ch20-t4.json) |
+
+But simply using half of the steps was faster, and its flicker was not stronger. So the simple way wins again.
 
 With streaming, the first frame comes after not yet measured ms, and the last one after not yet measured ms.
 
@@ -628,6 +639,7 @@ Our tiny model draws rough videos even before we touch it. So the picture shows 
 | The small model is slower than the large one | The weights are turned back into normal numbers at each step | Use a library with special programs, or accept it, if memory was the problem |
 | The model file is small, but the memory is still full | The tokens inside the model need memory, too, and they are not smaller | Use smaller batches, or shorter videos |
 | The first video is fine, and the second one is strange | The step cache still knows the last video | Call `start_again` before each new video |
+| The cache never reuses anything | The limit is too low for this model | Raise it step by step, and watch `cache.reused` and the flicker |
 | With guidance, the cache never reuses anything | It compares the question with a label to the one without | Use two caches |
 | The stream stops again and again | The model needs longer for a frame than the viewer watches it | Use fewer steps, or show fewer frames per second |
 

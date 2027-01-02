@@ -590,6 +590,8 @@ def main(argv=None):
 # | LoRA | {{result:ch19-laptop.lora_new_shape}} | {{result:ch19-laptop.lora_old_shape}} |
 # | all weights | {{result:ch19-laptop.all_weights_new_shape}} | {{result:ch19-laptop.all_weights_old_shape}} |
 #
+# **Forgetting less can still mean forgetting nearly everything.** On a free graphics card (a T4), the `shape` of the old objects fell from {{result:ch19-t4.first_shape}} to {{result:ch19-t4.lora_old_shape}} with LoRA, and to {{result:ch19-t4.all_weights_old_shape}} with all weights. Both trainings see only triangles. But with LoRA, nothing is lost: keep the small tables separate, and leave them out when you want the old objects.
+#
 # For the judge, all three rows show the old objects:
 #
 # | | `motion` | `speed_ratio` |
@@ -597,6 +599,8 @@ def main(argv=None):
 # | before | {{result:ch19-laptop.first_motion}} | {{result:ch19-laptop.first_speed_ratio}} |
 # | fair pairs | {{result:ch19-laptop.fair_pairs_motion}} | {{result:ch19-laptop.fair_pairs_speed_ratio}} |
 # | random pairs | {{result:ch19-laptop.random_pairs_motion}} | {{result:ch19-laptop.random_pairs_speed_ratio}} |
+#
+# **Do fair and random pairs look the same?** They did on a T4 card: `motion` rose from {{result:ch19-t4.first_motion}} to {{result:ch19-t4.fair_pairs_motion}} with fair pairs, and to {{result:ch19-t4.random_pairs_motion}} with random ones. This run has only 4 rounds, and its first model is still weak. So it shows that tuning pleases the judge, but not what can go wrong. The next section shows that, with 20 rounds.
 #
 # ## Break it on purpose
 #
