@@ -22,7 +22,7 @@ The second command starts a branch. That is your own line of changes, and you ca
 
 ## Send a small fix
 
-1. Change the source, not the generated page. For a chapter, the source is `main.py`. The files `README.md`, `main.ipynb`, and `summary.py` next to it are made from it. So are most files in `flowworld/flow`, `flowworld/models`, `flowworld/train`, and `flowworld/data`. The first line of such a file names its source.
+1. Change the source, not the generated page. For a chapter, the source is `main.py`. The files `README.md`, `main.ipynb`, and `summary.py` next to it are made from it. The notebook `exercises.ipynb` is made from `exercises.py`. So are most files in `flowworld/flow`, `flowworld/models`, `flowworld/train`, and `flowworld/data`. The first line of such a file names its source.
 2. Build and check:
 
    ```bash
@@ -90,7 +90,7 @@ All seven points must be true before a release:
 
 1. Every part is there, and the checks for readable and accessible pages pass.
 2. The tests and the quick run pass on Linux, macOS, and Windows. If the chapter trains something, that includes the test with one small batch.
-3. The notebook, the page, and the script match the source.
+3. The notebooks, the page, and the script match the source.
 4. All needed results are measured, and none says "not yet measured".
 5. The failure gallery, the efficiency ledger, the patterns, and the glossary are up to date.
 6. All licenses are recorded. All links work, and they lead only to released chapters.

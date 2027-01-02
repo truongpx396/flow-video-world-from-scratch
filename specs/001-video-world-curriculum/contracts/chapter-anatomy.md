@@ -14,6 +14,7 @@ chapters/chNN_slug/
 │   ├── laptop.toml     # training chapters 02–16: visible, scored result
 │   └── full.toml       # optional: one 24 GB GPU
 ├── exercises.py        # at least 3: easy, core, stretch
+├── exercises.ipynb     # generated from exercises.py, no stored outputs
 ├── solutions.py
 ├── quiz.toml           # 3–5 questions with explained answers
 ├── failures.toml       # the "Break it on purpose" bug(s), feeds the failure gallery
@@ -55,6 +56,18 @@ Every runnable cell is followed by an **Expected output** block.
 | `{{last_checked}}` | the date in `chapter.toml` |
 | `{{quiz}}` | the questions of `quiz.toml`, with folded answers |
 
+## What the build adds to the notebooks
+
+Colab and Kaggle open one notebook without the rest of the project. So `tools/notebook_parts.py` adds these parts to `main.ipynb` and `exercises.ipynb`. The page `README.md` does not get them.
+
+- **A menu** below the title: the chapter before, the next one, the exercises, and a folded list of the whole course. The first line is repeated at the end. Titles, parts, and order come from each `chapter.toml`.
+- **A setup cell** that downloads the course on Colab and Kaggle. Elsewhere, it does nothing.
+- **Full addresses** for pictures and links. They point to the branch `main`.
+
+A released chapter shows an unfinished one as "coming", without a link (FR-058). Notebooks of drafts do link to other drafts, because no learner page leads to them yet. So after a change of `status`, build all notebooks again.
+
+There is no notebook with solutions. The exercises link to `solutions.py`, so nobody sees an answer by accident.
+
 ## Rules checked automatically
 
 | Rule | Limit |
@@ -64,7 +77,7 @@ Every runnable cell is followed by an **Expected output** block.
 | Sentence length | average at most 20 words, longest 35 |
 | Code cell | at most 40 lines, and directly preceded by prose |
 | Terms and abbreviations | explained on first use and present in `docs/glossary.md` |
-| Generated files | identical to what `main.py` produces |
+| Generated files | identical to what `main.py` and `exercises.py` produce |
 | Links | none to a chapter whose status is not `released` |
 | Pictures and animations | each one has a text description (FR-065) |
 | Sounds | each one has a matching visual, such as a waveform with impacts marked |

@@ -40,7 +40,7 @@ SECTIONS = (
     "Feedback",
 )
 FILES = ("main.ipynb", "README.md", "summary.py", "configs/smoke.toml", "exercises.py")
-FILES += ("solutions.py", "quiz.toml", "failures.toml", "tests/test_smoke.py")
+FILES += ("exercises.ipynb", "solutions.py", "quiz.toml", "failures.toml", "tests/test_smoke.py")
 SOUNDS = (".wav", ".mp3", ".ogg", ".flac")
 MAX_MEDIA_MB = 3
 MAX_AGE_DAYS = 183

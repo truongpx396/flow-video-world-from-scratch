@@ -79,6 +79,8 @@ All notable changes to the course and its library are listed here. The newest ar
 - `uv run flowworld doctor`: looks at the computer, suggests a track, and says what will not run there.
 - `uv run flowworld world` saves a clip of the Practice World with all its facts. `uv run flowworld score` shows the scores of a run or a clip, next to what we expect.
 - Fix: on Windows computers with some Intel processors, chapter 08 stopped with "Illegal instruction". The course now switches off the processor commands that cause it (AMX).
+- All notebooks have a menu of the whole course, and links to the chapter before and after. On Colab and Kaggle, a setup cell downloads the course, and the pictures appear. Before, a chapter notebook stopped there at its first import.
+- `exercises.ipynb`: the exercises of each chapter as a notebook, made from `exercises.py`.
 
 ### Quickstart check, 2026-12-31
 

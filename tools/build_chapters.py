@@ -2,9 +2,9 @@
 
 Adapted from Omni-from-Scratch, tools/build_chapters.py (Apache-2.0,
 https://github.com/truongpx396/Omni-from-scratch). Changes: result placeholders, "What changed"
-boxes, and the ownership and import rules for library files.
+boxes, the ownership and import rules for library files, and the menu of the notebooks.
 
-    python tools/build_chapters.py            # write main.ipynb, README.md, summary.py, library
+    python tools/build_chapters.py            # write notebooks, README.md, summary.py, library
     python tools/build_chapters.py --check    # fail if a generated file differs from its source
 """
 
@@ -23,6 +23,15 @@ import nbformat
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from flowworld.core.results import NOT_MEASURED, quote  # noqa: E402
+from tools.notebook_parts import (  # noqa: E402
+    FOLDED,
+    SETUP,
+    Entry,
+    full_links,
+    menu,
+    read_entries,
+    steps,
+)
 from tools.readability import reading_minutes  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,14 +89,38 @@ def load_chapters(root: Path) -> list[Chapter]:
 # ---- the views ----
 
 
-def notebook(cells: list[Cell]) -> str:
-    """The notebook, without outputs. Fixed cell ids keep it the same on every build."""
+def notebook(
+    cells: list[Cell],
+    here: Entry,
+    entries: list[Entry],
+    exercises: bool = False,
+    on_exercises: bool = False,
+) -> str:
+    """A notebook without outputs: title, menu, and setup, then the cells, then the next step.
+
+    `exercises` says if the chapter has some, and `on_exercises` if this is their notebook.
+    Fixed cell ids keep it the same on every build.
+    """
     book = nbformat.v4.new_notebook()
     book.metadata = {"kernelspec": KERNEL, "language_info": {"name": "python"}}
     makers = {"markdown": nbformat.v4.new_markdown_cell, "code": nbformat.v4.new_code_cell}
-    for i, cell in enumerate(cells):
-        about = {"tags": cell.tags} if cell.tags else {}
-        book.cells.append(makers[cell.kind](cell.source, id=f"cell-{i}", metadata=about))
+
+    def add(kind, source, name, **about):
+        book.cells.append(makers[kind](source, id=name, metadata=about))
+
+    title, rest = "", list(cells)
+    if rest and rest[0].source.startswith("# "):
+        title, _, text = rest[0].source.partition("\n")
+        rest[0] = Cell("markdown", text.strip("\n"), rest[0].tags)
+    way = steps(entries, here, exercises, on_exercises)
+    add("markdown", "\n\n".join(filter(None, [title, way, menu(entries, here)])), "menu")
+    add("code", SETUP, "setup", **FOLDED)
+    for i, cell in enumerate(rest):
+        source = cell.source
+        if cell.kind == "markdown":
+            source = full_links(source, here, exercises)
+        add(cell.kind, source, f"cell-{i}", **({"tags": cell.tags} if cell.tags else {}))
+    add("markdown", way, "next")
     return nbformat.writes(book) + "\n"
 
 
@@ -260,6 +293,7 @@ def render_all(root: Path) -> dict[Path, str]:
     chapters = load_chapters(root)
     check_library(chapters)
     by_id = {chapter.id: chapter for chapter in chapters}
+    entries = read_entries(root)
     out: dict[Path, str] = {}
     for chapter in chapters:
         filled = Chapter(
@@ -272,7 +306,13 @@ def render_all(root: Path) -> dict[Path, str]:
                 for c in chapter.cells
             ],
         )
-        out[chapter.folder / "main.ipynb"] = notebook(filled.cells)
+        here = next(e for e in entries if root / e.path == chapter.folder)
+        path = chapter.folder / "exercises.py"
+        out[chapter.folder / "main.ipynb"] = notebook(filled.cells, here, entries, path.exists())
+        if path.exists():
+            out[path.with_suffix(".ipynb")] = notebook(
+                read_cells(path), here, entries, on_exercises=True
+            )
         out[chapter.folder / "README.md"] = page(filled, by_id)
         script = summary(chapter)
         if script:
