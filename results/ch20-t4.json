@@ -1,0 +1,276 @@
+{
+  "id": "ch20-t4",
+  "owner": "ch20",
+  "command": "python chapters/ch20_ship/summary.py --config chapters/ch20_ship/configs/laptop.toml",
+  "settings_sha": "5000c5a6f0fb812a0e6c4888d30eda20a4caf198ad8e4cb4b42265eac05a5aab",
+  "git_commit": "439513bbce73cd9dcbbab248847b6e136b914b37",
+  "hardware": "Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards",
+  "kind": "reference",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "torch": "2.16.0+cu132",
+  "date": "2027-01-01",
+  "metrics": {
+    "original_shape": {
+      "low": 0.643,
+      "high": 0.73,
+      "unit": "0-1"
+    },
+    "original_steady": {
+      "low": 0.245,
+      "high": 0.414,
+      "unit": "0-1"
+    },
+    "original_motion": {
+      "low": 0.182,
+      "high": 0.195,
+      "unit": "0-1"
+    },
+    "original_speed_ratio": {
+      "low": 0.536,
+      "high": 0.707,
+      "unit": "0-1"
+    },
+    "original_seconds": {
+      "low": 1.211,
+      "high": 1.213,
+      "unit": "0-1"
+    },
+    "original_mb": {
+      "low": 16.411,
+      "high": 16.411,
+      "unit": "0-1"
+    },
+    "original_flicker": {
+      "low": 0.0,
+      "high": 0.0,
+      "unit": "0-1"
+    },
+    "8_bits_shape": {
+      "low": 0.647,
+      "high": 0.737,
+      "unit": "0-1"
+    },
+    "8_bits_steady": {
+      "low": 0.254,
+      "high": 0.413,
+      "unit": "0-1"
+    },
+    "8_bits_motion": {
+      "low": 0.185,
+      "high": 0.195,
+      "unit": "0-1"
+    },
+    "8_bits_speed_ratio": {
+      "low": 0.543,
+      "high": 0.698,
+      "unit": "0-1"
+    },
+    "8_bits_seconds": {
+      "low": 1.212,
+      "high": 1.214,
+      "unit": "0-1"
+    },
+    "8_bits_mb": {
+      "low": 4.77,
+      "high": 4.77,
+      "unit": "0-1"
+    },
+    "8_bits_flicker": {
+      "low": 0.001,
+      "high": 0.001,
+      "unit": "0-1"
+    },
+    "4_bits_shape": {
+      "low": 0.716,
+      "high": 0.805,
+      "unit": "0-1"
+    },
+    "4_bits_steady": {
+      "low": 0.395,
+      "high": 0.487,
+      "unit": "0-1"
+    },
+    "4_bits_motion": {
+      "low": 0.183,
+      "high": 0.225,
+      "unit": "0-1"
+    },
+    "4_bits_speed_ratio": {
+      "low": 0.651,
+      "high": 0.726,
+      "unit": "0-1"
+    },
+    "4_bits_seconds": {
+      "low": 1.21,
+      "high": 1.212,
+      "unit": "0-1"
+    },
+    "4_bits_mb": {
+      "low": 2.974,
+      "high": 2.974,
+      "unit": "0-1"
+    },
+    "4_bits_flicker": {
+      "low": 0.012,
+      "high": 0.032,
+      "unit": "0-1"
+    },
+    "4_bits_everywhere_shape": {
+      "low": 0.177,
+      "high": 0.712,
+      "unit": "0-1"
+    },
+    "4_bits_everywhere_steady": {
+      "low": 0.26,
+      "high": 0.419,
+      "unit": "0-1"
+    },
+    "4_bits_everywhere_motion": {
+      "low": 0.089,
+      "high": 0.188,
+      "unit": "0-1"
+    },
+    "4_bits_everywhere_speed_ratio": {
+      "low": 0.722,
+      "high": 1.216,
+      "unit": "0-1"
+    },
+    "4_bits_everywhere_seconds": {
+      "low": 1.21,
+      "high": 1.213,
+      "unit": "0-1"
+    },
+    "4_bits_everywhere_mb": {
+      "low": 2.746,
+      "high": 2.746,
+      "unit": "0-1"
+    },
+    "4_bits_everywhere_flicker": {
+      "low": 0.019,
+      "high": 0.034,
+      "unit": "0-1"
+    },
+    "cache_5_shape": {
+      "low": 0.643,
+      "high": 0.73,
+      "unit": "0-1"
+    },
+    "cache_5_steady": {
+      "low": 0.245,
+      "high": 0.414,
+      "unit": "0-1"
+    },
+    "cache_5_motion": {
+      "low": 0.182,
+      "high": 0.195,
+      "unit": "0-1"
+    },
+    "cache_5_speed_ratio": {
+      "low": 0.536,
+      "high": 0.707,
+      "unit": "0-1"
+    },
+    "cache_5_seconds": {
+      "low": 1.213,
+      "high": 1.275,
+      "unit": "0-1"
+    },
+    "cache_5_mb": {
+      "low": 16.411,
+      "high": 16.411,
+      "unit": "0-1"
+    },
+    "cache_5_flicker": {
+      "low": 0.0,
+      "high": 0.0,
+      "unit": "0-1"
+    },
+    "cache_10_shape": {
+      "low": 0.576,
+      "high": 0.646,
+      "unit": "0-1"
+    },
+    "cache_10_steady": {
+      "low": 0.21,
+      "high": 0.341,
+      "unit": "0-1"
+    },
+    "cache_10_motion": {
+      "low": 0.143,
+      "high": 0.167,
+      "unit": "0-1"
+    },
+    "cache_10_speed_ratio": {
+      "low": 0.526,
+      "high": 0.656,
+      "unit": "0-1"
+    },
+    "cache_10_seconds": {
+      "low": 0.809,
+      "high": 0.868,
+      "unit": "0-1"
+    },
+    "cache_10_mb": {
+      "low": 16.411,
+      "high": 16.411,
+      "unit": "0-1"
+    },
+    "cache_10_flicker": {
+      "low": 0.011,
+      "high": 0.015,
+      "unit": "0-1"
+    },
+    "half_the_steps_shape": {
+      "low": 0.572,
+      "high": 0.668,
+      "unit": "0-1"
+    },
+    "half_the_steps_steady": {
+      "low": 0.219,
+      "high": 0.339,
+      "unit": "0-1"
+    },
+    "half_the_steps_motion": {
+      "low": 0.147,
+      "high": 0.173,
+      "unit": "0-1"
+    },
+    "half_the_steps_speed_ratio": {
+      "low": 0.54,
+      "high": 0.688,
+      "unit": "0-1"
+    },
+    "half_the_steps_seconds": {
+      "low": 0.605,
+      "high": 0.606,
+      "unit": "0-1"
+    },
+    "half_the_steps_mb": {
+      "low": 16.411,
+      "high": 16.411,
+      "unit": "0-1"
+    },
+    "half_the_steps_flicker": {
+      "low": 0.009,
+      "high": 0.011,
+      "unit": "0-1"
+    },
+    "stream_first_ms": {
+      "low": 72.117,
+      "high": 73.238,
+      "unit": "ms"
+    },
+    "stream_last_ms": {
+      "low": 1170.76,
+      "high": 1205.257,
+      "unit": "ms"
+    }
+  },
+  "minutes": 27.3,
+  "peak_memory_gb": 1.9,
+  "cost_usd": 0
+}

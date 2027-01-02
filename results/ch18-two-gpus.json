@@ -1,0 +1,56 @@
+{
+  "id": "ch18-two-gpus",
+  "owner": "ch18",
+  "command": "python chapters/ch18_many_gpus/summary.py --config chapters/ch18_many_gpus/configs/laptop.toml",
+  "settings_sha": "aca7767a9864fe96787142e78c96f678d6b4d2a752b585d71c7fea15a06c3871",
+  "git_commit": "439513bbce73cd9dcbbab248847b6e136b914b37",
+  "hardware": "Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, 2 cards at once",
+  "kind": "reference",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "torch": "2.16.0+cu132",
+  "date": "2027-01-01",
+  "metrics": {
+    "efficiency": {
+      "low": 0.811,
+      "high": 0.866,
+      "unit": "0-1"
+    },
+    "one_step_ms": {
+      "low": 41.406,
+      "high": 44.237,
+      "unit": "ms"
+    },
+    "two_step_ms": {
+      "low": 25.537,
+      "high": 25.971,
+      "unit": "ms"
+    },
+    "two_talk_ms": {
+      "low": 1.277,
+      "high": 1.3,
+      "unit": "ms"
+    },
+    "one_error": {
+      "low": 0.092,
+      "high": 0.144,
+      "unit": "0-1"
+    },
+    "two_error": {
+      "low": 0.104,
+      "high": 0.125,
+      "unit": "0-1"
+    },
+    "same-data_error": {
+      "low": 0.115,
+      "high": 0.149,
+      "unit": "0-1"
+    }
+  },
+  "minutes": 1.9,
+  "peak_memory_gb": 4.3,
+  "cost_usd": 0
+}

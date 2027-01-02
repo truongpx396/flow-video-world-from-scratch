@@ -1,0 +1,141 @@
+{
+  "id": "ch06-t4",
+  "owner": "ch06",
+  "command": "python chapters/ch06_measure/summary.py --config chapters/ch06_measure/configs/laptop.toml",
+  "settings_sha": "bfa1b78bba3136481bff4ee49f92cec795644cabfc6207f1bb07caf85f4d5358",
+  "git_commit": "439513bbce73cd9dcbbab248847b6e136b914b37",
+  "hardware": "Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards",
+  "kind": "reference",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "torch": "2.16.0+cu132",
+  "date": "2027-01-01",
+  "metrics": {
+    "right_names": {
+      "low": 1.0,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "distance_real": {
+      "low": 0.024,
+      "high": 0.038,
+      "unit": "0-1"
+    },
+    "distance_frozen": {
+      "low": 0.034,
+      "high": 0.042,
+      "unit": "0-1"
+    },
+    "distance_real_few": {
+      "low": 0.036,
+      "high": 0.229,
+      "unit": "0-1"
+    },
+    "healthy_shape": {
+      "low": 1.0,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "healthy_steady": {
+      "low": 1.0,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "healthy_motion": {
+      "low": 1.0,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "healthy_speed_ratio": {
+      "low": 1.012,
+      "high": 1.012,
+      "unit": "0-1"
+    },
+    "frozen_shape": {
+      "low": 1.0,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "frozen_steady": {
+      "low": 1.0,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "frozen_motion": {
+      "low": 1.0,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "frozen_speed_ratio": {
+      "low": 0.0,
+      "high": 0.0,
+      "unit": "0-1"
+    },
+    "swapped_shape": {
+      "low": 0.25,
+      "high": 0.25,
+      "unit": "0-1"
+    },
+    "swapped_steady": {
+      "low": 1.0,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "swapped_motion": {
+      "low": 1.0,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "swapped_speed_ratio": {
+      "low": 1.012,
+      "high": 1.012,
+      "unit": "0-1"
+    },
+    "too_early_shape": {
+      "low": 0.0,
+      "high": 0.0,
+      "unit": "0-1"
+    },
+    "too_early_steady": {
+      "low": 0.0,
+      "high": 0.0,
+      "unit": "0-1"
+    },
+    "too_early_motion": {
+      "low": 0.0,
+      "high": 0.0,
+      "unit": "0-1"
+    },
+    "too_early_speed_ratio": {
+      "low": 0.132,
+      "high": 0.132,
+      "unit": "0-1"
+    },
+    "strangers_shape": {
+      "low": 1.0,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "strangers_steady": {
+      "low": 0.486,
+      "high": 0.486,
+      "unit": "0-1"
+    },
+    "strangers_motion": {
+      "low": 0.07,
+      "high": 0.07,
+      "unit": "0-1"
+    },
+    "strangers_speed_ratio": {
+      "low": 5.136,
+      "high": 5.136,
+      "unit": "0-1"
+    }
+  },
+  "minutes": 3.4,
+  "peak_memory_gb": 0.1,
+  "cost_usd": 0
+}

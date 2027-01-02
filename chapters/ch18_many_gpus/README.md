@@ -486,7 +486,7 @@ The results of the laptop settings:
 | Part of it for talking, in ms | 0 | not yet measured |
 | Error on new clips | not yet measured | not yet measured |
 
-The scaling efficiency on the processor: not yet measured. With two graphics cards: not yet measured.
+The scaling efficiency on the processor: not yet measured. With two graphics cards: [0.811 to 0.866](../../results/ch18-two-gpus.json).
 
 On one laptop, talking is not the only loss. Both workers share the same memory and the same cooling, so the calculation itself becomes slower. Graphics cards have their own memory.
 

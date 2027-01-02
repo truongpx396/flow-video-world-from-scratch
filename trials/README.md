@@ -50,11 +50,14 @@ uv run python trials/t01_base_video/run.py --attention split --minutes 600 --res
 
 ## Status
 
-All outcomes are still **open**. No bar has been met yet.
+All outcomes are still **open**. Two early bars have been met, and no full bar.
 
 - **T1, split attention**: one try, on battery and with other programs open. It ended after 52 minutes at `shape` 0.77, `steady` 0.49, `motion` 0.14. (Earlier, this page said 0.15, 0.26, and 0.05. Those scores were wrong: they counted a haze of 1 out of 255 on the black background, which nobody can see. The scores now ignore light below 12 out of 255. The saved clips were scored again. The pass bars did not change.) The first 8 minutes gave 2,804 steps, but the next 44 only 950, so the run was disturbed. It says nothing about the 10-hour question. It must be repeated under the conditions above.
 - **The model of all trials now starts with small label and action numbers** (`std=0.02`, as in the original DiT code). Before, they were 50 times larger. The gates of the blocks then opened too fast, and the model learned almost nothing at first. In a small test on one clip, the loss after 200 steps was 0.70 instead of 1.04. The T1 try above used the old start, so start T1 again without `--resume`.
-- **T1, full attention, T2 to T6**: only quick tests that the code runs.
+- **T4, early pass: met** on 1 January 2027, on a free T4 card, with one seed. After 6 minutes, `action` was 1.0. The bar is 0.6. The full pass has not been run.
+- **T5, early pass: met by one method**, on the same day and card, with one seed. Self-rollout kept 0.97 of the teacher's score with 4 steps. The bar is 0.7. The other two methods need a finished T1 model, so they have not been run.
+- **T6, early pass: missed**, on the same day and card, with one seed and 30 minutes for each version. The sounds were 347 ms away from the picture with whole clips, and 226 ms when time runs forward only. The bar is 120 ms. Real clips with the sound of another clip get 329 ms, so whole clips were no better than chance. But these numbers say little, because the pictures are not good enough yet: in 48 new clips, the test saw only 7 and 14 clear impacts. Real clips show about 66. The next try gets 4 hours for each version. Until then, nobody knows if the idea of chapter 16 works at this size.
+- **T1 with full attention, T2, and T3**: only quick tests that the code runs.
 - **T7**: only quick tests that the code runs. It has not learned anything yet. One speed test, on battery and with other programs open, predicted 7 hours and 51 frames per second for the laptop tier. The whole computer used 18.1 GB, which is above the limit of 16 GB, but other programs were part of it. The test counts for nothing until it is repeated under the conditions above.
 - **T9**: planned, but not approved and not run. Its [trial.toml](t09_baseline_capstone/trial.toml) has the command and the limits. Nobody rents a machine before the owner approves the cost.
 - **T10**: only quick tests that the code runs. They already found a mistake: new layers landed on the processor while the model was on the graphics chip. Run `--what base` first, because three of the other checks start from its model.

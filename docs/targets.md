@@ -4,4 +4,174 @@
 
 Compare your own scores with these ranges. Each range comes from at least 3 runs with different seeds. Other computers may be faster or slower.
 
-All targets are not yet measured.
+| Chapter | Score | Expected range | Minutes | Measured on | Date | Details |
+|---|---|---|---|---|---|---|
+| ch02 | `on_shape` | 0.971 to 0.981 | 1.1 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch02-t4](../results/ch02-t4.json) |
+| ch02 | `covered` | 1 | 1.1 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch02-t4](../results/ch02-t4.json) |
+| ch02 | `on_shape_1_step` | 0 to 0.001 | 1.1 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch02-t4](../results/ch02-t4.json) |
+| ch02 | `on_shape_4_steps` | 0.428 to 0.44 | 1.1 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch02-t4](../results/ch02-t4.json) |
+| ch02 | `on_shape_100_steps` | 0.989 to 0.996 | 1.1 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch02-t4](../results/ch02-t4.json) |
+| ch03 | `right_color` | 1 | 6.1 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch03-t4](../results/ch03-t4.json) |
+| ch03 | `right_shape` | 1 | 6.1 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch03-t4](../results/ch03-t4.json) |
+| ch03 | `right_object` | 1 | 6.1 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch03-t4](../results/ch03-t4.json) |
+| ch03 | `right_object_euler_5` | 0.892 to 0.963 | 6.1 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch03-t4](../results/ch03-t4.json) |
+| ch03 | `right_object_heun_3` | 0.908 to 0.958 | 6.1 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch03-t4](../results/ch03-t4.json) |
+| ch03 | `right_object_euler_19` | 0.979 to 1 | 6.1 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch03-t4](../results/ch03-t4.json) |
+| ch03 | `right_object_guidance_2` | 0.992 to 1 | 6.1 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch03-t4](../results/ch03-t4.json) |
+| ch03 | `right_object_guidance_10` | 0.8 to 0.95 | 6.1 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch03-t4](../results/ch03-t4.json) |
+| ch04 | `right_color` | 0.992 to 1 | 24 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch04-t4](../results/ch04-t4.json) |
+| ch04 | `right_shape` | 0.992 to 0.996 | 24 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch04-t4](../results/ch04-t4.json) |
+| ch04 | `right_object` | 0.992 to 0.996 | 24 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch04-t4](../results/ch04-t4.json) |
+| ch04 | `right_object_euler_19` | 0.988 to 0.996 | 24 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch04-t4](../results/ch04-t4.json) |
+| ch04 | `right_object_guidance_2` | 0.988 to 0.996 | 24 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch04-t4](../results/ch04-t4.json) |
+| ch04 | `simple_attention_time` | 0.997 to 1.144 | 24 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch04-t4](../results/ch04-t4.json) |
+| ch06 | `right_names` | 1 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `distance_real` | 0.024 to 0.038 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `distance_frozen` | 0.034 to 0.042 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `distance_real_few` | 0.036 to 0.229 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `healthy_shape` | 1 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `healthy_steady` | 1 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `healthy_motion` | 1 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `healthy_speed_ratio` | 1.012 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `frozen_shape` | 1 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `frozen_steady` | 1 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `frozen_motion` | 1 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `frozen_speed_ratio` | 0 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `swapped_shape` | 0.25 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `swapped_steady` | 1 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `swapped_motion` | 1 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `swapped_speed_ratio` | 1.012 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `too_early_shape` | 0 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `too_early_steady` | 0 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `too_early_motion` | 0 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `too_early_speed_ratio` | 0.132 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `strangers_shape` | 1 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `strangers_steady` | 0.486 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `strangers_motion` | 0.07 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch06 | `strangers_speed_ratio` | 5.136 | 3.4 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch06-t4](../results/ch06-t4.json) |
+| ch07 | `shape` | 0.964 to 0.973 | 144.7 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch07-t4](../results/ch07-t4.json) |
+| ch07 | `steady` | 0.947 to 0.958 | 144.7 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch07-t4](../results/ch07-t4.json) |
+| ch07 | `motion` | 0.522 to 0.662 | 144.7 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch07-t4](../results/ch07-t4.json) |
+| ch07 | `speed_ratio` | 0.756 to 0.88 | 144.7 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch07-t4](../results/ch07-t4.json) |
+| ch07 | `rebuilt_shape` | 1 | 144.7 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch07-t4](../results/ch07-t4.json) |
+| ch07 | `rebuilt_steady` | 1 | 144.7 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch07-t4](../results/ch07-t4.json) |
+| ch07 | `rebuilt_motion` | 1 | 144.7 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch07-t4](../results/ch07-t4.json) |
+| ch07 | `rebuilt_speed_ratio` | 0.985 to 0.986 | 144.7 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch07-t4](../results/ch07-t4.json) |
+| ch07 | `shape_with_1` | 0.999 to 1 | 144.7 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch07-t4](../results/ch07-t4.json) |
+| ch07 | `shape_with_4` | 1 | 144.7 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch07-t4](../results/ch07-t4.json) |
+| ch07 | `shape_with_16` | 1 | 144.7 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch07-t4](../results/ch07-t4.json) |
+| ch07 | `pixels_step_time` | 3.947 to 4.039 | 144.7 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch07-t4](../results/ch07-t4.json) |
+| ch15 | `pitch` | 1 | 35.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch15-t4](../results/ch15-t4.json) |
+| ch15 | `clean` | 0.985 to 0.989 | 35.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch15-t4](../results/ch15-t4.json) |
+| ch15 | `rebuilt_pitch` | 1 | 35.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch15-t4](../results/ch15-t4.json) |
+| ch15 | `rebuilt_clean` | 0.99 to 0.992 | 35.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch15-t4](../results/ch15-t4.json) |
+| ch15 | `start_moves_ms` | 1.235 to 1.256 ms | 35.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch15-t4](../results/ch15-t4.json) |
+| ch15 | `clean_with_2` | 0.935 to 0.965 | 35.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch15-t4](../results/ch15-t4.json) |
+| ch15 | `clean_with_8` | 0.987 to 0.993 | 35.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch15-t4](../results/ch15-t4.json) |
+| ch15 | `clean_with_32` | 0.988 to 0.99 | 35.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch15-t4](../results/ch15-t4.json) |
+| ch17 | `quarter_error` | 0.076 to 0.079 | 54 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch17-t4](../results/ch17-t4.json) |
+| ch17 | `quarter_seconds_per_step` | 0.041 to 0.042 | 54 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch17-t4](../results/ch17-t4.json) |
+| ch17 | `half_error` | 0.06 to 0.062 | 54 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch17-t4](../results/ch17-t4.json) |
+| ch17 | `half_seconds_per_step` | 0.039 to 0.041 | 54 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch17-t4](../results/ch17-t4.json) |
+| ch17 | `baseline_error` | 0.046 to 0.051 | 54 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch17-t4](../results/ch17-t4.json) |
+| ch17 | `baseline_seconds_per_step` | 0.04 | 54 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch17-t4](../results/ch17-t4.json) |
+| ch17 | `token-experts_error` | 0.043 to 0.045 | 54 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch17-t4](../results/ch17-t4.json) |
+| ch17 | `token-experts_seconds_per_step` | 0.052 to 0.057 | 54 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch17-t4](../results/ch17-t4.json) |
+| ch17 | `token-experts_largest_share` | 0.265 to 0.274 | 54 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch17-t4](../results/ch17-t4.json) |
+| ch17 | `not-balanced_error` | 0.046 to 0.047 | 54 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch17-t4](../results/ch17-t4.json) |
+| ch17 | `not-balanced_seconds_per_step` | 0.051 to 0.057 | 54 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch17-t4](../results/ch17-t4.json) |
+| ch17 | `not-balanced_largest_share` | 1 | 54 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch17-t4](../results/ch17-t4.json) |
+| ch17 | `noise-experts_error` | 0.045 to 0.046 | 54 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch17-t4](../results/ch17-t4.json) |
+| ch17 | `noise-experts_seconds_per_step` | 0.041 to 0.042 | 54 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch17-t4](../results/ch17-t4.json) |
+| ch17 | `full-attention_error` | 0.046 to 0.052 | 54 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch17-t4](../results/ch17-t4.json) |
+| ch17 | `full-attention_seconds_per_step` | 0.085 to 0.087 | 54 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch17-t4](../results/ch17-t4.json) |
+| ch17 | `window_error` | 0.046 to 0.05 | 54 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch17-t4](../results/ch17-t4.json) |
+| ch17 | `window_seconds_per_step` | 0.094 to 0.098 | 54 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch17-t4](../results/ch17-t4.json) |
+| ch17 | `predicted_error` | 0.047 to 0.049 | 54 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch17-t4](../results/ch17-t4.json) |
+| ch17 | `prediction_off_by` | -0.065 to 0.064 | 54 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch17-t4](../results/ch17-t4.json) |
+| ch18 | `efficiency` | 0.811 to 0.866 | 1.9 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, 2 cards at once | 2027-01-01 | [ch18-two-gpus](../results/ch18-two-gpus.json) |
+| ch18 | `one_step_ms` | 41.406 to 44.237 ms | 1.9 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, 2 cards at once | 2027-01-01 | [ch18-two-gpus](../results/ch18-two-gpus.json) |
+| ch18 | `two_step_ms` | 25.537 to 25.971 ms | 1.9 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, 2 cards at once | 2027-01-01 | [ch18-two-gpus](../results/ch18-two-gpus.json) |
+| ch18 | `two_talk_ms` | 1.277 to 1.3 ms | 1.9 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, 2 cards at once | 2027-01-01 | [ch18-two-gpus](../results/ch18-two-gpus.json) |
+| ch18 | `one_error` | 0.092 to 0.144 | 1.9 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, 2 cards at once | 2027-01-01 | [ch18-two-gpus](../results/ch18-two-gpus.json) |
+| ch18 | `two_error` | 0.104 to 0.125 | 1.9 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, 2 cards at once | 2027-01-01 | [ch18-two-gpus](../results/ch18-two-gpus.json) |
+| ch18 | `same-data_error` | 0.115 to 0.149 | 1.9 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, 2 cards at once | 2027-01-01 | [ch18-two-gpus](../results/ch18-two-gpus.json) |
+| ch19 | `first_shape` | 0.639 to 0.708 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `first_steady` | 0.341 to 0.47 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `first_motion` | 0.155 to 0.19 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `first_speed_ratio` | 0.55 to 0.617 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `lora_new_shape` | 0.589 to 0.723 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `lora_new_steady` | 0.345 to 0.486 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `lora_new_motion` | 0.112 to 0.164 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `lora_new_speed_ratio` | 0.614 to 0.713 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `lora_old_shape` | 0.026 to 0.087 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `lora_old_steady` | 0.46 to 0.57 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `lora_old_motion` | 0.119 to 0.161 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `lora_old_speed_ratio` | 0.686 to 0.738 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `all_weights_new_shape` | 0.711 to 0.771 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `all_weights_new_steady` | 0.43 to 0.561 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `all_weights_new_motion` | 0.156 to 0.198 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `all_weights_new_speed_ratio` | 0.709 to 0.749 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `all_weights_old_shape` | 0 to 0.007 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `all_weights_old_steady` | 0.438 to 0.62 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `all_weights_old_motion` | 0.1 to 0.132 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `all_weights_old_speed_ratio` | 0.823 to 1.087 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `fair_pairs_shape` | 0.842 to 0.883 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `fair_pairs_steady` | 0.659 to 0.685 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `fair_pairs_motion` | 0.24 to 0.324 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `fair_pairs_speed_ratio` | 0.602 to 0.777 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `random_pairs_shape` | 0.828 to 0.874 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `random_pairs_steady` | 0.578 to 0.654 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `random_pairs_motion` | 0.253 to 0.318 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch19 | `random_pairs_speed_ratio` | 0.604 to 0.81 | 52 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch19-t4](../results/ch19-t4.json) |
+| ch20 | `original_shape` | 0.643 to 0.73 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `original_steady` | 0.245 to 0.414 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `original_motion` | 0.182 to 0.195 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `original_speed_ratio` | 0.536 to 0.707 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `original_seconds` | 1.211 to 1.213 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `original_mb` | 16.411 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `original_flicker` | 0 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `8_bits_shape` | 0.647 to 0.737 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `8_bits_steady` | 0.254 to 0.413 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `8_bits_motion` | 0.185 to 0.195 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `8_bits_speed_ratio` | 0.543 to 0.698 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `8_bits_seconds` | 1.212 to 1.214 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `8_bits_mb` | 4.77 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `8_bits_flicker` | 0.001 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `4_bits_shape` | 0.716 to 0.805 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `4_bits_steady` | 0.395 to 0.487 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `4_bits_motion` | 0.183 to 0.225 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `4_bits_speed_ratio` | 0.651 to 0.726 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `4_bits_seconds` | 1.21 to 1.212 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `4_bits_mb` | 2.974 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `4_bits_flicker` | 0.012 to 0.032 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `4_bits_everywhere_shape` | 0.177 to 0.712 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `4_bits_everywhere_steady` | 0.26 to 0.419 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `4_bits_everywhere_motion` | 0.089 to 0.188 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `4_bits_everywhere_speed_ratio` | 0.722 to 1.216 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `4_bits_everywhere_seconds` | 1.21 to 1.213 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `4_bits_everywhere_mb` | 2.746 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `4_bits_everywhere_flicker` | 0.019 to 0.034 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `cache_5_shape` | 0.643 to 0.73 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `cache_5_steady` | 0.245 to 0.414 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `cache_5_motion` | 0.182 to 0.195 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `cache_5_speed_ratio` | 0.536 to 0.707 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `cache_5_seconds` | 1.213 to 1.275 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `cache_5_mb` | 16.411 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `cache_5_flicker` | 0 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `cache_10_shape` | 0.576 to 0.646 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `cache_10_steady` | 0.21 to 0.341 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `cache_10_motion` | 0.143 to 0.167 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `cache_10_speed_ratio` | 0.526 to 0.656 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `cache_10_seconds` | 0.809 to 0.868 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `cache_10_mb` | 16.411 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `cache_10_flicker` | 0.011 to 0.015 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `half_the_steps_shape` | 0.572 to 0.668 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `half_the_steps_steady` | 0.219 to 0.339 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `half_the_steps_motion` | 0.147 to 0.173 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `half_the_steps_speed_ratio` | 0.54 to 0.688 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `half_the_steps_seconds` | 0.605 to 0.606 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `half_the_steps_mb` | 16.411 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `half_the_steps_flicker` | 0.009 to 0.011 | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `stream_first_ms` | 72.117 to 73.238 ms | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |
+| ch20 | `stream_last_ms` | 1170.76 to 1205.26 ms | 27.3 | Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards | 2027-01-01 | [ch20-t4](../results/ch20-t4.json) |

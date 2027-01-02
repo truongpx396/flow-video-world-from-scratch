@@ -1,0 +1,161 @@
+{
+  "id": "ch19-t4",
+  "owner": "ch19",
+  "command": "python chapters/ch19_finetune/summary.py --config chapters/ch19_finetune/configs/laptop.toml",
+  "settings_sha": "f555c5ce79604010098b19ad10f12913f7bd1478ed3517541d564d314107aa9e",
+  "git_commit": "439513bbce73cd9dcbbab248847b6e136b914b37",
+  "hardware": "Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards",
+  "kind": "reference",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "torch": "2.16.0+cu132",
+  "date": "2027-01-01",
+  "metrics": {
+    "first_shape": {
+      "low": 0.639,
+      "high": 0.708,
+      "unit": "0-1"
+    },
+    "first_steady": {
+      "low": 0.341,
+      "high": 0.47,
+      "unit": "0-1"
+    },
+    "first_motion": {
+      "low": 0.155,
+      "high": 0.19,
+      "unit": "0-1"
+    },
+    "first_speed_ratio": {
+      "low": 0.55,
+      "high": 0.617,
+      "unit": "0-1"
+    },
+    "lora_new_shape": {
+      "low": 0.589,
+      "high": 0.723,
+      "unit": "0-1"
+    },
+    "lora_new_steady": {
+      "low": 0.345,
+      "high": 0.486,
+      "unit": "0-1"
+    },
+    "lora_new_motion": {
+      "low": 0.112,
+      "high": 0.164,
+      "unit": "0-1"
+    },
+    "lora_new_speed_ratio": {
+      "low": 0.614,
+      "high": 0.713,
+      "unit": "0-1"
+    },
+    "lora_old_shape": {
+      "low": 0.026,
+      "high": 0.087,
+      "unit": "0-1"
+    },
+    "lora_old_steady": {
+      "low": 0.46,
+      "high": 0.57,
+      "unit": "0-1"
+    },
+    "lora_old_motion": {
+      "low": 0.119,
+      "high": 0.161,
+      "unit": "0-1"
+    },
+    "lora_old_speed_ratio": {
+      "low": 0.686,
+      "high": 0.738,
+      "unit": "0-1"
+    },
+    "all_weights_new_shape": {
+      "low": 0.711,
+      "high": 0.771,
+      "unit": "0-1"
+    },
+    "all_weights_new_steady": {
+      "low": 0.43,
+      "high": 0.561,
+      "unit": "0-1"
+    },
+    "all_weights_new_motion": {
+      "low": 0.156,
+      "high": 0.198,
+      "unit": "0-1"
+    },
+    "all_weights_new_speed_ratio": {
+      "low": 0.709,
+      "high": 0.749,
+      "unit": "0-1"
+    },
+    "all_weights_old_shape": {
+      "low": 0.0,
+      "high": 0.007,
+      "unit": "0-1"
+    },
+    "all_weights_old_steady": {
+      "low": 0.438,
+      "high": 0.62,
+      "unit": "0-1"
+    },
+    "all_weights_old_motion": {
+      "low": 0.1,
+      "high": 0.132,
+      "unit": "0-1"
+    },
+    "all_weights_old_speed_ratio": {
+      "low": 0.823,
+      "high": 1.087,
+      "unit": "0-1"
+    },
+    "fair_pairs_shape": {
+      "low": 0.842,
+      "high": 0.883,
+      "unit": "0-1"
+    },
+    "fair_pairs_steady": {
+      "low": 0.659,
+      "high": 0.685,
+      "unit": "0-1"
+    },
+    "fair_pairs_motion": {
+      "low": 0.24,
+      "high": 0.324,
+      "unit": "0-1"
+    },
+    "fair_pairs_speed_ratio": {
+      "low": 0.602,
+      "high": 0.777,
+      "unit": "0-1"
+    },
+    "random_pairs_shape": {
+      "low": 0.828,
+      "high": 0.874,
+      "unit": "0-1"
+    },
+    "random_pairs_steady": {
+      "low": 0.578,
+      "high": 0.654,
+      "unit": "0-1"
+    },
+    "random_pairs_motion": {
+      "low": 0.253,
+      "high": 0.318,
+      "unit": "0-1"
+    },
+    "random_pairs_speed_ratio": {
+      "low": 0.604,
+      "high": 0.81,
+      "unit": "0-1"
+    }
+  },
+  "minutes": 52.0,
+  "peak_memory_gb": 3.7,
+  "cost_usd": 0
+}

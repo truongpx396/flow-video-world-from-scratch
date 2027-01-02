@@ -1,0 +1,61 @@
+{
+  "id": "ch15-t4",
+  "owner": "ch15",
+  "command": "python chapters/ch15_sound/summary.py --config chapters/ch15_sound/configs/laptop.toml",
+  "settings_sha": "9fd6183ea08e02e900d3435ab817674e82204252d10a9718a967a5e149233931",
+  "git_commit": "439513bbce73cd9dcbbab248847b6e136b914b37",
+  "hardware": "Intel(R) Xeon(R) CPU @ 2.00GHz, 31 GB, Tesla T4, other runs on the other cards",
+  "kind": "reference",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "torch": "2.16.0+cu132",
+  "date": "2027-01-01",
+  "metrics": {
+    "pitch": {
+      "low": 1.0,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "clean": {
+      "low": 0.985,
+      "high": 0.989,
+      "unit": "0-1"
+    },
+    "rebuilt_pitch": {
+      "low": 1.0,
+      "high": 1.0,
+      "unit": "0-1"
+    },
+    "rebuilt_clean": {
+      "low": 0.99,
+      "high": 0.992,
+      "unit": "0-1"
+    },
+    "start_moves_ms": {
+      "low": 1.235,
+      "high": 1.256,
+      "unit": "ms"
+    },
+    "clean_with_2": {
+      "low": 0.935,
+      "high": 0.965,
+      "unit": "0-1"
+    },
+    "clean_with_8": {
+      "low": 0.987,
+      "high": 0.993,
+      "unit": "0-1"
+    },
+    "clean_with_32": {
+      "low": 0.988,
+      "high": 0.99,
+      "unit": "0-1"
+    }
+  },
+  "minutes": 35.3,
+  "peak_memory_gb": 0.4,
+  "cost_usd": 0
+}
