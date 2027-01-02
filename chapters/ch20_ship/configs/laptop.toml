@@ -1,7 +1,7 @@
 # Train one model, and then draw with it in seven ways.
 [run]
 seed = 0
-max_hours = 2.0                # stop the training after 2 hours, and save
+max_hours = 3.0                # stop the training after 3 hours, and save
 
 [world]
 size = 32                      # pixels per side
@@ -18,6 +18,6 @@ time_sampling = "logit-normal" # which flow times to practice: uniform | logit-n
 steps = 20                     # steps from noise to a clip
 
 [train]
-steps = 8000                   # training steps
+steps = 32000                  # training steps
 batch = 16                     # clips per training step
 lr = 1e-3                      # learning rate: how far each step changes the model

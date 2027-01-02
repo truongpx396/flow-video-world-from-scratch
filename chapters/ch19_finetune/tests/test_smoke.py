@@ -26,7 +26,8 @@ def test_smoke_run_does_all_experiments_and_can_be_resumed(tmp_path):
     assert "Expected time" in first.stdout.split("first:")[0]
     folder = tmp_path / "runs" / "ch19"
     done = json.loads((folder / "experiments.json").read_text())
-    assert list(done) == ["first", "lora", "all_weights", "fair_pairs", "random_pairs"]
+    tunings = ["lora", "lora_mixed", "all_weights", "fair_pairs", "random_pairs"]
+    assert list(done) == ["first", *tunings]
     metrics = json.loads((folder / "result.json").read_text())["metrics"]
     assert "lora_new_shape" in metrics and "fair_pairs_motion" in metrics
 

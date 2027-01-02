@@ -48,7 +48,7 @@ def test_every_chapter_with_a_long_run_has_an_expected_time(tmp_path):
 def test_the_long_trials_are_known_and_need_no_three_seeds(tmp_path):
     names = list(measure_cloud.LONG_TRIALS)
     for name, one in zip(names, make_jobs(names, "laptop", [0, 1, 2], tmp_path), strict=True):
-        assert one.chapter == name and one.minutes > 200
+        assert one.chapter == name and one.minutes >= 200
         assert all((measure_cloud.ROOT / command[0]).exists() for command in one.commands)
     assert collect(names, "laptop", [0, 1, 2], tmp_path, "t4") == []
 

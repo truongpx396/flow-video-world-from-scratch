@@ -18,6 +18,6 @@ time_sampling = "logit-normal" # which flow times to practice: uniform | logit-n
 steps = 4                      # steps from noise to a clip
 
 [train]
-steps = 20                     # for the first model. The experiments get parts of it
+steps = 20                     # for the first model. The experiments get small parts of it
 batch = 4                      # clips per training step
 lr = 1e-3                      # learning rate: how far each step changes the model

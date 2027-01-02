@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MINUTES = {
     **{"ch02": 4, "ch03": 15, "ch04": 40, "ch05": 380, "ch06": 8, "ch07": 150, "ch09": 180},
     **{"ch10": 500, "ch11": 150, "ch12": 160, "ch13": 130, "ch14": 120, "ch15": 45, "ch16": 480},
-    **{"ch17": 60, "ch18": 4, "ch19": 60, "ch20": 30, "trials": 130},
+    **{"ch17": 60, "ch18": 4, "ch19": 170, "ch20": 115, "trials": 130},
 }
 ALL_CARDS = ("ch18",)  # measures how two cards share their work
 NOT_KEPT = ("training.safetensors", "latents.safetensors")  # only needed to go on training
@@ -53,6 +53,7 @@ LONG_TRIALS = {  # the commands of one card, one after another, each with its mi
         f"{T10} judge --random-pairs": 50,
         f"{T10} bits": 1,
     },
+    "t10-experts": {f"{T10} experts": 180},
 }
 TRIALS = ("trials", *LONG_TRIALS)
 

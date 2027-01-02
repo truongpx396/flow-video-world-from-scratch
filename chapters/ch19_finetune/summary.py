@@ -200,7 +200,7 @@ def please_the_judge(model, config, device, fair, rounds=4):
         marks, speed = (torch.tensor([row[name] for row in facts]).nan_to_num()
                         for name in ("motion", "speed_ratio"))  # fmt: skip
         pairs = pair_up(marks, 100 * labels.cpu() + speed if fair else None)  # same label, too
-        steps = max(1, config.train.steps // 80)
+        steps = max(1, config.train.steps // 640)
         follow_the_judge(model, clips, pairs, steps, config.train.batch, 1e-4, 1000, [labels])
     return model
 
@@ -209,11 +209,14 @@ def experiment(name, first, config, device):
     """Tune a copy of the first model in one way, and score the result."""
     torch.manual_seed(config.run.seed + 1)
     model, steps = copy.deepcopy(first), config.train.steps
-    if name in ("lora", "all_weights"):
+    if name in ("lora", "lora_mixed", "all_weights"):
         few = clips_with(min(FEW, 2 * steps), True, config.world, device)
-        if name == "lora":
+        if name == "lora_mixed":  # as many clips with the old objects
+            more = clips_with(len(few[1]), False, config.world, device)
+            few = tuple(torch.cat(both) for both in zip(few, more, strict=True))
+        if name != "all_weights":
             add_lora(model, rank=16).name.requires_grad_(True)
-        teach(model, config, device, max(2, steps // 4), config.train.lr / 2, few)
+        teach(model, config, device, max(2, steps // 16), config.train.lr / 2, few)
         scores = {f"new_{key}": x for key, x in exam(model, config, device, True).items()}
         return scores | {f"old_{key}": x for key, x in exam(model, config, device, False).items()}
     if name in ("fair_pairs", "random_pairs"):
@@ -237,12 +240,12 @@ def run_chapter(argv):
             model.load_state_dict(torch.load(run.folder / "first.pt", map_location=device))
         else:
             seconds = teach(copy.deepcopy(model), config, device, 2, config.train.lr)
-            minutes = 2 * seconds * steps / 60  # half of it for the experiments
+            minutes = 1.5 * seconds * steps / 60  # a third of it for the experiments
             print(f"Expected time: roughly {in_words(minutes)}", flush=True)
             teach(model, config, device, steps, config.train.lr)
             torch.save(model.state_dict(), run.folder / "first.new")
             (run.folder / "first.new").replace(run.folder / "first.pt")  # never half a file
-        for name in ("first", "lora", "all_weights", "fair_pairs", "random_pairs"):
+        for name in ("first", "lora", "lora_mixed", "all_weights", "fair_pairs", "random_pairs"):
             if name not in done and run.minutes > 60 * config.run.max_hours:
                 print("Time limit reached. Everything is saved. Continue with --resume")
                 return
