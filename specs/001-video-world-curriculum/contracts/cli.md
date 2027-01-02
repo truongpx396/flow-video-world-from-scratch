@@ -41,4 +41,4 @@ python chapters/ch05_video/summary.py --config chapters/ch05_video/configs/lapto
 | `python tools/measure_cloud.py --name NAME --out FOLDER [--hours H] [--earlier FOLDER] CHAPTER...` | Measure chapters with 3 seeds on a cloud machine, one training per graphics card. It only starts what fits into the time, and a later session skips what is done. It also runs the trials: `trials`, `t1-split`, `t1-full`, `t6`, and `t10` | 1 |
 | `python tools/check_chapters.py [--strict]` | Check chapter parts, readability, links, and licenses. Also checks the text and links of appendices, `docs/`, `README.md`, and `CONTRIBUTING.md`. Gaps in drafts are listed, and fail only with `--strict` | 1 |
 | `python tools/check_leaderboard.py [--check]` | Check all shared report cards, and write one table per tier into `leaderboard/README.md` | 4 |
-| `python tools/build_reference.py [--check]` | Build the targets page, failure gallery, and ledger from result and failure files | 1 |
+| `python tools/build_reference.py [--check]` | Build the targets page, failure gallery, ledger, and time plan from chapters, result files, and failure files. The front page gets a short time table | 1 |
