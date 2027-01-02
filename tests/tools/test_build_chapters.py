@@ -22,16 +22,16 @@ def add_chapter(course, chapter, edit, export="flowworld/flow/triple.py", needs=
 
 
 def test_every_view_is_made_and_the_script_runs(chapter, course, capsys):
-    notebook = json.loads((chapter / "main.ipynb").read_text())
-    assert [c["cell_type"] for c in notebook["cells"]].count("code") == 3
+    notebook = json.loads((chapter / "main.ipynb").read_text(encoding="utf-8"))
+    assert [c["cell_type"] for c in notebook["cells"]].count("code") == 4  # with the setup
     assert not any(c.get("outputs") for c in notebook["cells"])
-    page = (chapter / "README.md").read_text()
+    page = (chapter / "README.md").read_text(encoding="utf-8")
     assert "```python\nprint(double(3))\n```" in page and page.startswith("<!-- Generated")
     with pytest.raises(SystemExit) as stop:
         runpy.run_path(str(chapter / "summary.py"), run_name="__main__")
     assert not stop.value.code
     assert capsys.readouterr().out == "42\n"
-    library = (course / "flowworld/flow/double.py").read_text()
+    library = (course / "flowworld/flow/double.py").read_text(encoding="utf-8")
     assert "def double(x):" in library and "def main" not in library
 
 
@@ -39,16 +39,17 @@ def test_building_twice_changes_nothing(course):
     assert build.stale(build.render_all(course), course) == []
 
 
-@pytest.mark.parametrize("name", ["main.ipynb", "README.md", "summary.py"])
+@pytest.mark.parametrize("name", ["main.ipynb", "exercises.ipynb", "README.md", "summary.py"])
 def test_check_finds_a_file_edited_by_hand(chapter, course, name, capsys):
     path = chapter / name
-    path.write_text(path.read_text() + "\n# edited by hand\n")
+    text = path.read_text(encoding="utf-8")
+    path.write_text(text + "\n# edited by hand\n", encoding="utf-8")
     assert build.main(["--check", "--root", str(course)]) == 1
     assert name in capsys.readouterr().out
 
 
 def test_results_are_quoted_with_a_link_or_say_not_yet_measured(chapter, course):
-    page = (chapter / "README.md").read_text()
+    page = (chapter / "README.md").read_text(encoding="utf-8")
     assert "[0.9 to 0.95](../../results/ch02-laptop.json)" in page
     (course / "results/ch02-laptop.json").unlink()
     page = build.render_all(course)[chapter / "README.md"]
