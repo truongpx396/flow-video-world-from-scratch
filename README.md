@@ -65,7 +65,24 @@ In words: read the start and parts I and II in order. After that, parts III and 
 
 Laptops without a fast graphics chip can do every quick run. For the longer ones, use the models we provide or a free cloud notebook.
 
-**Study time:** not yet measured. Our goal is 15 study hours for chapters 00 to 06.
+## How much time do you need?
+
+<!-- time plan: start -->
+| Part | Chapters | Your own time | Computer time on a free T4 |
+|---|---|---|---|
+| Start | 00 to 01 | 2 to 5 hours | none |
+| I. Flow to video | 02 to 06 | 5 to 13 hours | about 7 hours |
+| II. Efficient and controllable | 07 to 10 | 4 to 11 hours | about 13 hours, and chapter 08 |
+| III. World models | 11 to 14 | 4 to 10 hours | about 9 hours |
+| IV. Sound | 15 to 16 | 2 to 5 hours | about 9 hours |
+| V. Pro | 17 to 20 | 4 to 10 hours | about 3 hours |
+| Capstone | 21 | 1 to 3 hours | about 10 hours |
+| **Everything** | **00 to 21** | **20 to 57 hours** | **about 48 hours, and chapter 08** |
+<!-- time plan: end -->
+
+**Your own time** is what you spend at the desk: the low number is for reading, running the code, and the quiz, and the high one includes all exercises. It is a guess until learners tell us their times. Our goal is at most 15 hours for chapters 00 to 06.
+
+**Computer time** is for the long training runs. The card works alone, and the runs are optional. Kaggle gave us 30 free hours per week. The [time plan](docs/time_plan.md) has the numbers for each chapter, and tips for Colab and Kaggle.
 
 ## Chapters
 
@@ -130,6 +147,7 @@ The last command opens a small world in your browser. Steer the white ball with 
 - [Decision guides](docs/decisions.md): which way to take, and why
 - [Failure gallery](docs/failure_gallery.md), [expected results](docs/targets.md), and the [efficiency ledger](docs/ledger.md): they fill up as chapters are released
 - [Hardware notes](docs/hardware_notes.md): what we tested on a free NVIDIA card, and how long each training takes there
+- [Time plan](docs/time_plan.md): how long each chapter takes, for you and for a free graphics card
 - [Resources](docs/resources.md): the best papers, courses, and code we found
 - [Responsible use](docs/responsible_use.md): please read it before you share clips or models
 - [Feedback](docs/feedback.md): tell us what was unclear. The [feedback log](docs/feedback_log.md) shows what we learned from it
