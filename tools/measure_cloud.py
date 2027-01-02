@@ -1,6 +1,7 @@
 """Measure chapters with 3 seeds on a cloud machine with one or more graphics cards.
 
     python tools/measure_cloud.py --name t4 --out /kaggle/working/t4 --hours 8 ch02 ch03 trials
+    python tools/measure_cloud.py --name t4 --out /kaggle/working/t1 --hours 11 t1-split t1-full
 
 Each card takes one training after another. A training only starts when it will probably finish in
 time. The next session gets the earlier output with `--earlier FOLDER`, and skips what is done.
@@ -32,13 +33,20 @@ from tools.measure import combine, git  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 # Minutes of one seed on a Tesla T4, rounded up. Most come from docs/hardware_notes.md.
 MINUTES = {
-    **{"ch02": 4, "ch03": 15, "ch04": 40, "ch05": 380, "ch06": 8, "ch07": 120, "ch09": 180},
+    **{"ch02": 4, "ch03": 15, "ch04": 40, "ch05": 380, "ch06": 8, "ch07": 150, "ch09": 180},
     **{"ch10": 500, "ch11": 150, "ch12": 160, "ch13": 130, "ch14": 120, "ch15": 45, "ch16": 480},
-    **{"ch17": 50, "ch18": 4, "ch19": 70, "ch20": 40, "trials": 130},
+    **{"ch17": 60, "ch18": 4, "ch19": 60, "ch20": 30, "trials": 130},
 }
 ALL_CARDS = ("ch18",)  # measures how two cards share their work
 NOT_KEPT = ("training.safetensors", "latents.safetensors")  # only needed to go on training
-TRIALS = "from tools import cloud; cloud.run('short trials', store={store!r}, inputs='none')"
+SHORT_TRIALS = "from tools import cloud; cloud.run('short trials', store={!r}, inputs='none')"
+LONG_TRIALS = {  # minutes of training, and the command. Each one can have a card for itself
+    "t1-split": (600, "trials/t01_base_video/run.py --attention split --batch 16"),
+    "t1-full": (600, "trials/t01_base_video/run.py --attention full --batch 16"),
+    "t6-whole": (240, "trials/t06_sound/run.py"),
+    "t6-causal": (240, "trials/t06_sound/run.py --causal"),
+}
+TRIALS = ("trials", *LONG_TRIALS)
 
 
 @dataclass
@@ -65,7 +73,12 @@ def make_jobs(names: list[str], config: str, seeds: list[int], out: Path) -> lis
     jobs = []
     for name in names:
         if name == "trials":
-            jobs.append(Job(name, 0, ["-c", TRIALS.format(store=str(out))], MINUTES[name]))
+            jobs.append(Job(name, 0, ["-c", SHORT_TRIALS.format(str(out))], MINUTES[name]))
+            continue
+        if name in LONG_TRIALS:
+            minutes, command = LONG_TRIALS[name]
+            words = [*command.split(), "--minutes", str(minutes)]
+            jobs.append(Job(name, 0, words, minutes + 20))  # 20 for scores and saving
             continue
         settings = script(name).parent / "configs" / f"{config}.toml"
         words = [str(script(name)), "--config", str(settings)]
@@ -92,11 +105,12 @@ def train(job: Job, card: str, out: Path, work: Path, end: float) -> None:
     print(f"{clock()} start {job.name} on card {card}", flush=True)
     began = time.monotonic()
     place = {"CUDA_VISIBLE_DEVICES": card} if card != "all" else {}
+    trial_runs = {"TRIAL_RUNS": str(out / "trials")} if job.chapter in LONG_TRIALS else {}
     with open(log, "w", encoding="utf-8") as file:
         process = subprocess.Popen(
             [sys.executable, *job.command],
-            cwd=ROOT if job.chapter == "trials" else folder,
-            env=environment(**place),
+            cwd=ROOT if job.chapter in TRIALS else folder,
+            env=environment(**place, **trial_runs),
             stdout=file,
             stderr=subprocess.STDOUT,
         )
@@ -149,8 +163,10 @@ def collect(names: list[str], config: str, seeds: list[int], out: Path, label: s
     missing = []
     for name in names:
         files = [out / "runs" / f"{name}-seed{seed}" / "result.json" for seed in seeds]
-        if name == "trials" or not all(file.exists() for file in files):
-            missing += [] if name == "trials" else [name]
+        if name in TRIALS:
+            continue
+        if not all(file.exists() for file in files):
+            missing.append(name)
             continue
         settings = script(name).parent / "configs" / f"{config}.toml"
         places = [path.relative_to(ROOT).as_posix() for path in (script(name), settings)]
@@ -174,7 +190,7 @@ def collect(names: list[str], config: str, seeds: list[int], out: Path, label: s
 def main(argv: list[str] | None = None) -> int:
     """Train, collect, and say what is still missing."""
     parser = argparse.ArgumentParser(description="Measure chapters on a cloud machine.")
-    parser.add_argument("names", nargs="+", metavar="NAME", help="chapters such as ch02, or trials")
+    parser.add_argument("names", nargs="+", metavar="NAME", help="ch02, trials, t1-split, ...")
     parser.add_argument("--name", required=True, help="short name of the card, such as t4")
     parser.add_argument("--out", type=Path, required=True, help="folder that is kept")
     parser.add_argument("--work", type=Path, default=Path("/tmp/measure"), help="other files")

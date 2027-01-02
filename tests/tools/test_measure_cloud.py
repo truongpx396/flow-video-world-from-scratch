@@ -45,6 +45,14 @@ def test_every_chapter_with_a_long_run_has_an_expected_time(tmp_path):
     assert [one.name for one in jobs] == ["ch02-seed0", "ch02-seed1", "trials-seed0"]
 
 
+def test_the_long_trials_are_known_and_need_no_three_seeds(tmp_path):
+    names = list(measure_cloud.LONG_TRIALS)
+    for name, one in zip(names, make_jobs(names, "laptop", [0, 1, 2], tmp_path), strict=True):
+        assert one.chapter == name and one.minutes > 200
+        assert (measure_cloud.ROOT / one.command[0]).exists()
+    assert collect(names, "laptop", [0, 1, 2], tmp_path, "t4") == []
+
+
 def test_only_a_chapter_with_all_seeds_gets_a_result(tmp_path, capsys):
     facts = {"device": "cuda", "torch": "2", "minutes": 1.0, "peak_memory_gb": 0.1}
     for name, seed in (("ch02", 0), ("ch02", 1), ("ch02", 2), ("ch03", 0)):
