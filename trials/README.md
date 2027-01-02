@@ -50,13 +50,23 @@ uv run python trials/t01_base_video/run.py --attention split --minutes 600 --res
 
 ## Status
 
-All outcomes are still **open**. Two early bars have been met, and no full bar. T10 has met most parts of its bar.
+All outcomes are still **open**. The early bars of T4 and T5 have been met, and half of the one of T6, but no full bar. T10 has met most parts of its bar.
 
 - **T1, split attention**: one try, on battery and with other programs open. It ended after 52 minutes at `shape` 0.77, `steady` 0.49, `motion` 0.14. (Earlier, this page said 0.15, 0.26, and 0.05. Those scores were wrong: they counted a haze of 1 out of 255 on the black background, which nobody can see. The scores now ignore light below 12 out of 255. The saved clips were scored again. The pass bars did not change.) The first 8 minutes gave 2,804 steps, but the next 44 only 950, so the run was disturbed. It says nothing about the 10-hour question. It must be repeated under the conditions above.
 - **The model of all trials now starts with small label and action numbers** (`std=0.02`, as in the original DiT code). Before, they were 50 times larger. The gates of the blocks then opened too fast, and the model learned almost nothing at first. In a small test on one clip, the loss after 200 steps was 0.70 instead of 1.04. The T1 try above used the old start, so start T1 again without `--resume`.
 - **T4, early pass: met** on 1 January 2027, on a free T4 card, with one seed. After 6 minutes, `action` was 1.0. The bar is 0.6. The full pass has not been run.
 - **T5, early pass: met by one method**, on the same day and card, with one seed. Self-rollout kept 0.97 of the teacher's score with 4 steps. The bar is 0.7. The other two methods need a finished T1 model, so they have not been run.
-- **T6, early pass: missed**, on the same day and card, with one seed and 30 minutes for each version. The sounds were 347 ms away from the picture with whole clips, and 226 ms when time runs forward only. The bar is 120 ms. Real clips with the sound of another clip get 329 ms, so whole clips were no better than chance. But these numbers say little, because the pictures are not good enough yet: in 48 new clips, the test saw only 7 and 14 clear impacts. Real clips show about 66. The next try gets 4 hours for each version. Until then, nobody knows if the idea of chapter 16 works at this size.
+- **T6, early pass: met when time runs forward only, and missed with whole clips.** This was on 2 January 2027, on a free T4 card, with one seed and 3 hours for each version. The bar is 120 ms.
+
+  | Version | Sound and picture are apart by | Clear impacts in 48 new clips | Steps |
+  |---|---|---|---|
+  | time runs forward only | 101 ms | 31 | 89,305 |
+  | whole clips | 264 ms | 25 | 101,138 |
+  | real clips with the sound of another clip (chance) | 329 ms | | |
+
+  - The forward version met the bar in its last two tests, with 98 and 101 ms. In the 15 minutes before that, its scores jumped between 102 and 135 ms. So the result is close to the bar, and one seed is not much.
+  - **Nobody knows yet why whole clips are so much worse.** They were still improving slowly when the time was over. The full bar, 100 ms with whole clips, is far away.
+  - The first try, with 30 minutes for each version, was too short: it had only 7 and 14 clear impacts.
 - **T1 with full attention, T2, and T3**: only quick tests that the code runs.
 - **T7**: only quick tests that the code runs. It has not learned anything yet. One speed test, on battery and with other programs open, predicted 7 hours and 51 frames per second for the laptop tier. The whole computer used 18.1 GB, which is above the limit of 16 GB, but other programs were part of it. The test counts for nothing until it is repeated under the conditions above.
 - **T9**: planned, but not approved and not run. Its [trial.toml](t09_baseline_capstone/trial.toml) has the command and the limits. Nobody rents a machine before the owner approves the cost.
